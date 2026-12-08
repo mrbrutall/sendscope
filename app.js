@@ -134,6 +134,9 @@
         created: 'New proposal created.',
         deleted: 'Proposal deleted.',
         copied: 'Client proposal link copied to clipboard.',
+        copiedShort: (url) => `Short link copied: ${url}`,
+        creatingLink: 'Creating short link...',
+        notFound: 'Shared proposal not found.',
         approved: 'Proposal approved digitally.',
         saveErr: 'Could not save to browser storage.'
       }
@@ -251,6 +254,9 @@
         created: 'Yeni teklif oluşturuldu.',
         deleted: 'Teklif silindi.',
         copied: 'Müşteri teklif linki panoya kopyalandı.',
+        copiedShort: (url) => `Kısa link kopyalandı: ${url}`,
+        creatingLink: 'Kısa link oluşturuluyor...',
+        notFound: 'Paylaşılan teklif bulunamadı.',
         approved: 'Teklif dijital olarak onaylandı.',
         saveErr: 'Değişiklikler yerel depolamaya kaydedilemedi.'
       }
@@ -1355,18 +1361,90 @@
     persistAndRenderPreview();
   }
 
-  async function copyShareLink() {
-    const url = buildShareUrl(state.proposal);
+  function serializeProposalForApi(proposal) {
+    return {
+      lang: state.lang,
+      senderName: proposal.senderName || '',
+      senderRole: proposal.senderRole || '',
+      senderEmail: proposal.senderEmail || '',
+      senderPhone: proposal.senderPhone || '',
+      accent: proposal.accent || 'blue',
+      clientName: proposal.clientName || '',
+      clientContact: proposal.clientContact || '',
+      title: proposal.title || 'Project Proposal',
+      proposalNumber: proposal.proposalNumber || 'SCP-2026-001',
+      validUntil: proposal.validUntil || '',
+      currency: CURRENCIES[proposal.currency] ? proposal.currency : 'USD',
+      summary: proposal.summary || '',
+      taxRate: Number(proposal.taxRate) || 0,
+      discountPercent: Number(proposal.discountPercent) || 0,
+      deliveryTime: proposal.deliveryTime || '',
+      paymentTerms: proposal.paymentTerms || '',
+      notes: proposal.notes || '',
+      items: (proposal.items || []).map((item) => ({
+        id: item.id || generateId('it'),
+        title: String(item.title || ''),
+        description: String(item.description || ''),
+        qty: Number(item.qty) || 1,
+        price: Number(item.price) || 0,
+        optional: Boolean(item.optional),
+        selected: Boolean(item.selected)
+      }))
+    };
+  }
+
+  async function createShortShareUrl(proposal) {
+    if (window.location.protocol === 'file:') return null;
     try {
+      const res = await fetch('/api/proposals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          shortId: proposal.shortId || '',
+          proposal: serializeProposalForApi(proposal)
+        })
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || !data.id) return null;
+      if (!state.fromSharedLink) {
+        proposal.shortId = data.id;
+        saveProposals();
+      }
+      return `${window.location.origin}/p/${data.id}`;
+    } catch {
+      return null;
+    }
+  }
+
+  async function copyShareLink() {
+    const btn = els.copyShareLinkBtn;
+    const prevDisabled = btn ? btn.disabled : false;
+    if (btn) btn.disabled = true;
+
+    let url = null;
+    let isShort = false;
+    try {
+      showToast(t().toasts.creatingLink);
+      const shortUrl = await createShortShareUrl(state.proposal);
+      if (shortUrl) {
+        url = shortUrl;
+        isShort = true;
+      } else {
+        url = buildShareUrl(state.proposal);
+      }
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(url);
       } else {
         fallbackCopy(url);
       }
-      showToast(t().toasts.copied);
+      showToast(isShort ? t().toasts.copiedShort(url) : t().toasts.copied);
     } catch {
-      fallbackCopy(url);
-      showToast(t().toasts.copied);
+      if (url) fallbackCopy(url);
+      showToast(isShort ? t().toasts.copiedShort(url) : t().toasts.copied);
+    } finally {
+      if (btn) btn.disabled = prevDisabled;
     }
   }
 
@@ -1512,12 +1590,35 @@
     });
   }
 
-  function init() {
+  async function init() {
     bindEvents();
     setMobileView('editor');
 
-    // Check named short demo link (?demo=<slug>, via /d/<slug>)
     const params = new URLSearchParams(window.location.search);
+
+    // Check short persisted proposal link (?p=<id>, via /p/<id>)
+    const shortId = (params.get('p') || '').trim().toLowerCase();
+    if (/^[a-z0-9]{6,12}$/.test(shortId)) {
+      try {
+        const res = await fetch(`/api/proposals?id=${encodeURIComponent(shortId)}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.proposal && Array.isArray(data.proposal.items)) {
+            state.proposal = { id: `shared-${shortId}`, shortId, ...data.proposal };
+            state.fromSharedLink = true;
+            applyUiLanguage(state.proposal.lang === 'tr' ? 'tr' : 'en');
+            setClientPreviewMode(true);
+            renderPreview();
+            return;
+          }
+        }
+      } catch {
+        // Fall through to studio with toast
+      }
+      showToast(t().toasts.notFound);
+    }
+
+    // Check named short demo link (?demo=<slug>, via /d/<slug>)
     const demoSlug = (params.get('demo') || '').trim().toLowerCase();
     const namedDemo = demoSlug && window.SENDSCOPE_DEMOS ? window.SENDSCOPE_DEMOS[demoSlug] : null;
     if (namedDemo) {

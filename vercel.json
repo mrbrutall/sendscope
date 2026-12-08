@@ -6,6 +6,11 @@
       "source": "/d/:slug",
       "destination": "/app.html?demo=:slug",
       "permanent": false
+    },
+    {
+      "source": "/p/:id",
+      "destination": "/app.html?p=:id",
+      "permanent": false
     }
   ]
 }
