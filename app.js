@@ -1380,6 +1380,9 @@
   function setClientPreviewMode(enabled) {
     state.clientMode = enabled;
     document.body.classList.toggle('client-mode', enabled);
+    if (enabled) {
+      setMobileView('preview');
+    }
     els.previewReturnBar.classList.toggle('hidden', !enabled || state.fromSharedLink);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

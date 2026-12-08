@@ -1263,12 +1263,16 @@ body.client-mode .preview-pane {
     position: static;
   }
 
-  body.mobile-show-editor #previewPane {
+  body.mobile-show-editor:not(.client-mode) #previewPane {
     display: none;
   }
 
-  body.mobile-show-preview #editorPane {
+  body.mobile-show-preview:not(.client-mode) #editorPane {
     display: none;
+  }
+
+  body.client-mode #previewPane {
+    display: flex !important;
   }
 }
 
