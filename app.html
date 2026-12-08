@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeklifLink — İnteraktif Müşteri Teklif Aracı</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Müşteri Önizleme Dönüş Çubuğu (Sadece "Müşteri Gözüyle Aç" modunda görünür) -->
+  <div id="previewReturnBar" class="preview-return-bar hidden">
+    <div class="preview-return-inner">
+      <span class="preview-return-text">Şu an müşterinin göreceği canlı sayfayı inceliyorsunuz.</span>
+      <div class="preview-return-actions">
+        <button type="button" id="returnCopyLinkBtn" class="btn btn-sm btn-outline-light">Linki Kopyala</button>
+        <button type="button" id="returnToEditorBtn" class="btn btn-sm btn-white">Editöre Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editör Üst Çubuğu -->
+  <header id="editorTopbar" class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand brand-link" title="TeklifLink Ana Sayfa">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">TeklifLink</span>
+          <span class="brand-tag">İnteraktif Teklif Stüdyosu</span>
+        </div>
+      </a>
+
+      <div class="topbar-controls">
+        <div class="saved-picker">
+          <select id="savedProposalsSelect" class="select-compact" aria-label="Kayıtlı teklifler"></select>
+          <button type="button" id="newProposalBtn" class="icon-btn" title="Yeni teklif oluştur" aria-label="Yeni teklif">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+          <button type="button" id="deleteProposalBtn" class="icon-btn danger-hover" title="Bu teklifi sil" aria-label="Teklifi sil">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" id="clientPreviewBtn" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Müşteri Gözüyle</span>
+        </button>
+
+        <button type="button" id="printPdfBtn" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect width="12" height="8" x="6" y="14" />
+          </svg>
+          <span>PDF</span>
+        </button>
+
+        <button type="button" id="copyShareLinkBtn" class="btn btn-primary btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </svg>
+          <span>Müşteri Linkini Kopyala</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Görünüm Sekmeleri -->
+  <div id="mobileViewTabs" class="mobile-view-tabs">
+    <button type="button" class="mobile-tab active" data-view="editor">Teklifi Düzenle</button>
+    <button type="button" class="mobile-tab" data-view="preview">Canlı Önizleme</button>
+  </div>
+
+  <!-- Ana Çalışma Alanı -->
+  <main class="workspace">
+    <!-- Sol: Editör Paneli -->
+    <aside id="editorPane" class="editor-pane" aria-label="Teklif editörü">
+      <!-- Hazır Şablonlar -->
+      <section class="editor-card">
+        <div class="editor-card-head">
+          <h2>Hazır Sektör Şablonları</h2>
+          <span class="hint-text">Tek tıkla doldur</span>
+        </div>
+        <div id="templateGrid" class="template-grid"></div>
+      </section>
+
+      <!-- Gönderen & Marka -->
+      <section class="editor-card">
+        <div class="editor-card-head">
+          <h2>Gönderen & Marka</h2>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="senderName">Ad Soyad / Ajans</label>
+            <input type="text" id="senderName" placeholder="Örn: Studio Nova" />
+          </div>
+          <div class="field">
+            <label for="senderRole">Unvan / Uzmanlık</label>
+            <input type="text" id="senderRole" placeholder="Örn: Dijital Ürün & Web Tasarım" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="senderEmail">E-posta</label>
+            <input type="email" id="senderEmail" placeholder="merhaba@studionova.co" />
+          </div>
+          <div class="field">
+            <label for="senderPhone">WhatsApp / Telefon</label>
+            <input type="tel" id="senderPhone" placeholder="905551234567" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Marka Vurgu Rengi</label>
+          <div id="accentPalette" class="accent-palette" role="radiogroup" aria-label="Marka rengi"></div>
+        </div>
+      </section>
+
+      <!-- Müşteri & Teklif Bilgileri -->
+      <section class="editor-card">
+        <div class="editor-card-head">
+          <h2>Müşteri & Teklif Detayları</h2>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="clientName">Müşteri / Firma Adı</label>
+            <input type="text" id="clientName" placeholder="Örn: Kuzey Kahve Kavurucuları" />
+          </div>
+          <div class="field">
+            <label for="clientContact">Yetkili Kişi</label>
+            <input type="text" id="clientContact" placeholder="Örn: Selin Yılmaz" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="proposalTitle">Teklif Başlığı</label>
+          <input type="text" id="proposalTitle" placeholder="Örn: Kurumsal Web Sitesi & Dönüşüm Yenilemesi" />
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="proposalNumber">Teklif No</label>
+            <input type="text" id="proposalNumber" placeholder="TKL-2026-001" />
+          </div>
+          <div class="field">
+            <label for="validUntil">Geçerlilik Tarihi</label>
+            <input type="date" id="validUntil" />
+          </div>
+          <div class="field">
+            <label for="currencySelect">Para Birimi</label>
+            <select id="currencySelect">
+              <option value="TRY">₺ TRY</option>
+              <option value="USD">$ USD</option>
+              <option value="EUR">€ EUR</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="proposalSummary">Proje Özeti & Hedef</label>
+          <textarea id="proposalSummary" rows="3" placeholder="Müşterinin hangi problemini nasıl çözeceğinizi 2-3 net cümleyle yazın..."></textarea>
+        </div>
+      </section>
+
+      <!-- Hizmet Kalemleri & Opsiyonel Paketler -->
+      <section class="editor-card">
+        <div class="editor-card-head">
+          <div>
+            <h2>Hizmet Kalemleri</h2>
+            <p class="card-sub">Opsiyonel işaretlenen kalemleri müşteri canlı olarak seçip çıkarabilir</p>
+          </div>
+        </div>
+
+        <div id="itemsEditorList" class="items-editor-list"></div>
+
+        <div class="add-item-actions">
+          <button type="button" id="addCoreItemBtn" class="btn btn-outline btn-sm">
+            + Ana Hizmet Ekle
+          </button>
+          <button type="button" id="addOptionalItemBtn" class="btn btn-soft btn-sm">
+            + Opsiyonel Ek Paket Ekle
+          </button>
+        </div>
+      </section>
+
+      <!-- Fiyatlandırma & Koşullar -->
+      <section class="editor-card">
+        <div class="editor-card-head">
+          <h2>Fiyatlandırma & Teslim Koşulları</h2>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="taxRateSelect">KDV Oranı</label>
+            <select id="taxRateSelect">
+              <option value="0">KDV Hariç / %0</option>
+              <option value="10">%10 KDV</option>
+              <option value="20" selected>%20 KDV</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="discountPercent">İndirim (%)</label>
+            <input type="number" id="discountPercent" min="0" max="90" step="1" value="0" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="deliveryTime">Tahmini Teslim Süresi</label>
+            <input type="text" id="deliveryTime" placeholder="Örn: 10 iş günü" />
+          </div>
+          <div class="field">
+            <label for="paymentTerms">Ödeme Koşulu</label>
+            <input type="text" id="paymentTerms" placeholder="Örn: %50 başlangıç, %50 teslimde" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="additionalNotes">Ek Notlar / Garanti</label>
+          <textarea id="additionalNotes" rows="2" placeholder="Revizyon hakkı, teslim sonrası destek vb."></textarea>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Sağ: Canlı İnteraktif Müşteri Teklif Sayfası -->
+    <section id="previewPane" class="preview-pane" aria-label="Canlı teklif önizlemesi">
+      <div id="previewFrameBar" class="preview-frame-bar">
+        <div class="frame-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="frame-title">Canlı Müşteri Görünümü — Opsiyonel paketlere tıklayarak toplamı test edin</span>
+        <span id="liveTotalPill" class="live-total-pill">₺0,00</span>
+      </div>
+
+      <article id="proposalDocument" class="proposal-doc">
+        <!-- Belge Üst Başlık -->
+        <header class="doc-hero">
+          <div class="doc-hero-top">
+            <div class="doc-sender">
+              <div id="docSenderAvatar" class="doc-avatar">SN</div>
+              <div>
+                <div id="docSenderName" class="doc-sender-name">Studio Nova</div>
+                <div id="docSenderRole" class="doc-sender-role">Dijital Ürün & Web Tasarım</div>
+              </div>
+            </div>
+            <div class="doc-meta-badges">
+              <span id="docProposalNumber" class="meta-chip">TKL-2026-001</span>
+              <span id="docValidBadge" class="meta-chip meta-chip-accent">Geçerli</span>
+            </div>
+          </div>
+
+          <div class="doc-hero-main">
+            <p class="doc-kicker">HAZIRLANAN PROJE TEKLİFİ</p>
+            <h1 id="docTitle" class="doc-title">Kurumsal Web Sitesi & Dönüşüm Yenilemesi</h1>
+            <div class="doc-prepared-for">
+              <span>Hazırlanan:</span>
+              <strong id="docClientName">Kuzey Kahve Kavurucuları</strong>
+              <span id="docClientContactWrap" class="doc-contact-sep">• <span id="docClientContact">Selin Yılmaz</span></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="doc-body">
+          <!-- Proje Özeti -->
+          <section id="docSummarySection" class="doc-section">
+            <h2 class="doc-section-title">Proje Özeti</h2>
+            <p id="docSummary" class="doc-summary-text"></p>
+          </section>
+
+          <!-- Ana Kapsam Kalemleri -->
+          <section class="doc-section">
+            <div class="doc-section-head">
+              <h2 class="doc-section-title">Proje Kapsamı ve Hizmetler</h2>
+              <span id="docCoreCount" class="doc-section-count">0 kalem</span>
+            </div>
+            <div id="docCoreList" class="doc-items-list"></div>
+          </section>
+
+          <!-- İnteraktif Opsiyonel Ek Paketler -->
+          <section id="docOptionalSection" class="doc-section hidden">
+            <div class="doc-section-head">
+              <div>
+                <h2 class="doc-section-title">Opsiyonel Ek Paketler</h2>
+                <p class="doc-section-hint">İhtiyacınıza göre eklemek istediğiniz paketleri seçin; toplam anında güncellenir.</p>
+              </div>
+              <span id="docOptionalSelectedBadge" class="doc-section-count">0 seçili</span>
+            </div>
+            <div id="docOptionalList" class="doc-optional-list"></div>
+          </section>
+
+          <!-- Yatırım Özeti & Koşullar -->
+          <section class="doc-section doc-financial-grid">
+            <div class="doc-terms-box">
+              <h3 class="doc-box-title">Teslim ve Ödeme Koşulları</h3>
+              <dl class="terms-dl">
+                <div class="terms-row">
+                  <dt>Teslim Süresi</dt>
+                  <dd id="docDeliveryTime">—</dd>
+                </div>
+                <div class="terms-row">
+                  <dt>Ödeme Planı</dt>
+                  <dd id="docPaymentTerms">—</dd>
+                </div>
+                <div class="terms-row">
+                  <dt>Geçerlilik</dt>
+                  <dd id="docValidDateText">—</dd>
+                </div>
+              </dl>
+              <p id="docAdditionalNotes" class="doc-notes-text hidden"></p>
+            </div>
+
+            <div class="doc-totals-box">
+              <h3 class="doc-box-title">Yatırım Özeti</h3>
+              <div class="totals-lines">
+                <div class="totals-row">
+                  <span>Ana Kapsam</span>
+                  <strong id="docCoreSubtotal">₺0,00</strong>
+                </div>
+                <div id="docOptionalSubtotalRow" class="totals-row hidden">
+                  <span>Seçilen Ek Paketler</span>
+                  <strong id="docOptionalSubtotal">₺0,00</strong>
+                </div>
+                <div id="docDiscountRow" class="totals-row discount-row hidden">
+                  <span id="docDiscountLabel">İndirim</span>
+                  <strong id="docDiscountAmount">-₺0,00</strong>
+                </div>
+                <div id="docTaxRow" class="totals-row hidden">
+                  <span id="docTaxLabel">KDV (%20)</span>
+                  <strong id="docTaxAmount">₺0,00</strong>
+                </div>
+              </div>
+              <div class="totals-grand">
+                <span>Genel Toplam</span>
+                <strong id="docGrandTotal">₺0,00</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dijital Onay Bölümü -->
+          <section class="doc-section doc-approval-section">
+            <!-- Onay Formu -->
+            <div id="approvalFormBox" class="approval-box">
+              <div class="approval-head">
+                <div>
+                  <h3>Teklifi Dijital Olarak Onayla</h3>
+                  <p>Seçtiğiniz kapsam ve toplam tutar üzerinden projeyi başlatmak için onay verin.</p>
+                </div>
+                <button type="button" id="docPrintInlineBtn" class="btn btn-outline btn-sm no-print">PDF İndir</button>
+              </div>
+
+              <form id="approvalForm" class="approval-form" novalidate>
+                <div class="approval-inputs">
+                  <input type="text" id="approverName" placeholder="Adınız Soyadınız" required />
+                  <input type="text" id="approverNote" placeholder="Başlangıç notu (isteğe bağlı)" />
+                </div>
+                <div class="approval-submit-row">
+                  <p id="approvalError" class="approval-error hidden" role="alert"></p>
+                  <button type="submit" id="approveProposalBtn" class="btn btn-accent">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Teklifi Onayla</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Onay Sertifikası -->
+            <div id="approvalConfirmedBox" class="approval-confirmed hidden">
+              <div class="confirmed-badge-row">
+                <div class="confirmed-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Teklif Onaylandı</h3>
+                  <p id="confirmedMetaText"></p>
+                </div>
+              </div>
+
+              <div id="confirmedSummaryLine" class="confirmed-summary-line"></div>
+
+              <div class="confirmed-actions no-print">
+                <a id="whatsappConfirmLink" class="btn btn-success btn-sm" target="_blank" rel="noopener noreferrer">
+                  WhatsApp'tan Onayı Bildir
+                </a>
+                <a id="emailConfirmLink" class="btn btn-outline btn-sm">
+                  E-posta ile Gönder
+                </a>
+                <button type="button" id="confirmedPdfBtn" class="btn btn-outline btn-sm">PDF İndir</button>
+                <button type="button" id="resetApprovalBtn" class="link-btn">Onayı Düzenle</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Alt Bilgi -->
+          <footer class="doc-footer">
+            <div id="docFooterContact" class="doc-footer-contact"></div>
+            <div class="doc-powered">TeklifLink ile hazırlandı</div>
+          </footer>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Bildirim -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

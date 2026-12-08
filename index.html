@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeklifLink — Freelancer ve Ajanslar İçin İnteraktif Teklif Aracı</title>
+  <meta name="description" content="Word ve PDF yerine, müşterinin opsiyonel paket seçip tek tıkla dijital onay verdiği interaktif teklif linkleri oluşturun." />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <!-- Navigasyon -->
+  <header class="nav-header">
+    <div class="container nav-inner">
+      <a href="#ust" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </span>
+        <span class="brand-name">TeklifLink</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#nasil-calisir">Nasıl Çalışır</a>
+        <a href="#sablonlar">Şablonlar</a>
+        <a href="#fiyatlandirma">Fiyatlandırma</a>
+        <a href="#sss">SSS</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="app.html" class="btn btn-ghost btn-sm">Stüdyoyu Aç</a>
+        <a href="app.html" class="btn btn-primary btn-sm">Ücretsiz Teklif Oluştur</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="ust">
+    <!-- Hero + Canlı İnteraktif Mini Demo -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Freelancer ve Butik Ajanslar İçin</span>
+          </div>
+
+          <h1>Word ve PDF yerine, müşterinin <span class="text-gradient">tek tıkla onayladığı</span> teklifler gönderin.</h1>
+
+          <p class="hero-lead">
+            60 saniyede markanıza özel interaktif teklif linki hazırlayın. Müşteriniz opsiyonel ek paketleri seçtikçe tutar canlı güncellensin, onay koduyla işi anında kapatın.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="app.html" class="btn btn-primary btn-lg">
+              <span>Ücretsiz Teklif Oluştur</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#fiyatlandirma" class="btn btn-outline btn-lg">Kurucu Üye Paketini Gör</a>
+          </div>
+
+          <ul class="hero-proof-list">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Hesap açmadan hemen dene</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>WhatsApp onayı & A4 PDF</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>4 hazır sektör şablonu</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Canlı İnteraktif Hero Demosu -->
+        <div class="hero-demo-wrap" aria-label="Canlı teklif demosu">
+          <div class="demo-browser-bar">
+            <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="demo-url">tekliflink.co/kuzey-kahve</div>
+            <span class="demo-live-tag">Canlı Demo</span>
+          </div>
+
+          <div class="demo-card">
+            <div class="demo-card-hero">
+              <div class="demo-brand-row">
+                <span class="demo-avatar">SN</span>
+                <div>
+                  <strong>Studio Nova</strong>
+                  <span>Hazırlanan: Kuzey Kahve</span>
+                </div>
+                <span class="demo-valid-chip">14 gün geçerli</span>
+              </div>
+              <div class="demo-title">Kurumsal Web Sitesi Yenilemesi</div>
+            </div>
+
+            <div class="demo-card-body">
+              <div class="demo-core-line">
+                <div>
+                  <strong>Ana Paket — UI/UX & Geliştirme</strong>
+                  <span>Mobil uyumlu tasarım, hız optimizasyonu ve yayın</span>
+                </div>
+                <strong class="demo-money">₺32.500</strong>
+              </div>
+
+              <div class="demo-opt-head">
+                <span>Opsiyonel Ek Paketler</span>
+                <span class="demo-opt-tip">Tıklayıp canlı deneyin</span>
+              </div>
+
+              <div id="heroDemoOptions" class="demo-opt-list">
+                <button type="button" class="demo-opt-item" data-price="4500" aria-pressed="false">
+                  <span class="demo-check"></span>
+                  <span class="demo-opt-text">
+                    <strong>Temel SEO & Analytics Kurulumu</strong>
+                    <span>Arama motoru optimizasyonu ve dönüşüm takibi</span>
+                  </span>
+                  <span class="demo-opt-price">+₺4.500</span>
+                </button>
+
+                <button type="button" class="demo-opt-item" data-price="6000" aria-pressed="false">
+                  <span class="demo-check"></span>
+                  <span class="demo-opt-text">
+                    <strong>İngilizce Dil Desteği (TR / EN)</strong>
+                    <span>Tüm sayfalar için çift dil altyapısı</span>
+                  </span>
+                  <span class="demo-opt-price">+₺6.000</span>
+                </button>
+
+                <button type="button" class="demo-opt-item" data-price="5500" aria-pressed="false">
+                  <span class="demo-check"></span>
+                  <span class="demo-opt-text">
+                    <strong>Ekspres Teslimat (5 İş Günü)</strong>
+                    <span>Öncelikli takvimle yarı sürede teslim</span>
+                  </span>
+                  <span class="demo-opt-price">+₺5.500</span>
+                </button>
+              </div>
+
+              <div class="demo-summary-footer">
+                <div>
+                  <div class="demo-total-label">
+                    <span>KDV Dahil Genel Toplam</span>
+                    <span id="heroUpsellBadge" class="upsell-badge hidden">+₺0 ek satış</span>
+                  </div>
+                  <div id="heroDemoTotal" class="demo-grand-total">₺39.000,00</div>
+                </div>
+                <button type="button" id="heroDemoApproveBtn" class="btn btn-primary btn-sm">
+                  Teklifi Onayla
+                </button>
+              </div>
+
+              <div id="heroDemoApprovedBar" class="demo-approved-bar hidden">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12" /></svg>
+                <span id="heroDemoApprovedText">Onaylandı! WhatsApp bildirim mesajı hazır.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öncesi / Sonrası Karşılaştırması -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">NEDEN TEKLİFLİNK?</span>
+          <h2>İlk izlenim, teklifinizi gönderdiğiniz anda oluşur.</h2>
+          <p>Müşteri sizinle çalışıp çalışmayacağına yalnızca fiyata değil, işi ne kadar profesyonel sunduğunuza bakarak karar verir.</p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card compare-old">
+            <div class="compare-badge bad">Eski Yöntem</div>
+            <h3>WhatsApp Mesajı & Statik Word / PDF</h3>
+            <ul>
+              <li>Müşteri ek bir hizmet istediğinde dosyayı baştan düzenleyip tekrar atarsınız.</li>
+              <li>Telefonda yakınlaştırıp okunmaya çalışılan sıkıcı tablolar güven vermez.</li>
+              <li>Opsiyonel paket sunamadığınız için ortalama proje tutarınız sabit kalır.</li>
+              <li>"Onaylıyorum" mesajı sohbet geçmişinde kaybolur, kapsam belirsizleşir.</li>
+            </ul>
+          </article>
+
+          <article class="compare-card compare-new">
+            <div class="compare-badge good">TeklifLink ile</div>
+            <h3>Canlı, İnteraktif ve Satış Kapatan Link</h3>
+            <ul>
+              <li>Tek linkle hem mobilde hem masaüstünde kurumsal ajans kalitesinde sunum.</li>
+              <li>Müşteri ek paketleri kendi seçer; ekstra ikna olmadan ek satış (upsell) oluşur.</li>
+              <li>KDV, indirim ve geçerlilik süresi otomatik hesaplanır; hata riski sıfırlanır.</li>
+              <li>Tek tıkla dijital onay kodu, hazır WhatsApp onay mesajı ve A4 PDF çıktısı.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Adımda Nasıl Çalışır -->
+    <section id="nasil-calisir" class="section section-tinted">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">3 ADIMDA HAZIR</span>
+          <h2>60 saniyede profesyonel teklif gönderin</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Şablonu Seç ve Özelleştir</h3>
+            <p>Sektörünüze uygun şablonu tek tıkla yükleyin; marka renginizi, ana kalemlerinizi ve opsiyonel paketlerinizi girin.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Tek Linki Müşteriye Gönder</h3>
+            <p>Hesap açtırmadan, dosya indirtmeden WhatsApp veya e-posta üzerinden canlı teklif linkini paylaşın.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Dijital Onay ve Ek Satışı Al</h3>
+            <p>Müşteriniz paketlerini seçip onayladığında onay kodu ve seçilen kapsam özet olarak WhatsApp/e-postanıza düşsün.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hazır Sektör Şablonları -->
+    <section id="sablonlar" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">HAZIR ŞABLONLAR</span>
+          <h2>Alanınızı seçin, stüdyoyu doğrudan o şablonla açın</h2>
+          <p>Boş sayfayla uğraşmayın. Gerçek fiyatlandırma kalemleri ve opsiyonel paketlerle hemen başlayın.</p>
+        </div>
+
+        <div class="templates-showcase">
+          <a href="app.html?template=web" class="showcase-card">
+            <span class="showcase-dot" style="background:#2563eb"></span>
+            <h3>Web Tasarım & Geliştirme</h3>
+            <p>UI/UX tasarım, frontend geliştirme + SEO, çoklu dil ve ekspres teslimat opsiyonları.</p>
+            <span class="showcase-cta">Şablonla Başla →</span>
+          </a>
+
+          <a href="app.html?template=social" class="showcase-card">
+            <span class="showcase-dot" style="background:#e11d48"></span>
+            <h3>Sosyal Medya Yönetimi</h3>
+            <p>Aylık gönderi & Reels kurgusu + Meta reklam yönetimi ve fotoğraf çekimi opsiyonları.</p>
+            <span class="showcase-cta">Şablonla Başla →</span>
+          </a>
+
+          <a href="app.html?template=brand" class="showcase-card">
+            <span class="showcase-dot" style="background:#059669"></span>
+            <h3>Marka Kimliği & Logo</h3>
+            <p>Logo konseptleri, marka rehberi + sosyal medya şablon kiti ve ambalaj opsiyonları.</p>
+            <span class="showcase-cta">Şablonla Başla →</span>
+          </a>
+
+          <a href="app.html?template=video" class="showcase-card">
+            <span class="showcase-dot" style="background:#7c3aed"></span>
+            <h3>Video Kurgu & Prodüksiyon</h3>
+            <p>Dikey Reels/Shorts paketi + özel kapak tasarımı ve 24 saat hızlı kurgu opsiyonları.</p>
+            <span class="showcase-cta">Şablonla Başla →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fiyatlandırma -->
+    <section id="fiyatlandirma" class="section section-tinted">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">FİYATLANDIRMA</span>
+          <h2>Tek bir müşteri işiyle maliyetini 10 kat çıkarır</h2>
+          <p>Ücretsiz başlayın, sınırsız teklif ve profesyonel marka kontrolü için istediğiniz zaman geçin.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Ücretsiz -->
+          <article class="price-card">
+            <div class="price-top">
+              <h3>Başlangıç</h3>
+              <p class="price-desc">Ürünü hemen denemek ve ilk tekliflerini göndermek için.</p>
+              <div class="price-amount">
+                <strong>₺0</strong>
+                <span>/ ücretsiz</span>
+              </div>
+            </div>
+            <ul class="price-features">
+              <li>İlk 2 aktif teklif kaydı</li>
+              <li>4 hazır sektör şablonu</li>
+              <li>Opsiyonel paketlerle canlı toplam hesabı</li>
+              <li>Paylaşılabilir müşteri linki & A4 PDF</li>
+              <li>Dijital onay ve WhatsApp bildirimi</li>
+            </ul>
+            <a href="app.html" class="btn btn-outline btn-block">Ücretsiz Başla</a>
+          </article>
+
+          <!-- Kurucu Üye (En Popüler) -->
+          <article class="price-card price-card-featured">
+            <div class="featured-ribbon">En Avantajlı • İlk 25 Kişiye Özel</div>
+            <div class="price-top">
+              <h3>Kurucu Üye</h3>
+              <p class="price-desc">Tek sefer ödeyin, aylık fatura olmadan ömür boyu Pro kullanın.</p>
+              <div class="price-amount">
+                <strong>₺1.490</strong>
+                <span>tek seferlik</span>
+              </div>
+              <p id="founderSeatsText" class="seats-note">Kalan kontenjan: 19 / 25 kişi</p>
+            </div>
+            <ul class="price-features">
+              <li><strong>Sınırsız</strong> teklif oluşturma ve şablon</li>
+              <li>"TeklifLink ile hazırlandı" imzasını kaldırma</li>
+              <li>Özel marka logosu ve renk paleti</li>
+              <li>Gelecek tüm Pro özellikler dahil (kısa link, açılma bildirimi, özel domain)</li>
+              <li>Öncelikli şablon ve özellik talebi</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block" data-checkout="founderLifetime">
+              Kurucu Üye Ol — ₺1.490
+            </button>
+          </article>
+
+          <!-- Pro Aylık -->
+          <article class="price-card">
+            <div class="price-top">
+              <h3>Pro Aylık</h3>
+              <p class="price-desc">Düzenli teklif gönderen aktif freelancer ve butik ajanslar için.</p>
+              <div class="price-amount">
+                <strong>₺299</strong>
+                <span>/ ay</span>
+              </div>
+            </div>
+            <ul class="price-features">
+              <li><strong>Sınırsız</strong> teklif ve müşteri kaydı</li>
+              <li>"TeklifLink" alt bilgisini kaldırma</li>
+              <li>Özel marka rengi ve ajans bilgileri</li>
+              <li>Çoklu para birimi (₺ TRY, $ USD, € EUR)</li>
+              <li>İstediğiniz zaman tek tıkla iptal</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-block" data-checkout="proMonthly">
+              Pro Aylık Başlat — ₺299/ay
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sık Sorulan Sorular -->
+    <section id="sss" class="section">
+      <div class="container faq-container">
+        <div class="section-head center">
+          <span class="section-kicker">SIK SORULAN SORULAR</span>
+          <h2>Aklınızdaki net sorulara kısa cevaplar</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Müşterim teklifi görmek için hesap açmak zorunda mı?</summary>
+            <p>Hayır. Paylaştığınız linke tıkladığında doğrudan teklif sayfası açılır. Opsiyonel paketleri seçip adını yazarak 10 saniyede onay verebilir.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Kurumsal müşterim PDF isterse ne yapacağım?</summary>
+            <p>Hem editör ekranında hem de müşterinin açtığı canlı sayfada tek tıkla çalışan A4 PDF çıktısı bulunur. Onaylandıktan sonra alınan PDF'te onay kodu ve tarihi de görünür.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Kurucu Üye paketi gerçekten tek seferlik mi?</summary>
+            <p>Evet. İlk 25 kullanıcıya özel ₺1.490 tek seferlik ödemeyle aylık ücret ödemeden ömür boyu Pro erişim ve eklenecek tüm yeni özellikleri (kısa link, görüntülenme bildirimi, özel domain) alırsınız.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Dolar veya Euro ile yurt dışı müşterilere teklif hazırlayabilir miyim?</summary>
+            <p>Evet. Tek tıkla para birimini ₺ TRY, $ USD veya € EUR olarak değiştirebilir, KDV oranını %0, %10 veya %20 şeklinde ayarlayabilirsiniz.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alt CTA -->
+    <section class="cta-banner-section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Bir sonraki teklifinizi Word yerine canlı linkle gönderin.</h2>
+          <p>Kayıt olmadan stüdyoyu açın, 60 saniyede ilk interaktif teklifinizi hazırlayın.</p>
+          <div class="cta-banner-actions">
+            <a href="app.html" class="btn btn-white btn-lg">Ücretsiz Teklif Oluştur</a>
+            <button type="button" class="btn btn-outline-light btn-lg" data-checkout="founderLifetime">
+              Kurucu Üye Ol (₺1.490)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>TeklifLink</strong>
+        <span>Freelancer ve ajanslar için interaktif teklif platformu</span>
+      </div>
+      <div class="footer-links">
+        <a href="app.html">Teklif Stüdyosu</a>
+        <a href="#fiyatlandirma">Fiyatlandırma</a>
+        <a href="#sss">SSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Erken Erişim / Hızlı Sipariş Modalı (Ödeme URL'si bağlanmadan önce anında satış toplar) -->
+  <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="checkoutModalTitle">Kurucu Üye Aktivasyonu</h3>
+          <p id="checkoutPlanBadge" class="modal-sub">₺1.490 tek seferlik</p>
+        </div>
+        <button type="button" id="closeCheckoutModal" class="icon-btn" aria-label="Kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <form id="checkoutForm" class="modal-form" novalidate>
+        <p class="modal-info">
+          Bilgilerinizi girin; ödeme linkiniz ve Pro hesabınızın aktivasyonu aynı gün içinde doğrudan tarafınıza iletilsin.
+        </p>
+
+        <div class="modal-field">
+          <label for="buyerName">Adınız Soyadınız</label>
+          <input type="text" id="buyerName" placeholder="Örn: Ahmet Yılmaz" required />
+        </div>
+
+        <div class="modal-field">
+          <label for="buyerContact">E-posta veya WhatsApp Numaranız</label>
+          <input type="text" id="buyerContact" placeholder="Örn: ahmet@ajans.co veya 0555..." required />
+        </div>
+
+        <p id="checkoutError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary btn-block">WhatsApp ile Hızlı Aktivasyon Başlat</button>
+          <a id="checkoutEmailFallback" href="#" class="btn btn-outline btn-block">E-posta ile Talep Gönder</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>
