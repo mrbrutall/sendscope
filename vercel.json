@@ -1,4 +1,11 @@
 {
   "cleanUrls": false,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/d/:slug",
+      "destination": "/app.html?demo=:slug",
+      "permanent": false
+    }
+  ]
 }

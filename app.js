@@ -1509,6 +1509,19 @@
     bindEvents();
     setMobileView('editor');
 
+    // Check named short demo link (?demo=<slug>, via /d/<slug>)
+    const params = new URLSearchParams(window.location.search);
+    const demoSlug = (params.get('demo') || '').trim().toLowerCase();
+    const namedDemo = demoSlug && window.SENDSCOPE_DEMOS ? window.SENDSCOPE_DEMOS[demoSlug] : null;
+    if (namedDemo) {
+      state.proposal = JSON.parse(JSON.stringify(namedDemo));
+      state.fromSharedLink = true;
+      applyUiLanguage(state.proposal.lang || state.lang);
+      setClientPreviewMode(true);
+      renderPreview();
+      return;
+    }
+
     // Check shared client link (#scope=... or legacy #teklif=...)
     const hash = window.location.hash || '';
     const prefix = hash.startsWith('#scope=') ? '#scope=' : hash.startsWith('#teklif=') ? '#teklif=' : null;
@@ -1525,7 +1538,6 @@
     }
 
     state.proposals = loadProposals();
-    const params = new URLSearchParams(window.location.search);
     const requestedTpl = params.get('template');
     const pool = TEMPLATES_BY_LANG[state.lang] || TEMPLATES_BY_LANG.en;
     const validTpl = pool.find((item) => item.id === requestedTpl);
