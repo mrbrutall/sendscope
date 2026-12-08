@@ -1,21 +1,260 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'tekliflink_proposals_v1';
+  const STORAGE_KEY = 'sendscope_proposals_v1';
+  const LEGACY_STORAGE_KEY = 'tekliflink_proposals_v1';
+  const LANG_KEY = 'sendscope_lang';
 
   const ACCENTS = [
-    { id: 'blue', name: 'İndigo Mavi', color: '#2563eb', dark: '#1d4ed8', soft: 'rgba(37, 99, 235, 0.11)' },
-    { id: 'emerald', name: 'Zümrüt', color: '#059669', dark: '#047857', soft: 'rgba(5, 150, 105, 0.12)' },
-    { id: 'violet', name: 'Mürdüm Mor', color: '#7c3aed', dark: '#6d28d9', soft: 'rgba(124, 58, 237, 0.12)' },
-    { id: 'rose', name: 'Mercan', color: '#e11d48', dark: '#be123c', soft: 'rgba(225, 29, 72, 0.11)' },
-    { id: 'orange', name: 'Bakır Turuncu', color: '#ea580c', dark: '#c2410c', soft: 'rgba(234, 88, 12, 0.12)' },
-    { id: 'slate', name: 'Antrasit', color: '#0f172a', dark: '#1e293b', soft: 'rgba(15, 23, 42, 0.1)' }
+    { id: 'blue', name: { en: 'Indigo Blue', tr: 'İndigo Mavi' }, color: '#2563eb', dark: '#1d4ed8', soft: 'rgba(37, 99, 235, 0.11)' },
+    { id: 'emerald', name: { en: 'Emerald', tr: 'Zümrüt' }, color: '#059669', dark: '#047857', soft: 'rgba(5, 150, 105, 0.12)' },
+    { id: 'violet', name: { en: 'Violet', tr: 'Mürdüm Mor' }, color: '#7c3aed', dark: '#6d28d9', soft: 'rgba(124, 58, 237, 0.12)' },
+    { id: 'rose', name: { en: 'Coral Rose', tr: 'Mercan' }, color: '#e11d48', dark: '#be123c', soft: 'rgba(225, 29, 72, 0.11)' },
+    { id: 'orange', name: { en: 'Copper Orange', tr: 'Bakır Turuncu' }, color: '#ea580c', dark: '#c2410c', soft: 'rgba(234, 88, 12, 0.12)' },
+    { id: 'slate', name: { en: 'Slate Dark', tr: 'Antrasit' }, color: '#0f172a', dark: '#1e293b', soft: 'rgba(15, 23, 42, 0.1)' }
   ];
 
   const CURRENCIES = {
-    TRY: { locale: 'tr-TR', currency: 'TRY' },
     USD: { locale: 'en-US', currency: 'USD' },
-    EUR: { locale: 'de-DE', currency: 'EUR' }
+    EUR: { locale: 'de-DE', currency: 'EUR' },
+    TRY: { locale: 'tr-TR', currency: 'TRY' }
+  };
+
+  const UI_COPY = {
+    en: {
+      returnBar: { text: 'You are previewing the live page your client will see.', back: 'Back to Editor' },
+      topbar: { tag: 'Interactive Proposal Studio', clientView: 'Client View', copyLink: 'Copy Client Link', copyShort: 'Copy Link' },
+      mobile: { edit: 'Edit Proposal', preview: 'Live Preview' },
+      editor: {
+        templatesTitle: 'Sector Templates',
+        oneClick: '1-click fill',
+        senderTitle: 'Sender & Brand',
+        senderName: 'Name / Studio',
+        senderRole: 'Role / Specialty',
+        email: 'Email',
+        phone: 'WhatsApp / Phone',
+        accentColor: 'Brand Accent Color',
+        clientTitle: 'Client & Proposal Details',
+        clientName: 'Client / Company',
+        clientContact: 'Contact Person',
+        proposalTitle: 'Proposal Title',
+        proposalNumber: 'Proposal #',
+        validUntil: 'Valid Until',
+        currency: 'Currency',
+        summary: 'Project Summary & Goal',
+        itemsTitle: 'Scope & Deliverables',
+        itemsSub: 'Items marked Optional can be toggled live by your client',
+        addCore: '+ Add Core Item',
+        addOptional: '+ Add Optional Add-On',
+        termsTitle: 'Pricing & Delivery Terms',
+        taxRate: 'Tax / VAT',
+        tax0: 'No Tax (0%)',
+        tax10: '10% Tax',
+        tax20: '20% VAT',
+        discount: 'Discount (%)',
+        delivery: 'Estimated Timeline',
+        payment: 'Payment Terms',
+        notes: 'Notes / Revisions',
+        qtyLabel: 'Qty',
+        unitLabel: 'Rate',
+        optToggle: 'Optional',
+        itemTitlePh: 'Deliverable title',
+        optTitlePh: 'Optional add-on title',
+        itemDescPh: 'Short scope description (optional)',
+        newCoreTitle: 'New Deliverable',
+        newOptTitle: 'New Optional Add-On',
+        untitled: 'Untitled Proposal',
+        newClient: 'New Client',
+        newPropTitle: (n) => `New Project Proposal #${n}`
+      },
+      preview: { frameHint: 'Live Client View — Click optional add-ons to test live totals' },
+      doc: {
+        kicker: 'PROJECT PROPOSAL',
+        preparedFor: 'Prepared for:',
+        summaryTitle: 'Project Summary',
+        coreTitle: 'Scope & Deliverables',
+        optionalTitle: 'Optional Add-Ons',
+        optionalHint: 'Select any extras you want to include — totals update automatically.',
+        termsBox: 'Delivery & Terms',
+        timeline: 'Timeline',
+        paymentPlan: 'Payment',
+        validUntil: 'Valid Until',
+        investmentBox: 'Investment Summary',
+        coreSubtotal: 'Core Scope',
+        optSubtotal: 'Selected Add-Ons',
+        discount: (pct) => `Discount (${pct}%)`,
+        tax: (rate) => `Tax / VAT (${rate}%)`,
+        grandTotal: 'Total Investment',
+        powered: 'Prepared with SendScope',
+        itemsCount: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
+        selectedCount: (sel, tot) => `${sel} / ${tot} selected`,
+        emptyCore: 'No core deliverables added yet.',
+        notSet: 'Not specified',
+        active: 'Active',
+        expired: 'Expired',
+        lastDay: 'Expires Today',
+        daysLeft: (d) => `Valid ${d} days`,
+        defaultSender: 'Your Name / Studio',
+        defaultRole: 'Digital Services',
+        defaultClient: 'Client Company'
+      },
+      approval: {
+        title: 'Approve Proposal Digitally',
+        sub: 'Confirm the selected scope and total below to kick off the project.',
+        pdfBtn: 'Download PDF',
+        namePh: 'Your Full Name',
+        notePh: 'Kickoff note (optional)',
+        submitBtn: 'Approve Proposal',
+        errorName: 'Please enter your full name to approve.',
+        confirmedTitle: 'Proposal Approved',
+        waBtn: 'Send Confirmation on WhatsApp',
+        emailBtn: 'Send via Email',
+        editBtn: 'Edit Approval',
+        codePrefix: 'APPR',
+        confirmedMeta: (name, time, code) => `Approved by ${name} on ${time} • Verification Code: ${code}`,
+        noExtras: 'No optional add-ons selected',
+        extrasList: (list) => `Add-ons: ${list}`,
+        summaryLine: (total, extras, note) => `Approved Total: ${total} • ${extras}${note ? ` • Note: "${note}"` : ''}`,
+        confirmMsg: (p, name, total, optNames, note, code) =>
+          [
+            `Hi ${p.senderName || ''},`,
+            `I approve the proposal "${p.title}" (${p.proposalNumber}).`,
+            `Approved by: ${name}`,
+            `Approved Total: ${total}`,
+            optNames.length > 0 ? `Selected Add-Ons: ${optNames.join(', ')}` : 'Add-Ons: None',
+            note ? `Note: ${note}` : '',
+            `Verification Code: ${code}`
+          ]
+            .filter(Boolean)
+            .join('\n'),
+        emailSubject: (p) => `Proposal Approved: ${p.title} (${p.proposalNumber})`
+      },
+      toasts: {
+        tplApplied: 'Template applied.',
+        created: 'New proposal created.',
+        deleted: 'Proposal deleted.',
+        copied: 'Client proposal link copied to clipboard.',
+        approved: 'Proposal approved digitally.',
+        saveErr: 'Could not save to browser storage.'
+      }
+    },
+    tr: {
+      returnBar: { text: 'Şu an müşterinin göreceği canlı sayfayı inceliyorsunuz.', back: 'Editöre Dön' },
+      topbar: { tag: 'İnteraktif Teklif Stüdyosu', clientView: 'Müşteri Gözüyle', copyLink: 'Müşteri Linkini Kopyala', copyShort: 'Linki Kopyala' },
+      mobile: { edit: 'Teklifi Düzenle', preview: 'Canlı Önizleme' },
+      editor: {
+        templatesTitle: 'Hazır Sektör Şablonları',
+        oneClick: 'Tek tıkla doldur',
+        senderTitle: 'Gönderen & Marka',
+        senderName: 'Ad Soyad / Ajans',
+        senderRole: 'Unvan / Uzmanlık',
+        email: 'E-posta',
+        phone: 'WhatsApp / Telefon',
+        accentColor: 'Marka Vurgu Rengi',
+        clientTitle: 'Müşteri & Teklif Detayları',
+        clientName: 'Müşteri / Firma Adı',
+        clientContact: 'Yetkili Kişi',
+        proposalTitle: 'Teklif Başlığı',
+        proposalNumber: 'Teklif No',
+        validUntil: 'Geçerlilik Tarihi',
+        currency: 'Para Birimi',
+        summary: 'Proje Özeti & Hedef',
+        itemsTitle: 'Hizmet Kalemleri',
+        itemsSub: 'Opsiyonel işaretlenen kalemleri müşteri canlı seçip çıkarabilir',
+        addCore: '+ Ana Hizmet Ekle',
+        addOptional: '+ Opsiyonel Ek Paket Ekle',
+        termsTitle: 'Fiyatlandırma & Teslim Koşulları',
+        taxRate: 'KDV Oranı',
+        tax0: 'KDV Hariç (%0)',
+        tax10: '%10 KDV',
+        tax20: '%20 KDV',
+        discount: 'İndirim (%)',
+        delivery: 'Tahmini Teslim Süresi',
+        payment: 'Ödeme Koşulu',
+        notes: 'Ek Notlar / Garanti',
+        qtyLabel: 'Adet',
+        unitLabel: 'Birim',
+        optToggle: 'Opsiyonel',
+        itemTitlePh: 'Hizmet kalemi adı',
+        optTitlePh: 'Opsiyonel paket adı',
+        itemDescPh: 'Kısa kapsam açıklaması (isteğe bağlı)',
+        newCoreTitle: 'Yeni Hizmet Kalemi',
+        newOptTitle: 'Yeni Opsiyonel Paket',
+        untitled: 'Adsız Teklif',
+        newClient: 'Yeni Müşteri',
+        newPropTitle: (n) => `Yeni Proje Teklifi #${n}`
+      },
+      preview: { frameHint: 'Canlı Müşteri Görünümü — Opsiyonel paketlere tıklayarak toplamı test edin' },
+      doc: {
+        kicker: 'HAZIRLANAN PROJE TEKLİFİ',
+        preparedFor: 'Hazırlanan:',
+        summaryTitle: 'Proje Özeti',
+        coreTitle: 'Proje Kapsamı ve Hizmetler',
+        optionalTitle: 'Opsiyonel Ek Paketler',
+        optionalHint: 'İhtiyacınıza göre eklemek istediğiniz paketleri seçin; toplam anında güncellenir.',
+        termsBox: 'Teslim ve Ödeme Koşulları',
+        timeline: 'Teslim Süresi',
+        paymentPlan: 'Ödeme Planı',
+        validUntil: 'Geçerlilik',
+        investmentBox: 'Yatırım Özeti',
+        coreSubtotal: 'Ana Kapsam',
+        optSubtotal: 'Seçilen Ek Paketler',
+        discount: (pct) => `İndirim (%${pct})`,
+        tax: (rate) => `KDV (%${rate})`,
+        grandTotal: 'Genel Toplam',
+        powered: 'SendScope ile hazırlandı',
+        itemsCount: (n) => `${n} kalem`,
+        selectedCount: (sel, tot) => `${sel} / ${tot} seçili`,
+        emptyCore: 'Henüz ana hizmet kalemi eklenmedi.',
+        notSet: 'Belirtilmedi',
+        active: 'Teklif Aktif',
+        expired: 'Süresi Doldu',
+        lastDay: 'Bugün Son Gün',
+        daysLeft: (d) => `${d} gün geçerli`,
+        defaultSender: 'Ajans / Freelancer Adı',
+        defaultRole: 'Dijital Hizmetler',
+        defaultClient: 'Müşteri Firma'
+      },
+      approval: {
+        title: 'Teklifi Dijital Olarak Onayla',
+        sub: 'Seçtiğiniz kapsam ve toplam tutar üzerinden projeyi başlatmak için onay verin.',
+        pdfBtn: 'PDF İndir',
+        namePh: 'Adınız Soyadınız',
+        notePh: 'Başlangıç notu (isteğe bağlı)',
+        submitBtn: 'Teklifi Onayla',
+        errorName: 'Onay için lütfen adınızı ve soyadınızı girin.',
+        confirmedTitle: 'Teklif Onaylandı',
+        waBtn: "WhatsApp'tan Onayı Bildir",
+        emailBtn: 'E-posta ile Gönder',
+        editBtn: 'Onayı Düzenle',
+        codePrefix: 'ONAY',
+        confirmedMeta: (name, time, code) => `${name} tarafından ${time} tarihinde onaylandı • Onay Kodu: ${code}`,
+        noExtras: 'Ek paket seçilmedi',
+        extrasList: (list) => `Ek paketler: ${list}`,
+        summaryLine: (total, extras, note) => `Onaylanan Toplam: ${total} • ${extras}${note ? ` • Not: "${note}"` : ''}`,
+        confirmMsg: (p, name, total, optNames, note, code) =>
+          [
+            `Merhaba ${p.senderName || ''},`,
+            `"${p.title}" (${p.proposalNumber}) teklifini onaylıyorum.`,
+            `Onaylayan: ${name}`,
+            `Onaylanan Toplam: ${total}`,
+            optNames.length > 0 ? `Seçilen Ek Paketler: ${optNames.join(', ')}` : 'Ek Paket: Yok',
+            note ? `Not: ${note}` : '',
+            `Onay Kodu: ${code}`
+          ]
+            .filter(Boolean)
+            .join('\n'),
+        emailSubject: (p) => `Teklif Onayı: ${p.title} (${p.proposalNumber})`
+      },
+      toasts: {
+        tplApplied: 'Şablon uygulandı.',
+        created: 'Yeni teklif oluşturuldu.',
+        deleted: 'Teklif silindi.',
+        copied: 'Müşteri teklif linki panoya kopyalandı.',
+        approved: 'Teklif dijital olarak onaylandı.',
+        saveErr: 'Değişiklikler yerel depolamaya kaydedilemedi.'
+      }
+    }
   };
 
   function getFutureDateString(daysAhead = 14) {
@@ -31,263 +270,283 @@
     return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
   }
 
-  const TEMPLATES = [
-    {
-      id: 'web',
-      label: 'Web Tasarım & Geliştirme',
-      desc: 'Kurumsal site + dönüşüm paketi',
-      build: () => ({
-        senderName: 'Studio Nova',
-        senderRole: 'Web Tasarım & Dijital Ürün Stüdyosu',
-        senderEmail: 'merhaba@studionova.co',
-        senderPhone: '905551234567',
-        accent: 'blue',
-        clientName: 'Kuzey Kahve Kavurucuları',
-        clientContact: 'Selin Yılmaz',
-        title: 'Kurumsal Web Sitesi & Online Sipariş Yenilemesi',
-        proposalNumber: 'TKL-2026-001',
-        validUntil: getFutureDateString(14),
-        currency: 'TRY',
-        summary:
-          'Mevcut web sitenizi mobil öncelikli, yüksek hızlı ve satış dönüşümüne odaklı modern bir arayüzle yeniliyoruz. Ziyaretçilerin ürünlerinizi 3 saniyede anlayıp tek tıkla sipariş veya toptan teklif bırakabilmesini hedefliyoruz.',
-        taxRate: 20,
-        discountPercent: 0,
-        deliveryTime: '10 iş günü',
-        paymentTerms: '%50 proje başlangıcında, %50 teslimde',
-        notes: 'Fiyata 2 tur tasarım revizyonu ve teslim sonrası 14 gün teknik destek dahildir.',
-        items: [
-          {
-            id: generateId('it'),
-            title: 'Özel UI/UX Tasarım & Mobil Uyumlu Arayüz',
-            description: 'Ana sayfa, ürün vitrini, hakkımızda ve iletişim sayfalarının sıfırdan tasarımı',
-            qty: 1,
-            price: 18500,
-            optional: false,
-            selected: true
-          },
-          {
-            id: generateId('it'),
-            title: 'Frontend Geliştirme & Performans Optimizasyonu',
-            description: 'Hızlı açılış, temiz kod yapısı ve canlı domain yayını',
-            qty: 1,
-            price: 14000,
-            optional: false,
-            selected: true
-          },
-          {
-            id: generateId('it'),
-            title: 'Temel SEO & Google Analytics Kurulumu',
-            description: 'Meta etiketleri, site haritası ve dönüşüm ölçüm bağlantıları',
-            qty: 1,
-            price: 4500,
-            optional: true,
-            selected: false
-          },
-          {
-            id: generateId('it'),
-            title: 'İngilizce Dil Desteği (Çoklu Dil)',
-            description: 'Tüm sayfalar için TR / EN dil geçiş altyapısı',
-            qty: 1,
-            price: 6000,
-            optional: true,
-            selected: false
-          },
-          {
-            id: generateId('it'),
-            title: 'Öncelikli Ekspres Teslimat (5 İş Günü)',
-            description: 'Projenin öncelikli takvime alınarak yarı sürede teslimi',
-            qty: 1,
-            price: 5500,
-            optional: true,
-            selected: false
-          }
-        ]
-      })
-    },
-    {
-      id: 'social',
-      label: 'Sosyal Medya Yönetimi',
-      desc: 'Aylık içerik, Reels & reklam',
-      build: () => ({
-        senderName: 'Piksel & Strateji',
-        senderRole: 'Sosyal Medya & Performans Ajansı',
-        senderEmail: 'iletisim@pikselstrateji.com',
-        senderPhone: '905551234567',
-        accent: 'rose',
-        clientName: 'Vela Pilates Studio',
-        clientContact: 'Deniz Arslan',
-        title: 'Aylık Instagram İçerik ve Büyüme Yönetimi',
-        proposalNumber: 'TKL-2026-014',
-        validUntil: getFutureDateString(10),
-        currency: 'TRY',
-        summary:
-          'Markanızın Instagram hesabını düzenli, estetik ve yerel müşteri kazandıran bir vitrine dönüştürüyoruz. İçerik takvimi, Reels kurgusu ve aylık performans raporlaması tek pakette sunulur.',
-        taxRate: 20,
-        discountPercent: 0,
-        deliveryTime: 'Aylık düzenli çalışma',
-        paymentTerms: 'Her ayın 1. iş günü peşin',
-        notes: 'İçerik takvimi her ayın başında onayınıza sunulur; onay sonrası planlanır.',
-        items: [
-          {
-            id: generateId('it'),
-            title: '12 Özgün Gönderi & Story Tasarımı',
-            description: 'Marka renklerine uyumlu carousel, duyuru ve bilgilendirici içerikler',
-            qty: 1,
-            price: 12000,
-            optional: false,
-            selected: true
-          },
-          {
-            id: generateId('it'),
-            title: '6 Adet Reels Video Kurgusu',
-            description: 'Trend ses, dinamik altyazı ve kapak görseli dahil kurgu',
-            qty: 1,
-            price: 9000,
-            optional: false,
-            selected: true
-          },
-          {
-            id: generateId('it'),
-            title: 'Meta (Instagram/Facebook) Reklam Yönetimi',
-            description: 'Hedef kitle kurulumu, A/B testi ve haftalık optimizasyon (reklam bütçesi hariç)',
-            qty: 1,
-            price: 7500,
-            optional: true,
-            selected: false
-          },
-          {
-            id: generateId('it'),
-            title: 'Yerinde Aylık Fotoğraf & Video Çekimi (Yarım Gün)',
-            description: 'Stüdyoda 4 saatlik profesyonel çekim ve ham arşiv teslimi',
-            qty: 1,
-            price: 6500,
-            optional: true,
-            selected: false
-          }
-        ]
-      })
-    },
-    {
-      id: 'brand',
-      label: 'Marka Kimliği & Logo',
-      desc: 'Logo, rehber & kurumsal kit',
-      build: () => ({
-        senderName: 'Mert Kaya Design',
-        senderRole: 'Marka & Görsel Kimlik Tasarımcısı',
-        senderEmail: 'mert@mertkayadesign.com',
-        senderPhone: '905551234567',
-        accent: 'emerald',
-        clientName: 'Luma Doğal Kozmetik',
-        clientContact: 'Ece Demir',
-        title: 'Baştan Sona Marka Kimliği ve Logo Tasarımı',
-        proposalNumber: 'TKL-2026-022',
-        validUntil: getFutureDateString(14),
-        currency: 'TRY',
-        summary:
-          'Rakiplerden ilk bakışta ayrışan, hem dijitalde hem baskıda sorunsuz çalışan zamansız bir marka kimliği oluşturuyoruz.',
-        taxRate: 0,
-        discountPercent: 0,
-        deliveryTime: '7 iş günü',
-        paymentTerms: '%50 başlangıç, %50 final dosyalar öncesi',
-        notes: 'Tüm vektörel kaynak dosyalar (SVG, AI, PDF, PNG) eksiksiz teslim edilir.',
-        items: [
-          {
-            id: generateId('it'),
-            title: 'Logo Tasarımı (3 Özgün Konsept)',
-            description: 'Ana logo, ikon varyasyonu ve açık/koyu zemin kullanımları',
-            qty: 1,
-            price: 15000,
-            optional: false,
-            selected: true
-          },
-          {
-            id: generateId('it'),
-            title: 'Marka Renk & Tipografi Rehberi',
-            description: 'Web ve baskı renk kodları, yazı tipi hiyerarşisi PDF kılavuzu',
-            qty: 1,
-            price: 6000,
-            optional: false,
-            selected: true
-          },
-          {
-            id: generateId('it'),
-            title: 'Sosyal Medya Şablon Kiti (10 Figma/Canva Şablonu)',
-            description: 'Ekibinizin kolayca düzenleyebileceği hazır paylaşım şablonları',
-            qty: 1,
-            price: 4500,
-            optional: true,
-            selected: false
-          },
-          {
-            id: generateId('it'),
-            title: 'Ürün Ambalaj / Etiket Tasarımı (3 SKU)',
-            description: 'Baskıya hazır bıçak izli kutu ve şişe etiket tasarımları',
-            qty: 1,
-            price: 8500,
-            optional: true,
-            selected: false
-          }
-        ]
-      })
-    },
-    {
-      id: 'video',
-      label: 'Video Kurgu & Prodüksiyon',
-      desc: 'YouTube / Reels kurgu paketi',
-      build: () => ({
-        senderName: 'FrameCut Studio',
-        senderRole: 'Video Kurgu & Motion Design',
-        senderEmail: 'hello@framecut.co',
-        senderPhone: '905551234567',
-        accent: 'violet',
-        clientName: 'Atlas Akademi',
-        clientContact: 'Burak Şahin',
-        title: 'Aylık Kısa Video (Reels / Shorts) Kurgu Paketi',
-        proposalNumber: 'TKL-2026-031',
-        validUntil: getFutureDateString(14),
-        currency: 'TRY',
-        summary:
-          'Ham kayıtlarınızı izlenme süresini artıran dinamik kesimler, modern altyazılar, ses tasarımı ve renk düzenlemesiyle yayına hazır hale getiriyoruz.',
-        taxRate: 20,
-        discountPercent: 0,
-        deliveryTime: 'Video başına 48 saat',
-        paymentTerms: 'Aylık paket başlangıcında peşin',
-        notes: 'Her video için 2 revizyon turu pakete dahildir.',
-        items: [
-          {
-            id: generateId('it'),
-            title: 'Kısa Dikey Video Kurgusu (60 sn’ye kadar)',
-            description: 'Kurgu, ritim, ses temizleme, müzik ve dinamik Türkçe altyazı',
-            qty: 8,
-            price: 1500,
-            optional: false,
-            selected: true
-          },
-          {
-            id: generateId('it'),
-            title: 'Özel Kapak (Thumbnail) Tasarımı',
-            description: 'Tıklanma oranını artıran 8 adet video kapak görseli',
-            qty: 1,
-            price: 2800,
-            optional: true,
-            selected: false
-          },
-          {
-            id: generateId('it'),
-            title: '24 Saat Ekspres Teslimat Opsiyonu',
-            description: 'Acil kampanya videoları için ertesi gün teslim önceliği',
-            qty: 1,
-            price: 3500,
-            optional: true,
-            selected: false
-          }
-        ]
-      })
-    }
-  ];
+  const TEMPLATES_BY_LANG = {
+    en: [
+      {
+        id: 'web',
+        label: 'Web Design & Dev',
+        desc: 'Marketing site + conversion sprint',
+        build: () => ({
+          lang: 'en',
+          senderName: 'Studio Nova',
+          senderRole: 'Web Design & Digital Product Studio',
+          senderEmail: 'hello@studionova.co',
+          senderPhone: '14155550192',
+          accent: 'blue',
+          clientName: 'North Coffee Roasters',
+          clientContact: 'Hannah Carter',
+          title: 'Marketing Website Redesign & Conversion Sprint',
+          proposalNumber: 'SCP-2026-001',
+          validUntil: getFutureDateString(14),
+          currency: 'USD',
+          summary:
+            'We will redesign your marketing site with a mobile-first layout, faster page loads, and clear product storytelling so visitors understand your offer in 3 seconds and convert directly.',
+          taxRate: 0,
+          discountPercent: 0,
+          deliveryTime: '10 business days',
+          paymentTerms: '50% upfront, 50% upon launch',
+          notes: 'Includes 2 rounds of design revisions and 14 days of post-launch support.',
+          items: [
+            { id: generateId('it'), title: 'Custom UI/UX Design & Responsive System', description: 'Homepage, product showcase, about, and conversion-focused contact flows', qty: 1, price: 1600, optional: false, selected: true },
+            { id: generateId('it'), title: 'Frontend Engineering & Speed Optimization', description: 'Clean responsive build, Core Web Vitals tuning, and live deployment', qty: 1, price: 1200, optional: false, selected: true },
+            { id: generateId('it'), title: 'Technical SEO & Analytics Setup', description: 'Metadata, sitemap, OpenGraph tags, and conversion event tracking', qty: 1, price: 450, optional: true, selected: false },
+            { id: generateId('it'), title: 'Multi-Language Support (EN / DE)', description: 'Seamless language switcher and localized page structure', qty: 1, price: 600, optional: true, selected: false },
+            { id: generateId('it'), title: '5-Day Express Delivery', description: 'Priority production slot to cut turnaround time in half', qty: 1, price: 500, optional: true, selected: false }
+          ]
+        })
+      },
+      {
+        id: 'social',
+        label: 'Social Media Retainer',
+        desc: 'Monthly content, Reels & ads',
+        build: () => ({
+          lang: 'en',
+          senderName: 'Pixel & Growth',
+          senderRole: 'Social Media & Performance Studio',
+          senderEmail: 'team@pixelgrowth.co',
+          senderPhone: '14155550192',
+          accent: 'rose',
+          clientName: 'Vela Pilates Club',
+          clientContact: 'Claire Bennett',
+          title: 'Monthly Instagram Content & Growth Retainer',
+          proposalNumber: 'SCP-2026-014',
+          validUntil: getFutureDateString(10),
+          currency: 'USD',
+          summary:
+            'Turn your Instagram presence into a consistent local client acquisition engine with planned visual storytelling, short-form Reels, and monthly conversion reporting.',
+          taxRate: 0,
+          discountPercent: 0,
+          deliveryTime: 'Monthly retainer',
+          paymentTerms: 'Billed on the 1st of each month',
+          notes: 'Content calendar is shared 5 days before each month for quick approval.',
+          items: [
+            { id: generateId('it'), title: '12 Branded Posts & Carousel Designs', description: 'On-brand educational, testimonial, and offer posts', qty: 1, price: 950, optional: false, selected: true },
+            { id: generateId('it'), title: '6 Short-Form Reels Edits', description: 'Dynamic pacing, captions, hooks, and custom cover frames', qty: 1, price: 750, optional: false, selected: true },
+            { id: generateId('it'), title: 'Meta Paid Ads Management', description: 'Campaign setup, audience testing, and weekly optimization (ad spend separate)', qty: 1, price: 650, optional: true, selected: false },
+            { id: generateId('it'), title: 'Half-Day On-Site Content Shoot', description: '4 hours of studio photo & video capture with full raw archive', qty: 1, price: 550, optional: true, selected: false }
+          ]
+        })
+      },
+      {
+        id: 'brand',
+        label: 'Brand Identity & Logo',
+        desc: 'Logo system, guide & kit',
+        build: () => ({
+          lang: 'en',
+          senderName: 'Mert Kaya Design',
+          senderRole: 'Brand & Visual Identity Designer',
+          senderEmail: 'mert@mertkayadesign.com',
+          senderPhone: '14155550192',
+          accent: 'emerald',
+          clientName: 'Luma Botanicals',
+          clientContact: 'Emma Ross',
+          title: 'Complete Brand Identity & Logo System',
+          proposalNumber: 'SCP-2026-022',
+          validUntil: getFutureDateString(14),
+          currency: 'USD',
+          summary:
+            'A distinctive, timeless brand identity engineered to stand out across digital channels and print packaging without losing clarity.',
+          taxRate: 0,
+          discountPercent: 0,
+          deliveryTime: '7 business days',
+          paymentTerms: '50% deposit, 50% before final files',
+          notes: 'Full vector source files (SVG, AI, PDF, PNG) included upon final sign-off.',
+          items: [
+            { id: generateId('it'), title: 'Logo Design (3 Original Concepts)', description: 'Primary mark, icon lockup, and light/dark usage variations', qty: 1, price: 1400, optional: false, selected: true },
+            { id: generateId('it'), title: 'Color & Typography Brand Guide', description: 'Digital/print color specs and type hierarchy PDF handbook', qty: 1, price: 550, optional: false, selected: true },
+            { id: generateId('it'), title: 'Social Media Template Kit (10 Figma/Canva Templates)', description: 'Editable post and story layouts for your team', qty: 1, price: 400, optional: true, selected: false },
+            { id: generateId('it'), title: 'Packaging & Label Design (3 SKUs)', description: 'Print-ready dieline packaging files', qty: 1, price: 850, optional: true, selected: false }
+          ]
+        })
+      },
+      {
+        id: 'video',
+        label: 'Video Editing',
+        desc: 'Reels / Shorts editing pack',
+        build: () => ({
+          lang: 'en',
+          senderName: 'FrameCut Studio',
+          senderRole: 'Short-Form Video & Motion Editor',
+          senderEmail: 'hello@framecut.co',
+          senderPhone: '14155550192',
+          accent: 'violet',
+          clientName: 'Atlas Academy',
+          clientContact: 'Daniel Brooks',
+          title: 'Monthly Short-Form Video Editing Package',
+          proposalNumber: 'SCP-2026-031',
+          validUntil: getFutureDateString(14),
+          currency: 'USD',
+          summary:
+            'Retention-focused short-form editing with crisp pacing, animated subtitles, sound design, and color polish built for Reels, Shorts, and TikTok.',
+          taxRate: 0,
+          discountPercent: 0,
+          deliveryTime: '48 hours per video',
+          paymentTerms: 'Upfront at start of monthly cycle',
+          notes: 'Includes 2 revision rounds per video.',
+          items: [
+            { id: generateId('it'), title: 'Vertical Short-Form Video Edit (up to 60s)', description: 'Pacing, sound cleanup, music sync, and kinetic subtitles', qty: 8, price: 140, optional: false, selected: true },
+            { id: generateId('it'), title: 'Custom Thumbnail Pack (8 Covers)', description: 'High-CTR cover visuals aligned with your channel style', qty: 1, price: 240, optional: true, selected: false },
+            { id: generateId('it'), title: '24-Hour Priority Turnaround', description: 'Next-day delivery for time-sensitive campaign clips', qty: 1, price: 320, optional: true, selected: false }
+          ]
+        })
+      }
+    ],
+    tr: [
+      {
+        id: 'web',
+        label: 'Web Tasarım & Geliştirme',
+        desc: 'Kurumsal site + dönüşüm paketi',
+        build: () => ({
+          lang: 'tr',
+          senderName: 'Studio Nova',
+          senderRole: 'Web Tasarım & Dijital Ürün Stüdyosu',
+          senderEmail: 'merhaba@studionova.co',
+          senderPhone: '905551234567',
+          accent: 'blue',
+          clientName: 'Kuzey Kahve Kavurucuları',
+          clientContact: 'Selin Yılmaz',
+          title: 'Kurumsal Web Sitesi & Online Sipariş Yenilemesi',
+          proposalNumber: 'SCP-2026-001',
+          validUntil: getFutureDateString(14),
+          currency: 'TRY',
+          summary:
+            'Mevcut web sitenizi mobil öncelikli, yüksek hızlı ve satış dönüşümüne odaklı modern bir arayüzle yeniliyoruz. Ziyaretçilerin ürünlerinizi 3 saniyede anlayıp tek tıkla sipariş veya toptan teklif bırakabilmesini hedefliyoruz.',
+          taxRate: 20,
+          discountPercent: 0,
+          deliveryTime: '10 iş günü',
+          paymentTerms: '%50 proje başlangıcında, %50 teslimde',
+          notes: 'Fiyata 2 tur tasarım revizyonu ve teslim sonrası 14 gün teknik destek dahildir.',
+          items: [
+            { id: generateId('it'), title: 'Özel UI/UX Tasarım & Mobil Uyumlu Arayüz', description: 'Ana sayfa, ürün vitrini, hakkımızda ve iletişim sayfalarının sıfırdan tasarımı', qty: 1, price: 18500, optional: false, selected: true },
+            { id: generateId('it'), title: 'Frontend Geliştirme & Performans Optimizasyonu', description: 'Hızlı açılış, temiz kod yapısı ve canlı domain yayını', qty: 1, price: 14000, optional: false, selected: true },
+            { id: generateId('it'), title: 'Temel SEO & Google Analytics Kurulumu', description: 'Meta etiketleri, site haritası ve dönüşüm ölçüm bağlantıları', qty: 1, price: 4500, optional: true, selected: false },
+            { id: generateId('it'), title: 'İngilizce Dil Desteği (Çoklu Dil)', description: 'Tüm sayfalar için TR / EN dil geçiş altyapısı', qty: 1, price: 6000, optional: true, selected: false },
+            { id: generateId('it'), title: 'Öncelikli Ekspres Teslimat (5 İş Günü)', description: 'Projenin öncelikli takvime alınarak yarı sürede teslimi', qty: 1, price: 5500, optional: true, selected: false }
+          ]
+        })
+      },
+      {
+        id: 'social',
+        label: 'Sosyal Medya Yönetimi',
+        desc: 'Aylık içerik, Reels & reklam',
+        build: () => ({
+          lang: 'tr',
+          senderName: 'Piksel & Strateji',
+          senderRole: 'Sosyal Medya & Performans Ajansı',
+          senderEmail: 'iletisim@pikselstrateji.com',
+          senderPhone: '905551234567',
+          accent: 'rose',
+          clientName: 'Vela Pilates Studio',
+          clientContact: 'Deniz Arslan',
+          title: 'Aylık Instagram İçerik ve Büyüme Yönetimi',
+          proposalNumber: 'SCP-2026-014',
+          validUntil: getFutureDateString(10),
+          currency: 'TRY',
+          summary:
+            'Markanızın Instagram hesabını düzenli, estetik ve yerel müşteri kazandıran bir vitrine dönüştürüyoruz. İçerik takvimi, Reels kurgusu ve aylık performans raporlaması tek pakette sunulur.',
+          taxRate: 20,
+          discountPercent: 0,
+          deliveryTime: 'Aylık düzenli çalışma',
+          paymentTerms: 'Her ayın 1. iş günü peşin',
+          notes: 'İçerik takvimi her ayın başında onayınıza sunulur; onay sonrası planlanır.',
+          items: [
+            { id: generateId('it'), title: '12 Özgün Gönderi & Story Tasarımı', description: 'Marka renklerine uyumlu carousel, duyuru ve bilgilendirici içerikler', qty: 1, price: 12000, optional: false, selected: true },
+            { id: generateId('it'), title: '6 Adet Reels Video Kurgusu', description: 'Trend ses, dinamik altyazı ve kapak görseli dahil kurgu', qty: 1, price: 9000, optional: false, selected: true },
+            { id: generateId('it'), title: 'Meta (Instagram/Facebook) Reklam Yönetimi', description: 'Hedef kitle kurulumu, A/B testi ve haftalık optimizasyon (reklam bütçesi hariç)', qty: 1, price: 7500, optional: true, selected: false },
+            { id: generateId('it'), title: 'Yerinde Aylık Fotoğraf & Video Çekimi (Yarım Gün)', description: 'Stüdyoda 4 saatlik profesyonel çekim ve ham arşiv teslimi', qty: 1, price: 6500, optional: true, selected: false }
+          ]
+        })
+      },
+      {
+        id: 'brand',
+        label: 'Marka Kimliği & Logo',
+        desc: 'Logo, rehber & kurumsal kit',
+        build: () => ({
+          lang: 'tr',
+          senderName: 'Mert Kaya Design',
+          senderRole: 'Marka & Görsel Kimlik Tasarımcısı',
+          senderEmail: 'mert@mertkayadesign.com',
+          senderPhone: '905551234567',
+          accent: 'emerald',
+          clientName: 'Luma Doğal Kozmetik',
+          clientContact: 'Ece Demir',
+          title: 'Baştan Sona Marka Kimliği ve Logo Tasarımı',
+          proposalNumber: 'SCP-2026-022',
+          validUntil: getFutureDateString(14),
+          currency: 'TRY',
+          summary:
+            'Rakiplerden ilk bakışta ayrışan, hem dijitalde hem baskıda sorunsuz çalışan zamansız bir marka kimliği oluşturuyoruz.',
+          taxRate: 0,
+          discountPercent: 0,
+          deliveryTime: '7 iş günü',
+          paymentTerms: '%50 başlangıç, %50 final dosyalar öncesi',
+          notes: 'Tüm vektörel kaynak dosyalar (SVG, AI, PDF, PNG) eksiksiz teslim edilir.',
+          items: [
+            { id: generateId('it'), title: 'Logo Tasarımı (3 Özgün Konsept)', description: 'Ana logo, ikon varyasyonu ve açık/koyu zemin kullanımları', qty: 1, price: 15000, optional: false, selected: true },
+            { id: generateId('it'), title: 'Marka Renk & Tipografi Rehberi', description: 'Web ve baskı renk kodları, yazı tipi hiyerarşisi PDF kılavuzu', qty: 1, price: 6000, optional: false, selected: true },
+            { id: generateId('it'), title: 'Sosyal Medya Şablon Kiti (10 Figma/Canva Şablonu)', description: 'Ekibinizin kolayca düzenleyebileceği hazır paylaşım şablonları', qty: 1, price: 4500, optional: true, selected: false },
+            { id: generateId('it'), title: 'Ürün Ambalaj / Etiket Tasarımı (3 SKU)', description: 'Baskıya hazır bıçak izli kutu ve şişe etiket tasarımları', qty: 1, price: 8500, optional: true, selected: false }
+          ]
+        })
+      },
+      {
+        id: 'video',
+        label: 'Video Kurgu & Prodüksiyon',
+        desc: 'YouTube / Reels kurgu paketi',
+        build: () => ({
+          lang: 'tr',
+          senderName: 'FrameCut Studio',
+          senderRole: 'Video Kurgu & Motion Design',
+          senderEmail: 'hello@framecut.co',
+          senderPhone: '905551234567',
+          accent: 'violet',
+          clientName: 'Atlas Akademi',
+          clientContact: 'Burak Şahin',
+          title: 'Aylık Kısa Video (Reels / Shorts) Kurgu Paketi',
+          proposalNumber: 'SCP-2026-031',
+          validUntil: getFutureDateString(14),
+          currency: 'TRY',
+          summary:
+            'Ham kayıtlarınızı izlenme süresini artıran dinamik kesimler, modern altyazılar, ses tasarımı ve renk düzenlemesiyle yayına hazır hale getiriyoruz.',
+          taxRate: 20,
+          discountPercent: 0,
+          deliveryTime: 'Video başına 48 saat',
+          paymentTerms: 'Aylık paket başlangıcında peşin',
+          notes: 'Her video için 2 revizyon turu pakete dahildir.',
+          items: [
+            { id: generateId('it'), title: 'Kısa Dikey Video Kurgusu (60 sn’ye kadar)', description: 'Kurgu, ritim, ses temizleme, müzik ve dinamik Türkçe altyazı', qty: 8, price: 1500, optional: false, selected: true },
+            { id: generateId('it'), title: 'Özel Kapak (Thumbnail) Tasarımı', description: 'Tıklanma oranını artıran 8 adet video kapak görseli', qty: 1, price: 2800, optional: true, selected: false },
+            { id: generateId('it'), title: '24 Saat Ekspres Teslimat Opsiyonu', description: 'Acil kampanya videoları için ertesi gün teslim önceliği', qty: 1, price: 3500, optional: true, selected: false }
+          ]
+        })
+      }
+    ]
+  };
 
-  // Durum
+  function detectInitialLang() {
+    const param = new URLSearchParams(window.location.search).get('lang');
+    if (param === 'tr' || param === 'en') return param;
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === 'tr' || saved === 'en') return saved;
+    } catch {
+      // ignore
+    }
+    return (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+  }
+
   const state = {
+    lang: detectInitialLang(),
     proposals: [],
     activeId: null,
     proposal: null,
@@ -297,8 +556,9 @@
     toastTimer: null
   };
 
-  // DOM
   const els = {
+    brandHomeLink: document.getElementById('brandHomeLink'),
+    langBtns: document.querySelectorAll('.lang-btn'),
     previewReturnBar: document.getElementById('previewReturnBar'),
     returnCopyLinkBtn: document.getElementById('returnCopyLinkBtn'),
     returnToEditorBtn: document.getElementById('returnToEditorBtn'),
@@ -387,9 +647,16 @@
     toast: document.getElementById('toast')
   };
 
-  // Yardımcılar
-  function formatMoney(amount, currencyCode = 'TRY') {
-    const cfg = CURRENCIES[currencyCode] || CURRENCIES.TRY;
+  function getNested(obj, path) {
+    return path.split('.').reduce((acc, k) => (acc ? acc[k] : undefined), obj);
+  }
+
+  function t() {
+    return UI_COPY[state.lang] || UI_COPY.en;
+  }
+
+  function formatMoney(amount, currencyCode = 'USD') {
+    const cfg = CURRENCIES[currencyCode] || CURRENCIES.USD;
     return new Intl.NumberFormat(cfg.locale, {
       style: 'currency',
       currency: cfg.currency,
@@ -398,14 +665,15 @@
     }).format(amount || 0);
   }
 
-  function formatTurkishDate(dateStr) {
-    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return 'Belirtilmedi';
-    const months = [
-      'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
-      'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
-    ];
+  function formatDisplayDate(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return t().doc.notSet;
     const [y, m, d] = dateStr.split('-').map(Number);
-    return `${d} ${months[m - 1]} ${y}`;
+    const dateObj = new Date(y, m - 1, d);
+    return dateObj.toLocaleDateString(state.lang === 'tr' ? 'tr-TR' : 'en-US', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
   }
 
   function getDaysRemaining(dateStr) {
@@ -417,7 +685,7 @@
   }
 
   function getInitials(name) {
-    const parts = (name || 'TL').trim().split(/\s+/).filter(Boolean);
+    const parts = (name || 'SS').trim().split(/\s+/).filter(Boolean);
     if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
     return (parts[0][0] + parts[1][0]).toUpperCase();
   }
@@ -466,9 +734,10 @@
     };
   }
 
-  // Sıfır-Sunucu URL Paylaşım Kodlaması (UTF-8 Safe Base64URL)
+  // Zero-Server Share Encoding (#scope=..., also reads legacy #teklif=...)
   function encodeProposalToHash(proposal) {
     const compact = {
+      lg: state.lang,
       sn: proposal.senderName,
       sr: proposal.senderRole,
       se: proposal.senderEmail,
@@ -519,6 +788,7 @@
 
       return {
         id: 'shared',
+        lang: c.lg === 'tr' || c.lg === 'en' ? c.lg : c.cu === 'TRY' ? 'tr' : 'en',
         senderName: String(c.sn || ''),
         senderRole: String(c.sr || ''),
         senderEmail: String(c.se || ''),
@@ -526,10 +796,10 @@
         accent: String(c.ac || 'blue'),
         clientName: String(c.cn || ''),
         clientContact: String(c.cc || ''),
-        title: String(c.t || 'Proje Teklifi'),
-        proposalNumber: String(c.no || 'TKL-2026-001'),
+        title: String(c.t || 'Project Proposal'),
+        proposalNumber: String(c.no || 'SCP-2026-001'),
         validUntil: String(c.vu || ''),
-        currency: CURRENCIES[c.cu] ? c.cu : 'TRY',
+        currency: CURRENCIES[c.cu] ? c.cu : 'USD',
         summary: String(c.su || ''),
         taxRate: Number(c.tx) || 0,
         discountPercent: Number(c.dc) || 0,
@@ -554,13 +824,13 @@
   function buildShareUrl(proposal) {
     const encoded = encodeProposalToHash(proposal);
     const base = `${window.location.origin}${window.location.pathname}`;
-    return `${base}#teklif=${encoded}`;
+    return `${base}#scope=${encoded}`;
   }
 
-  // Yerel Depolama
+  // Storage (auto-migrates legacy key if present)
   function loadProposals() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? parsed : [];
@@ -574,25 +844,25 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.proposals));
     } catch {
-      showToast('Değişiklikler yerel depolamaya kaydedilemedi.');
+      showToast(t().toasts.saveErr);
     }
   }
 
-  function createProposalFromTemplate(templateId) {
-    const tpl = TEMPLATES.find((t) => t.id === templateId) || TEMPLATES[0];
-    const data = tpl.build();
+  function createProposalFromTemplate(templateId, lang = state.lang) {
+    const pool = TEMPLATES_BY_LANG[lang] || TEMPLATES_BY_LANG.en;
+    const tpl = pool.find((item) => item.id === templateId) || pool[0];
     return {
       id: generateId('prop'),
       updatedAt: Date.now(),
-      ...data
+      ...tpl.build()
     };
   }
 
-  // Editör Kontrolleri Başlatma
-  function initStaticControls() {
-    // Hazır şablon butonları
+  // Static Controls & i18n
+  function renderTemplateButtons() {
+    const pool = TEMPLATES_BY_LANG[state.lang] || TEMPLATES_BY_LANG.en;
     els.templateGrid.innerHTML = '';
-    TEMPLATES.forEach((tpl) => {
+    pool.forEach((tpl) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'template-btn';
@@ -600,18 +870,19 @@
       btn.addEventListener('click', () => applyTemplateToCurrent(tpl.id));
       els.templateGrid.appendChild(btn);
     });
+  }
 
-    // Marka renk paleti
+  function renderAccentPalette() {
     els.accentPalette.innerHTML = '';
     ACCENTS.forEach((acc) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'accent-swatch';
       btn.style.backgroundColor = acc.color;
-      btn.title = acc.name;
+      btn.title = acc.name[state.lang] || acc.name.en;
       btn.dataset.accentId = acc.id;
       btn.setAttribute('role', 'radio');
-      btn.setAttribute('aria-label', acc.name);
+      btn.setAttribute('aria-label', acc.name[state.lang] || acc.name.en);
       btn.addEventListener('click', () => {
         state.proposal.accent = acc.id;
         applyAccent(acc.id);
@@ -621,14 +892,49 @@
     });
   }
 
+  function applyUiLanguage(lang) {
+    state.lang = lang === 'tr' ? 'tr' : 'en';
+    document.documentElement.lang = state.lang;
+    try {
+      localStorage.setItem(LANG_KEY, state.lang);
+    } catch {
+      // ignore
+    }
+
+    const copy = t();
+    els.brandHomeLink.href = `index.html?lang=${state.lang}`;
+
+    els.langBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.lang === state.lang);
+    });
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const val = getNested(copy, el.dataset.i18n);
+      if (typeof val === 'string') el.textContent = val;
+    });
+
+    els.approverName.placeholder = copy.approval.namePh;
+    els.approverNote.placeholder = copy.approval.notePh;
+
+    renderTemplateButtons();
+    renderAccentPalette();
+
+    if (state.proposal) {
+      applyAccent(state.proposal.accent);
+      renderItemsEditor();
+      renderSavedProposalsSelect();
+      renderPreview();
+    }
+  }
+
   function renderSavedProposalsSelect() {
     els.savedProposalsSelect.innerHTML = '';
     state.proposals.forEach((p) => {
       const opt = document.createElement('option');
       opt.value = p.id;
       const fullLabel = p.clientName
-        ? `${p.clientName} — ${p.title || 'Teklif'}`
-        : p.title || 'Adsız Teklif';
+        ? `${p.clientName} — ${p.title || t().editor.untitled}`
+        : p.title || t().editor.untitled;
       opt.textContent = fullLabel.length > 26 ? `${fullLabel.slice(0, 25)}…` : fullLabel;
       opt.title = fullLabel;
       els.savedProposalsSelect.appendChild(opt);
@@ -650,9 +956,9 @@
     els.proposalTitle.value = p.title || '';
     els.proposalNumber.value = p.proposalNumber || '';
     els.validUntil.value = p.validUntil || '';
-    els.currencySelect.value = p.currency || 'TRY';
+    els.currencySelect.value = p.currency || 'USD';
     els.proposalSummary.value = p.summary || '';
-    els.taxRateSelect.value = String(p.taxRate ?? 20);
+    els.taxRateSelect.value = String(p.taxRate ?? 0);
     els.discountPercent.value = String(p.discountPercent ?? 0);
     els.deliveryTime.value = p.deliveryTime || '';
     els.paymentTerms.value = p.paymentTerms || '';
@@ -664,6 +970,7 @@
   }
 
   function renderItemsEditor() {
+    const copy = t().editor;
     els.itemsEditorList.innerHTML = '';
     state.proposal.items.forEach((item) => {
       const card = document.createElement('div');
@@ -674,7 +981,7 @@
 
       const titleInput = document.createElement('input');
       titleInput.type = 'text';
-      titleInput.placeholder = item.optional ? 'Opsiyonel paket adı' : 'Hizmet kalemi adı';
+      titleInput.placeholder = item.optional ? copy.optTitlePh : copy.itemTitlePh;
       titleInput.value = item.title;
       titleInput.addEventListener('input', (e) => {
         item.title = e.target.value;
@@ -684,8 +991,7 @@
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'icon-btn danger-hover';
-      delBtn.title = 'Kalemi sil';
-      delBtn.setAttribute('aria-label', 'Kalemi sil');
+      delBtn.setAttribute('aria-label', 'Delete item');
       delBtn.innerHTML = `
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 6 6 18M6 6l12 12" />
@@ -701,7 +1007,7 @@
       const descInput = document.createElement('input');
       descInput.type = 'text';
       descInput.className = 'item-desc-input';
-      descInput.placeholder = 'Kısa kapsam açıklaması (isteğe bağlı)';
+      descInput.placeholder = copy.itemDescPh;
       descInput.value = item.description || '';
       descInput.addEventListener('input', (e) => {
         item.description = e.target.value;
@@ -714,7 +1020,7 @@
       const qtyWrap = document.createElement('div');
       qtyWrap.className = 'mini-field';
       const qtyLbl = document.createElement('span');
-      qtyLbl.textContent = 'Adet';
+      qtyLbl.textContent = copy.qtyLabel;
       const qtyInput = document.createElement('input');
       qtyInput.type = 'number';
       qtyInput.min = '1';
@@ -729,7 +1035,7 @@
       const priceWrap = document.createElement('div');
       priceWrap.className = 'mini-field';
       const priceLbl = document.createElement('span');
-      priceLbl.textContent = 'Birim';
+      priceLbl.textContent = copy.unitLabel;
       const priceInput = document.createElement('input');
       priceInput.type = 'number';
       priceInput.min = '0';
@@ -753,7 +1059,7 @@
         persistAndRenderPreview();
       });
       const optText = document.createElement('span');
-      optText.textContent = 'Opsiyonel';
+      optText.textContent = copy.optToggle;
       optLabel.append(optCheck, optText);
 
       bottomRow.append(qtyWrap, priceWrap, optLabel);
@@ -762,34 +1068,34 @@
     });
   }
 
-  // Canlı Müşteri Belgesi Render
   function renderPreview() {
     const p = state.proposal;
+    const copy = t();
     const totals = calculateTotals(p);
-    const cur = p.currency || 'TRY';
+    const cur = p.currency || 'USD';
 
-    document.title = p.title ? `${p.title} — TeklifLink` : 'TeklifLink';
+    document.title = p.title ? `${p.title} — SendScope` : 'SendScope';
     applyAccent(p.accent);
 
     els.liveTotalPill.textContent = formatMoney(totals.grandTotal, cur);
-    els.docSenderAvatar.textContent = getInitials(p.senderName || 'TL');
-    els.docSenderName.textContent = p.senderName || 'Ajans / Freelancer Adı';
-    els.docSenderRole.textContent = p.senderRole || 'Dijital Hizmetler';
-    els.docProposalNumber.textContent = p.proposalNumber || 'TKL-2026-001';
+    els.docSenderAvatar.textContent = getInitials(p.senderName || 'SS');
+    els.docSenderName.textContent = p.senderName || copy.doc.defaultSender;
+    els.docSenderRole.textContent = p.senderRole || copy.doc.defaultRole;
+    els.docProposalNumber.textContent = p.proposalNumber || 'SCP-2026-001';
 
     const daysLeft = getDaysRemaining(p.validUntil);
     if (daysLeft === null) {
-      els.docValidBadge.textContent = 'Teklif Aktif';
+      els.docValidBadge.textContent = copy.doc.active;
     } else if (daysLeft < 0) {
-      els.docValidBadge.textContent = 'Süresi Doldu';
+      els.docValidBadge.textContent = copy.doc.expired;
     } else if (daysLeft === 0) {
-      els.docValidBadge.textContent = 'Bugün Son Gün';
+      els.docValidBadge.textContent = copy.doc.lastDay;
     } else {
-      els.docValidBadge.textContent = `${daysLeft} gün geçerli`;
+      els.docValidBadge.textContent = copy.doc.daysLeft(daysLeft);
     }
 
-    els.docTitle.textContent = p.title || 'Proje Teklifi';
-    els.docClientName.textContent = p.clientName || 'Müşteri Firma';
+    els.docTitle.textContent = p.title || copy.doc.kicker;
+    els.docClientName.textContent = p.clientName || copy.doc.defaultClient;
     if (p.clientContact && p.clientContact.trim()) {
       els.docClientContact.textContent = p.clientContact.trim();
       els.docClientContactWrap.classList.remove('hidden');
@@ -797,19 +1103,18 @@
       els.docClientContactWrap.classList.add('hidden');
     }
 
-    // Özet
     const summaryText = (p.summary || '').trim();
     els.docSummarySection.classList.toggle('hidden', !summaryText);
     els.docSummary.textContent = summaryText;
 
-    // Ana Kalemler
-    els.docCoreCount.textContent = `${totals.coreItems.length} kalem`;
+    // Core items
+    els.docCoreCount.textContent = copy.doc.itemsCount(totals.coreItems.length);
     els.docCoreList.innerHTML = '';
 
     if (totals.coreItems.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'doc-item-row';
-      empty.textContent = 'Henüz ana hizmet kalemi eklenmedi.';
+      empty.textContent = copy.doc.emptyCore;
       els.docCoreList.appendChild(empty);
     } else {
       totals.coreItems.forEach((item) => {
@@ -819,7 +1124,7 @@
         const left = document.createElement('div');
         const title = document.createElement('div');
         title.className = 'doc-item-title';
-        title.textContent = item.title || 'Hizmet Kalemi';
+        title.textContent = item.title || copy.editor.newCoreTitle;
         left.appendChild(title);
 
         if (item.description) {
@@ -849,9 +1154,12 @@
       });
     }
 
-    // Opsiyonel Paketler
+    // Optional add-ons
     els.docOptionalSection.classList.toggle('hidden', totals.optionalItems.length === 0);
-    els.docOptionalSelectedBadge.textContent = `${totals.selectedOptionals.length} / ${totals.optionalItems.length} seçili`;
+    els.docOptionalSelectedBadge.textContent = copy.doc.selectedCount(
+      totals.selectedOptionals.length,
+      totals.optionalItems.length
+    );
     els.docOptionalList.innerHTML = '';
 
     totals.optionalItems.forEach((item) => {
@@ -872,7 +1180,7 @@
       const textCol = document.createElement('div');
       const title = document.createElement('div');
       title.className = 'doc-item-title';
-      title.textContent = item.title || 'Opsiyonel Paket';
+      title.textContent = item.title || copy.editor.newOptTitle;
       textCol.appendChild(title);
 
       if (item.description) {
@@ -892,19 +1200,17 @@
       card.append(left, pricePill);
       card.addEventListener('click', () => {
         item.selected = !item.selected;
-        if (state.approval) {
-          state.approval = null;
-        }
+        if (state.approval) state.approval = null;
         persistAndRenderPreview();
       });
 
       els.docOptionalList.appendChild(card);
     });
 
-    // Koşullar & Toplamlar
-    els.docDeliveryTime.textContent = p.deliveryTime || 'Belirtilmedi';
-    els.docPaymentTerms.textContent = p.paymentTerms || 'Belirtilmedi';
-    els.docValidDateText.textContent = formatTurkishDate(p.validUntil);
+    // Terms & Totals
+    els.docDeliveryTime.textContent = p.deliveryTime || copy.doc.notSet;
+    els.docPaymentTerms.textContent = p.paymentTerms || copy.doc.notSet;
+    els.docValidDateText.textContent = formatDisplayDate(p.validUntil);
 
     const notesText = (p.notes || '').trim();
     els.docAdditionalNotes.classList.toggle('hidden', !notesText);
@@ -916,26 +1222,25 @@
     els.docOptionalSubtotal.textContent = `+${formatMoney(totals.optionalSubtotal, cur)}`;
 
     els.docDiscountRow.classList.toggle('hidden', totals.discountAmount <= 0);
-    els.docDiscountLabel.textContent = `İndirim (%${totals.discountPct})`;
+    els.docDiscountLabel.textContent = copy.doc.discount(totals.discountPct);
     els.docDiscountAmount.textContent = `-${formatMoney(totals.discountAmount, cur)}`;
 
     els.docTaxRow.classList.toggle('hidden', totals.taxRate <= 0);
-    els.docTaxLabel.textContent = `KDV (%${totals.taxRate})`;
+    els.docTaxLabel.textContent = copy.doc.tax(totals.taxRate);
     els.docTaxAmount.textContent = formatMoney(totals.taxAmount, cur);
 
     els.docGrandTotal.textContent = formatMoney(totals.grandTotal, cur);
 
-    // Onay durumu
     renderApprovalState(totals);
 
-    // Alt iletişim
     const contacts = [p.senderName, p.senderEmail, p.senderPhone].filter(Boolean);
     els.docFooterContact.textContent = contacts.join(' • ');
   }
 
   function renderApprovalState(totals) {
     const p = state.proposal;
-    const cur = p.currency || 'TRY';
+    const copy = t().approval;
+    const cur = p.currency || 'USD';
 
     if (!state.approval) {
       els.approvalFormBox.classList.remove('hidden');
@@ -947,24 +1252,14 @@
     els.approvalConfirmedBox.classList.remove('hidden');
 
     const { approverName, approverNote, timestamp, code } = state.approval;
-    els.confirmedMetaText.textContent = `${approverName} tarafından ${timestamp} tarihinde onaylandı • Onay Kodu: ${code}`;
+    els.confirmedMetaText.textContent = copy.confirmedMeta(approverName, timestamp, code);
 
     const optNames = totals.selectedOptionals.map((o) => o.title);
-    const optSummary = optNames.length > 0 ? `Ek paketler: ${optNames.join(', ')}` : 'Ek paket seçilmedi';
-    const notePart = approverNote ? ` • Not: "${approverNote}"` : '';
-    els.confirmedSummaryLine.textContent = `Onaylanan Toplam: ${formatMoney(totals.grandTotal, cur)} • ${optSummary}${notePart}`;
+    const optSummary = optNames.length > 0 ? copy.extrasList(optNames.join(', ')) : copy.noExtras;
+    const totalFmt = formatMoney(totals.grandTotal, cur);
+    els.confirmedSummaryLine.textContent = copy.summaryLine(totalFmt, optSummary, approverNote);
 
-    const confirmMessage = [
-      `Merhaba ${p.senderName || ''},`,
-      `"${p.title}" (${p.proposalNumber}) teklifini onaylıyorum.`,
-      `Onaylayan: ${approverName}`,
-      `Onaylanan Toplam: ${formatMoney(totals.grandTotal, cur)}`,
-      optNames.length > 0 ? `Seçilen Ek Paketler: ${optNames.join(', ')}` : 'Ek Paket: Yok',
-      approverNote ? `Not: ${approverNote}` : '',
-      `Onay Kodu: ${code}`
-    ]
-      .filter(Boolean)
-      .join('\n');
+    const confirmMessage = copy.confirmMsg(p, approverName, totalFmt, optNames, approverNote, code);
 
     const cleanPhone = String(p.senderPhone || '').replace(/\D/g, '');
     if (cleanPhone.length >= 10) {
@@ -975,7 +1270,7 @@
     }
 
     if (p.senderEmail && p.senderEmail.includes('@')) {
-      const subject = `Teklif Onayı: ${p.title} (${p.proposalNumber})`;
+      const subject = copy.emailSubject(p);
       els.emailConfirmLink.href = `mailto:${encodeURIComponent(p.senderEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(confirmMessage)}`;
       els.emailConfirmLink.classList.remove('hidden');
     } else {
@@ -999,29 +1294,26 @@
     els.approvalError.classList.add('hidden');
   }
 
-  // Şablon ve Çoklu Teklif İşlemleri
   function applyTemplateToCurrent(templateId) {
-    const fresh = createProposalFromTemplate(templateId);
+    const fresh = createProposalFromTemplate(templateId, state.lang);
     fresh.id = state.proposal.id;
     const idx = state.proposals.findIndex((p) => p.id === state.proposal.id);
-    if (idx !== -1) {
-      state.proposals[idx] = fresh;
-    }
+    if (idx !== -1) state.proposals[idx] = fresh;
     state.proposal = fresh;
     resetApprovalInputs();
     saveProposals();
     syncEditorFromProposal();
     renderPreview();
-    showToast('Şablon uygulandı.');
+    showToast(t().toasts.tplApplied);
   }
 
   function createNewProposal() {
     const nextNum = state.proposals.length + 1;
-    const created = createProposalFromTemplate('web');
-    created.proposalNumber = `TKL-2026-${String(nextNum).padStart(3, '0')}`;
-    created.clientName = 'Yeni Müşteri';
+    const created = createProposalFromTemplate('web', state.lang);
+    created.proposalNumber = `SCP-2026-${String(nextNum).padStart(3, '0')}`;
+    created.clientName = t().editor.newClient;
     created.clientContact = '';
-    created.title = `Yeni Proje Teklifi #${nextNum}`;
+    created.title = t().editor.newPropTitle(nextNum);
     state.proposals.unshift(created);
     state.activeId = created.id;
     state.proposal = created;
@@ -1029,7 +1321,7 @@
     saveProposals();
     syncEditorFromProposal();
     renderPreview();
-    showToast('Yeni teklif oluşturuldu.');
+    showToast(t().toasts.created);
   }
 
   function deleteCurrentProposal() {
@@ -1041,16 +1333,17 @@
     saveProposals();
     syncEditorFromProposal();
     renderPreview();
-    showToast('Teklif silindi.');
+    showToast(t().toasts.deleted);
   }
 
   function addItem(isOptional) {
+    const defaultPrice = state.proposal.currency === 'TRY' ? (isOptional ? 3000 : 5000) : (isOptional ? 350 : 750);
     state.proposal.items.push({
       id: generateId('it'),
-      title: isOptional ? 'Yeni Opsiyonel Paket' : 'Yeni Hizmet Kalemi',
+      title: isOptional ? t().editor.newOptTitle : t().editor.newCoreTitle,
       description: '',
       qty: 1,
-      price: isOptional ? 3000 : 5000,
+      price: defaultPrice,
       optional: isOptional,
       selected: !isOptional
     });
@@ -1058,7 +1351,6 @@
     persistAndRenderPreview();
   }
 
-  // Paylaşım & Görünüm Modları
   async function copyShareLink() {
     const url = buildShareUrl(state.proposal);
     try {
@@ -1067,10 +1359,10 @@
       } else {
         fallbackCopy(url);
       }
-      showToast('Müşteri teklif linki panoya kopyalandı.');
+      showToast(t().toasts.copied);
     } catch {
       fallbackCopy(url);
-      showToast('Müşteri teklif linki kopyalandı.');
+      showToast(t().toasts.copied);
     }
   }
 
@@ -1109,8 +1401,11 @@
     }, 3000);
   }
 
-  // Olay Dinleyicileri
   function bindEvents() {
+    els.langBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyUiLanguage(btn.dataset.lang));
+    });
+
     const fieldBindings = [
       ['senderName', 'senderName'],
       ['senderRole', 'senderRole'],
@@ -1176,14 +1471,13 @@
       tab.addEventListener('click', () => setMobileView(tab.dataset.view));
     });
 
-    // Dijital Onay Formu
     els.approvalForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = els.approverName.value.trim();
       const note = els.approverNote.value.trim();
 
       if (!name) {
-        els.approvalError.textContent = 'Onay için lütfen adınızı ve soyadınızı girin.';
+        els.approvalError.textContent = t().approval.errorName;
         els.approvalError.classList.remove('hidden');
         els.approverName.focus();
         return;
@@ -1191,24 +1485,18 @@
 
       els.approvalError.classList.add('hidden');
       const now = new Date();
-      const timestamp = now.toLocaleString('tr-TR', {
+      const timestamp = now.toLocaleString(state.lang === 'tr' ? 'tr-TR' : 'en-US', {
         day: '2-digit',
         month: 'long',
         year: 'numeric',
         hour: '2-digit',
         minute: '2-digit'
       });
-      const code = `ONAY-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+      const code = `${t().approval.codePrefix}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 
-      state.approval = {
-        approverName: name,
-        approverNote: note,
-        timestamp,
-        code
-      };
-
+      state.approval = { approverName: name, approverNote: note, timestamp, code };
       renderPreview();
-      showToast('Teklif dijital olarak onaylandı.');
+      showToast(t().toasts.approved);
     });
 
     els.resetApprovalBtn.addEventListener('click', () => {
@@ -1217,19 +1505,19 @@
     });
   }
 
-  // Başlatma
   function init() {
-    initStaticControls();
     bindEvents();
     setMobileView('editor');
 
-    // URL hash ile gelen canlı müşteri teklifi kontrolü
+    // Check shared client link (#scope=... or legacy #teklif=...)
     const hash = window.location.hash || '';
-    if (hash.startsWith('#teklif=')) {
-      const decoded = decodeProposalFromHash(hash.slice('#teklif='.length));
+    const prefix = hash.startsWith('#scope=') ? '#scope=' : hash.startsWith('#teklif=') ? '#teklif=' : null;
+    if (prefix) {
+      const decoded = decodeProposalFromHash(hash.slice(prefix.length));
       if (decoded) {
         state.proposal = decoded;
         state.fromSharedLink = true;
+        applyUiLanguage(decoded.lang || state.lang);
         setClientPreviewMode(true);
         renderPreview();
         return;
@@ -1239,20 +1527,22 @@
     state.proposals = loadProposals();
     const params = new URLSearchParams(window.location.search);
     const requestedTpl = params.get('template');
-    const validTpl = TEMPLATES.find((t) => t.id === requestedTpl);
+    const pool = TEMPLATES_BY_LANG[state.lang] || TEMPLATES_BY_LANG.en;
+    const validTpl = pool.find((item) => item.id === requestedTpl);
 
     if (validTpl) {
-      const fresh = createProposalFromTemplate(validTpl.id);
+      const fresh = createProposalFromTemplate(validTpl.id, state.lang);
       state.proposals.unshift(fresh);
       saveProposals();
     } else if (state.proposals.length === 0) {
-      state.proposals = [createProposalFromTemplate('web')];
+      state.proposals = [createProposalFromTemplate('web', state.lang)];
       saveProposals();
     }
 
     state.proposal = state.proposals[0];
     state.activeId = state.proposal.id;
 
+    applyUiLanguage(state.lang);
     syncEditorFromProposal();
     renderPreview();
   }

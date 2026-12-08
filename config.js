@@ -1,24 +1,37 @@
-// TeklifLink Ticari Ayarlar
-// Shopier, Lemon Squeezy veya iyzico ödeme linklerini aldığında sadece buradaki URL'leri yapıştırman yeterli.
-window.TEKLIFLINK_CONFIG = {
-  brandName: 'TeklifLink',
+// SendScope Commercial Config
+// Paste your Shopier (TR) or Lemon Squeezy / Paddle (Global) checkout URLs below when ready.
+window.SENDSCOPE_CONFIG = {
+  brandName: 'SendScope',
   supportEmail: 'eren.ercirpan@outlook.com',
-  // Örn: '905551234567' (Başında + olmadan)
   whatsappNumber: '905335731530',
   pricing: {
-    proMonthly: {
-      name: 'Pro Aylık',
-      priceText: '₺299 / ay',
-      // Shopier veya Lemon Squeezy linkini buraya yapıştır (boş bırakılırsa hızlı WhatsApp / erken erişim formu açılır)
-      checkoutUrl: ''
+    tr: {
+      proMonthly: {
+        name: 'Pro Aylık',
+        priceText: '₺299 / ay',
+        checkoutUrl: ''
+      },
+      founderLifetime: {
+        name: 'Kurucu Üye (Ömür Boyu)',
+        priceText: '₺1.490 tek seferlik',
+        remainingSeats: 19,
+        totalSeats: 25,
+        checkoutUrl: ''
+      }
     },
-    founderLifetime: {
-      name: 'Kurucu Üye (Ömür Boyu)',
-      priceText: '₺1.490 tek seferlik',
-      remainingSeats: 19,
-      totalSeats: 25,
-      // Shopier veya Lemon Squeezy linkini buraya yapıştır
-      checkoutUrl: ''
+    en: {
+      proMonthly: {
+        name: 'Pro Monthly',
+        priceText: '$19 / mo',
+        checkoutUrl: ''
+      },
+      founderLifetime: {
+        name: 'Founder Lifetime',
+        priceText: '$49 one-time',
+        remainingSeats: 19,
+        totalSeats: 25,
+        checkoutUrl: ''
+      }
     }
   }
 };
