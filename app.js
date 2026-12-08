@@ -24,7 +24,7 @@
   const UI_COPY = {
     en: {
       returnBar: { text: 'You are previewing the live page your client will see.', back: 'Back to Editor' },
-      topbar: { tag: 'Interactive Proposal Studio', clientView: 'Client View', copyLink: 'Copy Client Link', copyShort: 'Copy Link' },
+      topbar: { tag: 'Interactive Proposal Studio', howItWorks: 'How It Works', clientView: 'Client View', copyLink: 'Copy Client Link', copyShort: 'Copy Link' },
       mobile: { edit: 'Edit Proposal', preview: 'Live Preview' },
       editor: {
         templatesTitle: 'Sector Templates',
@@ -188,7 +188,7 @@
     },
     tr: {
       returnBar: { text: 'Şu an müşterinin göreceği canlı sayfayı inceliyorsunuz.', back: 'Editöre Dön' },
-      topbar: { tag: 'İnteraktif Teklif Stüdyosu', clientView: 'Müşteri Gözüyle', copyLink: 'Müşteri Linkini Kopyala', copyShort: 'Linki Kopyala' },
+      topbar: { tag: 'İnteraktif Teklif Stüdyosu', howItWorks: 'Nasıl Çalışır?', clientView: 'Müşteri Gözüyle', copyLink: 'Müşteri Linkini Kopyala', copyShort: 'Linki Kopyala' },
       mobile: { edit: 'Teklifi Düzenle', preview: 'Canlı Önizleme' },
       editor: {
         templatesTitle: 'Hazır Sektör Şablonları',
@@ -670,6 +670,9 @@
     printPdfBtn: document.getElementById('printPdfBtn'),
     copyShareLinkBtn: document.getElementById('copyShareLinkBtn'),
     tourCard: document.getElementById('tourCard'),
+    tourProgressBar: document.getElementById('tourProgressBar'),
+    tourVisualStage: document.getElementById('tourVisualStage'),
+    tourContentWrap: document.getElementById('tourContentWrap'),
     tourStepBadge: document.getElementById('tourStepBadge'),
     tourSkipBtn: document.getElementById('tourSkipBtn'),
     tourTitle: document.getElementById('tourTitle'),
@@ -1328,6 +1331,12 @@
         item.selected = !item.selected;
         if (state.approval) state.approval = null;
         persistAndRenderPreview();
+        [els.docGrandTotal, els.liveTotalPill].forEach((el) => {
+          if (!el) return;
+          el.classList.remove('total-flash');
+          void el.offsetWidth;
+          el.classList.add('total-flash');
+        });
       });
 
       els.docOptionalList.appendChild(card);
@@ -1539,7 +1548,38 @@
   let tourIndex = 0;
 
   function clearTourHighlight() {
-    document.querySelectorAll('.tour-highlight').forEach((el) => el.classList.remove('tour-highlight'));
+    document
+      .querySelectorAll('.tour-highlight')
+      .forEach((el) => el.classList.remove('tour-highlight', 'tour-highlight-step-0', 'tour-highlight-step-1', 'tour-highlight-step-2'));
+  }
+
+  function buildTourVisualScene(stepIdx) {
+    const isTr = state.lang === 'tr';
+    if (stepIdx === 0) {
+      return `
+        <div class="tour-scene">
+          <div class="scene-card">
+            <div>
+              <span class="scene-label">${isTr ? 'SEO & Analitik Paketi' : 'SEO & Analytics Add-On'}</span>
+              <span class="scene-sub">${isTr ? 'Opsiyonel ek satış' : 'Optional upsell'}</span>
+            </div>
+            <span class="scene-switch"></span>
+          </div>
+        </div>`;
+    }
+    if (stepIdx === 1) {
+      return `
+        <div class="tour-scene">
+          <span class="scene-chip-pulse">✓ ${isTr ? '+₺4.500 Seçildi' : '+$450 Selected'}</span>
+          <span class="scene-price-bump">${isTr ? '₺44.400' : '$3,250'}</span>
+        </div>`;
+    }
+    return `
+      <div class="tour-scene">
+        <span class="scene-link-pill">/p/8x2k</span>
+        <span class="scene-arrow-fly">➜</span>
+        <span class="scene-approved-pill">✓ ${isTr ? 'Onaylandı' : 'Approved'}</span>
+      </div>`;
   }
 
   function renderTourStep() {
@@ -1550,8 +1590,21 @@
     clearTourHighlight();
     const targetEl = document.querySelector(step.target);
     if (targetEl && !state.clientMode) {
-      targetEl.classList.add('tour-highlight');
+      targetEl.classList.add('tour-highlight', `tour-highlight-step-${tourIndex}`);
       targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    els.tourCard.dataset.step = String(tourIndex);
+    if (els.tourProgressBar) {
+      els.tourProgressBar.style.width = `${((tourIndex + 1) / steps.length) * 100}%`;
+    }
+    if (els.tourVisualStage) {
+      els.tourVisualStage.innerHTML = buildTourVisualScene(tourIndex);
+    }
+    if (els.tourContentWrap) {
+      els.tourContentWrap.classList.remove('step-anim');
+      void els.tourContentWrap.offsetWidth;
+      els.tourContentWrap.classList.add('step-anim');
     }
 
     els.tourStepBadge.textContent = `${tourIndex + 1} / ${steps.length}`;

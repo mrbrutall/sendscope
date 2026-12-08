@@ -67,12 +67,9 @@
           </button>
         </div>
 
-        <button type="button" id="replayTourBtn" class="icon-btn tour-help-btn" title="How it works" aria-label="How it works">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-            <path d="M12 17h.01" />
-          </svg>
+        <button type="button" id="replayTourBtn" class="btn btn-sm tour-pill-btn" title="Nasıl çalışır?" aria-label="Nasıl çalışır?">
+          <span class="tour-pill-dot" aria-hidden="true"></span>
+          <span id="replayTourLabel" data-i18n="topbar.howItWorks">How It Works</span>
         </button>
 
         <button type="button" id="clientPreviewBtn" class="btn btn-outline btn-sm">
@@ -441,19 +438,28 @@
     </section>
   </main>
 
-  <!-- 3-Step Interactive Onboarding Tour -->
-  <div id="tourCard" class="tour-card hidden no-print" role="dialog" aria-labelledby="tourTitle">
+  <!-- 3-Step Animated Interactive Onboarding Tour -->
+  <div id="tourCard" class="tour-card hidden no-print" data-step="0" role="dialog" aria-labelledby="tourTitle">
+    <div class="tour-progress-track" aria-hidden="true">
+      <div id="tourProgressBar" class="tour-progress-bar"></div>
+    </div>
     <div class="tour-head">
       <span id="tourStepBadge" class="tour-step-badge">1 / 3</span>
       <button type="button" id="tourSkipBtn" class="tour-skip-btn">Skip</button>
     </div>
-    <h3 id="tourTitle" class="tour-title"></h3>
-    <p id="tourBody" class="tour-body"></p>
+
+    <div id="tourVisualStage" class="tour-visual-stage" aria-hidden="true"></div>
+
+    <div id="tourContentWrap" class="tour-content-wrap">
+      <h3 id="tourTitle" class="tour-title"></h3>
+      <p id="tourBody" class="tour-body"></p>
+    </div>
+
     <div class="tour-footer">
       <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
       <div class="tour-nav">
         <button type="button" id="tourPrevBtn" class="btn btn-outline btn-sm">Back</button>
-        <button type="button" id="tourNextBtn" class="btn btn-primary btn-sm">Next</button>
+        <button type="button" id="tourNextBtn" class="btn btn-tour-next btn-sm">Next</button>
       </div>
     </div>
   </div>
