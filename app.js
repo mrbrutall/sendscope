@@ -558,6 +558,10 @@
 
   const els = {
     brandHomeLink: document.getElementById('brandHomeLink'),
+    demoContextBar: document.getElementById('demoContextBar'),
+    demoContextBadge: document.getElementById('demoContextBadge'),
+    demoContextText: document.getElementById('demoContextText'),
+    demoContextCta: document.getElementById('demoContextCta'),
     langBtns: document.querySelectorAll('.lang-btn'),
     previewReturnBar: document.getElementById('previewReturnBar'),
     returnCopyLinkBtn: document.getElementById('returnCopyLinkBtn'),
@@ -1519,8 +1523,20 @@
     if (namedDemo) {
       state.proposal = JSON.parse(JSON.stringify(namedDemo));
       state.fromSharedLink = true;
-      applyUiLanguage(state.proposal.lang || state.lang);
+      const demoLang = state.proposal.lang === 'tr' ? 'tr' : 'en';
+      applyUiLanguage(demoLang);
       setClientPreviewMode(true);
+      if (els.demoContextBar) {
+        const sender = state.proposal.senderName || 'SendScope';
+        els.demoContextBadge.textContent = demoLang === 'tr' ? 'Örnek Demo' : 'Live Demo';
+        els.demoContextText.textContent =
+          demoLang === 'tr'
+            ? `${sender} ekibinin kendi müşterilerine SendScope ile göndereceği teklif böyle görünür (tutarlar temsilidir). Opsiyonel paketlere tıklayıp deneyebilirsiniz.`
+            : `Sample preview of how proposals sent by ${sender} look to clients via SendScope (sample pricing). Click optional add-ons to test live totals.`;
+        els.demoContextCta.textContent = demoLang === 'tr' ? "SendScope'u İncele →" : 'Explore SendScope →';
+        els.demoContextCta.href = `index.html?lang=${demoLang}`;
+        els.demoContextBar.classList.remove('hidden');
+      }
       renderPreview();
       return;
     }

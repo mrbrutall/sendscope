@@ -42,6 +42,54 @@ body {
   display: none !important;
 }
 
+/* Demo Bilgi Şeridi (/d/:slug) */
+.demo-context-bar {
+  position: sticky;
+  top: 0;
+  z-index: 65;
+  background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+  color: #f8fafc;
+  padding: 11px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.demo-context-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.demo-context-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.demo-context-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.35);
+  border: 1px solid rgba(147, 197, 253, 0.4);
+  color: #eff6ff;
+  white-space: nowrap;
+}
+
+.demo-context-text {
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
 /* Müşteri Modu Dönüş Çubuğu */
 .preview-return-bar {
   position: sticky;
