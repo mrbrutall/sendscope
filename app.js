@@ -4,6 +4,7 @@
   const STORAGE_KEY = 'sendscope_proposals_v1';
   const LEGACY_STORAGE_KEY = 'tekliflink_proposals_v1';
   const LANG_KEY = 'sendscope_lang';
+  const TOUR_KEY = 'sendscope_tour_done_v1';
 
   const ACCENTS = [
     { id: 'blue', name: { en: 'Indigo Blue', tr: 'İndigo Mavi' }, color: '#2563eb', dark: '#1d4ed8', soft: 'rgba(37, 99, 235, 0.11)' },
@@ -135,10 +136,54 @@
         deleted: 'Proposal deleted.',
         copied: 'Client proposal link copied to clipboard.',
         copiedShort: (url) => `Short link copied: ${url}`,
+        copiedMsg: 'Ready-to-send client message copied.',
         creatingLink: 'Creating short link...',
         notFound: 'Shared proposal not found.',
         approved: 'Proposal approved digitally.',
         saveErr: 'Could not save to browser storage.'
+      },
+      tour: {
+        skip: 'Skip',
+        back: 'Back',
+        next: 'Next',
+        done: 'Got it',
+        helpTitle: 'How SendScope works',
+        steps: [
+          {
+            target: '#editorPane',
+            title: '1. Customize your scope & add-ons',
+            body: 'Pick a sector template or edit your brand, services, and mark any upsells as Optional.'
+          },
+          {
+            target: '#previewPane',
+            title: '2. Test the live client experience',
+            body: 'Click optional add-ons on the right to see how totals update live before sending.'
+          },
+          {
+            target: '#copyShareLinkBtn',
+            title: '3. Copy your short link & send',
+            body: 'Click Copy Client Link to generate a clean short URL and send it via WhatsApp or email in one click.'
+          }
+        ]
+      },
+      shareModal: {
+        title: 'Your Client Link Is Ready',
+        sub: 'Copied to clipboard. Send this link directly to your client below:',
+        copyBtn: 'Copy',
+        openBtn: 'Open',
+        sendLabel: 'Send directly with a ready message',
+        waBtn: 'Send via WhatsApp',
+        emailBtn: 'Send via Email',
+        copyMsgBtn: 'Copy Message',
+        flowTitle: 'What happens when your client opens this link?',
+        steps: [
+          { num: 'Step 1', text: 'Opens instantly in any browser — no signup or PDF download.' },
+          { num: 'Step 2', text: 'Toggles optional add-ons and sees the updated total live.' },
+          { num: 'Step 3', text: 'Approves in 1 click and sends you the signed summary.' }
+        ],
+        clientMsg: (p, url) =>
+          `Hi ${p.clientContact || p.clientName || ''},\n\nHere is the interactive proposal for "${p.title}":\n${url}\n\nYou can review the scope, select any optional add-ons, and approve directly on the page.\n\nBest,\n${p.senderName || ''}`.trim(),
+        emailSubject: (p) => `Project Proposal: ${p.title || 'SendScope'}`
       }
     },
     tr: {
@@ -255,10 +300,54 @@
         deleted: 'Teklif silindi.',
         copied: 'Müşteri teklif linki panoya kopyalandı.',
         copiedShort: (url) => `Kısa link kopyalandı: ${url}`,
+        copiedMsg: 'Müşteriye göndereceğin hazır mesaj kopyalandı.',
         creatingLink: 'Kısa link oluşturuluyor...',
         notFound: 'Paylaşılan teklif bulunamadı.',
         approved: 'Teklif dijital olarak onaylandı.',
         saveErr: 'Değişiklikler yerel depolamaya kaydedilemedi.'
+      },
+      tour: {
+        skip: 'Atla',
+        back: 'Geri',
+        next: 'İleri',
+        done: 'Anladım',
+        helpTitle: 'Nasıl çalışır? (3 adımlı rehber)',
+        steps: [
+          {
+            target: '#editorPane',
+            title: '1. Teklifini ve ek paketlerini düzenle',
+            body: 'Hazır şablonlardan birini seç, kendi marka bilgilerini yaz ve ek satış yapmak istediğin kalemleri Opsiyonel işaretle.'
+          },
+          {
+            target: '#previewPane',
+            title: '2. Müşterinin gözüyle canlı test et',
+            body: 'Sağdaki önizlemede opsiyonel paketlere tıkla; toplam tutarın ve KDV’nin anında nasıl güncellendiğini gör.'
+          },
+          {
+            target: '#copyShareLinkBtn',
+            title: '3. Kısa linki al ve müşterine gönder',
+            body: 'Müşteri Linkini Kopyala’ya bastığında kısa linkin oluşur; tek tıkla WhatsApp veya e-posta üzerinden müşterine yollarsın.'
+          }
+        ]
+      },
+      shareModal: {
+        title: 'Müşteri Teklif Linkin Hazır',
+        sub: 'Link panoya kopyalandı. Şimdi aşağıdaki kanallardan doğrudan müşterine gönder:',
+        copyBtn: 'Kopyala',
+        openBtn: 'Aç',
+        sendLabel: 'Hazır mesajla tek tıkla gönder',
+        waBtn: 'WhatsApp ile Gönder',
+        emailBtn: 'E-posta ile Gönder',
+        copyMsgBtn: 'Mesajı Kopyala',
+        flowTitle: 'Müşterin bu linke tıkladığında ne olacak?',
+        steps: [
+          { num: '1. Adım', text: 'Hesap açmadan ve PDF indirmeden temiz teklif sayfanı açar.' },
+          { num: '2. Adım', text: 'İstediği opsiyonel ek paketleri seçer, güncel tutarı anında görür.' },
+          { num: '3. Adım', text: 'Tek tıkla onaylar; onay kodu ve seçimleri WhatsApp/e-postana gelir.' }
+        ],
+        clientMsg: (p, url) =>
+          `Merhaba ${p.clientContact || p.clientName || ''},\n\n"${p.title}" için hazırladığımız interaktif teklif linki aşağıdadır:\n${url}\n\nSayfa üzerinden kapsamı inceleyebilir, opsiyonel ek paketleri seçerek tek tıkla onay verebilirsiniz.\n\nİyi çalışmalar,\n${p.senderName || ''}`.trim(),
+        emailSubject: (p) => `Proje Teklifi: ${p.title || 'SendScope'}`
       }
     }
   };
@@ -577,8 +666,30 @@
     newProposalBtn: document.getElementById('newProposalBtn'),
     deleteProposalBtn: document.getElementById('deleteProposalBtn'),
     clientPreviewBtn: document.getElementById('clientPreviewBtn'),
+    replayTourBtn: document.getElementById('replayTourBtn'),
     printPdfBtn: document.getElementById('printPdfBtn'),
     copyShareLinkBtn: document.getElementById('copyShareLinkBtn'),
+    tourCard: document.getElementById('tourCard'),
+    tourStepBadge: document.getElementById('tourStepBadge'),
+    tourSkipBtn: document.getElementById('tourSkipBtn'),
+    tourTitle: document.getElementById('tourTitle'),
+    tourBody: document.getElementById('tourBody'),
+    tourDots: document.getElementById('tourDots'),
+    tourPrevBtn: document.getElementById('tourPrevBtn'),
+    tourNextBtn: document.getElementById('tourNextBtn'),
+    shareModal: document.getElementById('shareModal'),
+    shareModalTitle: document.getElementById('shareModalTitle'),
+    shareModalSub: document.getElementById('shareModalSub'),
+    closeShareModalBtn: document.getElementById('closeShareModalBtn'),
+    shareUrlInput: document.getElementById('shareUrlInput'),
+    shareCopyUrlBtn: document.getElementById('shareCopyUrlBtn'),
+    shareOpenUrlBtn: document.getElementById('shareOpenUrlBtn'),
+    shareSendLabel: document.getElementById('shareSendLabel'),
+    shareWaBtn: document.getElementById('shareWaBtn'),
+    shareEmailBtn: document.getElementById('shareEmailBtn'),
+    shareCopyMsgBtn: document.getElementById('shareCopyMsgBtn'),
+    shareFlowTitle: document.getElementById('shareFlowTitle'),
+    shareFlowSteps: document.getElementById('shareFlowSteps'),
     mobileTabs: document.querySelectorAll('.mobile-tab'),
 
     templateGrid: document.getElementById('templateGrid'),
@@ -925,6 +1036,11 @@
 
     els.approverName.placeholder = copy.approval.namePh;
     els.approverNote.placeholder = copy.approval.notePh;
+    if (els.replayTourBtn) {
+      els.replayTourBtn.title = copy.tour.helpTitle;
+      els.replayTourBtn.setAttribute('aria-label', copy.tour.helpTitle);
+    }
+    if (tourActive) renderTourStep();
 
     renderTemplateButtons();
     renderAccentPalette();
@@ -1417,6 +1533,102 @@
     }
   }
 
+  let lastShareUrl = '';
+  let lastShareMessage = '';
+  let tourActive = false;
+  let tourIndex = 0;
+
+  function clearTourHighlight() {
+    document.querySelectorAll('.tour-highlight').forEach((el) => el.classList.remove('tour-highlight'));
+  }
+
+  function renderTourStep() {
+    const cfg = t().tour;
+    const steps = cfg.steps;
+    const step = steps[tourIndex] || steps[0];
+
+    clearTourHighlight();
+    const targetEl = document.querySelector(step.target);
+    if (targetEl && !state.clientMode) {
+      targetEl.classList.add('tour-highlight');
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    els.tourStepBadge.textContent = `${tourIndex + 1} / ${steps.length}`;
+    els.tourSkipBtn.textContent = cfg.skip;
+    els.tourTitle.textContent = step.title;
+    els.tourBody.textContent = step.body;
+    els.tourPrevBtn.textContent = cfg.back;
+    els.tourPrevBtn.classList.toggle('hidden', tourIndex === 0);
+    els.tourNextBtn.textContent = tourIndex === steps.length - 1 ? cfg.done : cfg.next;
+
+    els.tourDots.innerHTML = steps
+      .map((_, i) => `<span class="tour-dot${i === tourIndex ? ' active' : ''}"></span>`)
+      .join('');
+  }
+
+  function startTour() {
+    if (state.clientMode || state.fromSharedLink) return;
+    tourActive = true;
+    tourIndex = 0;
+    els.tourCard.classList.remove('hidden');
+    renderTourStep();
+  }
+
+  function endTour() {
+    tourActive = false;
+    clearTourHighlight();
+    els.tourCard.classList.add('hidden');
+    try {
+      localStorage.setItem(TOUR_KEY, '1');
+    } catch {
+      // ignore
+    }
+  }
+
+  function openShareModal(url) {
+    const copy = t().shareModal;
+    lastShareUrl = url;
+    lastShareMessage = copy.clientMsg(state.proposal, url);
+
+    els.shareModalTitle.textContent = copy.title;
+    els.shareModalSub.textContent = copy.sub;
+    els.shareUrlInput.value = url;
+    els.shareCopyUrlBtn.textContent = copy.copyBtn;
+    els.shareOpenUrlBtn.textContent = copy.openBtn;
+    els.shareOpenUrlBtn.href = url;
+    els.shareSendLabel.textContent = copy.sendLabel;
+    els.shareWaBtn.textContent = copy.waBtn;
+    els.shareEmailBtn.textContent = copy.emailBtn;
+    els.shareCopyMsgBtn.textContent = copy.copyMsgBtn;
+    els.shareFlowTitle.textContent = copy.flowTitle;
+
+    els.shareWaBtn.href = `https://wa.me/?text=${encodeURIComponent(lastShareMessage)}`;
+    els.shareEmailBtn.href = `mailto:?subject=${encodeURIComponent(copy.emailSubject(state.proposal))}&body=${encodeURIComponent(lastShareMessage)}`;
+
+    els.shareFlowSteps.innerHTML = copy.steps
+      .map((s) => `<div class="share-flow-step"><strong>${s.num}</strong>${s.text}</div>`)
+      .join('');
+
+    els.shareModal.classList.remove('hidden');
+  }
+
+  function closeShareModal() {
+    els.shareModal.classList.add('hidden');
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        fallbackCopy(text);
+      }
+    } catch {
+      fallbackCopy(text);
+    }
+  }
+
   async function copyShareLink() {
     const btn = els.copyShareLinkBtn;
     const prevDisabled = btn ? btn.disabled : false;
@@ -1425,6 +1637,7 @@
     let url = null;
     let isShort = false;
     try {
+      if (tourActive) endTour();
       showToast(t().toasts.creatingLink);
       const shortUrl = await createShortShareUrl(state.proposal);
       if (shortUrl) {
@@ -1434,15 +1647,9 @@
         url = buildShareUrl(state.proposal);
       }
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(url);
-      } else {
-        fallbackCopy(url);
-      }
+      await copyText(url);
       showToast(isShort ? t().toasts.copiedShort(url) : t().toasts.copied);
-    } catch {
-      if (url) fallbackCopy(url);
-      showToast(isShort ? t().toasts.copiedShort(url) : t().toasts.copied);
+      openShareModal(url);
     } finally {
       if (btn) btn.disabled = prevDisabled;
     }
@@ -1544,8 +1751,50 @@
     els.deleteProposalBtn.addEventListener('click', deleteCurrentProposal);
     els.copyShareLinkBtn.addEventListener('click', copyShareLink);
     els.returnCopyLinkBtn.addEventListener('click', copyShareLink);
-    els.clientPreviewBtn.addEventListener('click', () => setClientPreviewMode(true));
+    els.clientPreviewBtn.addEventListener('click', () => {
+      if (tourActive) endTour();
+      setClientPreviewMode(true);
+    });
     els.returnToEditorBtn.addEventListener('click', () => setClientPreviewMode(false));
+
+    // Tour & Share Modal Events
+    if (els.replayTourBtn) {
+      els.replayTourBtn.addEventListener('click', startTour);
+    }
+    els.tourSkipBtn.addEventListener('click', endTour);
+    els.tourPrevBtn.addEventListener('click', () => {
+      if (tourIndex > 0) {
+        tourIndex--;
+        renderTourStep();
+      }
+    });
+    els.tourNextBtn.addEventListener('click', () => {
+      if (tourIndex < t().tour.steps.length - 1) {
+        tourIndex++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    });
+
+    els.closeShareModalBtn.addEventListener('click', closeShareModal);
+    els.shareModal.addEventListener('click', (e) => {
+      if (e.target === els.shareModal) closeShareModal();
+    });
+    els.shareCopyUrlBtn.addEventListener('click', async () => {
+      await copyText(lastShareUrl);
+      showToast(t().toasts.copiedShort(lastShareUrl));
+    });
+    els.shareCopyMsgBtn.addEventListener('click', async () => {
+      await copyText(lastShareMessage);
+      showToast(t().toasts.copiedMsg);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!els.shareModal.classList.contains('hidden')) closeShareModal();
+        if (tourActive) endTour();
+      }
+    });
 
     const handlePrint = () => window.print();
     els.printPdfBtn.addEventListener('click', handlePrint);
@@ -1677,6 +1926,14 @@
     applyUiLanguage(state.lang);
     syncEditorFromProposal();
     renderPreview();
+
+    try {
+      if (!localStorage.getItem(TOUR_KEY)) {
+        setTimeout(startTour, 350);
+      }
+    } catch {
+      // ignore
+    }
   }
 
   init();

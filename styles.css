@@ -1293,7 +1293,272 @@ body.client-mode .preview-pane {
   font-size: 0.87rem;
   font-weight: 500;
   box-shadow: var(--shadow-lg);
-  z-index: 200;
+  z-index: 220;
+}
+
+/* 3-Adımlı İnteraktif Rehber (Tour) */
+.tour-help-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.tour-highlight {
+  position: relative;
+  z-index: 55;
+  box-shadow: 0 0 0 3px var(--accent), 0 0 0 8px var(--accent-soft) !important;
+  border-radius: 14px;
+  transition: box-shadow 0.2s ease;
+}
+
+.tour-card {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: min(370px, calc(100vw - 28px));
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.22);
+  z-index: 180;
+  animation: tourPop 0.18s ease-out;
+}
+
+@keyframes tourPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tour-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tour-step-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tour-skip-btn {
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.tour-skip-btn:hover {
+  color: var(--text);
+}
+
+.tour-title {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tour-body {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tour-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.tour-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.tour-dot.active {
+  width: 18px;
+  background: var(--accent);
+}
+
+.tour-nav {
+  display: flex;
+  gap: 6px;
+}
+
+/* Paylaşım ve Sonraki Adım Modalı */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 190;
+}
+
+.share-modal-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: tourPop 0.18s ease-out;
+}
+
+.share-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.share-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.share-success-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--success-soft);
+  color: var(--success);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.share-modal-head h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.share-modal-sub {
+  margin: 2px 0 0;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+.share-modal-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.share-url-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.share-url-input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 11px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+}
+
+.share-section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: -6px;
+}
+
+.share-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.share-flow-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+
+.share-flow-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.share-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.share-flow-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 10px;
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+.share-flow-step strong {
+  display: block;
+  color: var(--accent);
+  font-size: 0.74rem;
+  margin-bottom: 3px;
+}
+
+@media (max-width: 680px) {
+  .share-actions-grid,
+  .share-flow-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .share-url-row {
+    flex-wrap: wrap;
+  }
 }
 
 /* Responsive */
