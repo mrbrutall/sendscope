@@ -8,8 +8,8 @@
   }
 
   const config = window.TEKLIFLINK_CONFIG || {
-    supportEmail: 'iletisim@tekliflink.co',
-    whatsappNumber: '905551234567',
+    supportEmail: 'eren.ercirpan@outlook.com',
+    whatsappNumber: '905335731530',
     pricing: {
       proMonthly: { name: 'Pro Aylık', priceText: '₺299 / ay', checkoutUrl: '' },
       founderLifetime: { name: 'Kurucu Üye (Ömür Boyu)', priceText: '₺1.490 tek seferlik', remainingSeats: 19, totalSeats: 25, checkoutUrl: '' }

@@ -2,9 +2,9 @@
 // Shopier, Lemon Squeezy veya iyzico ödeme linklerini aldığında sadece buradaki URL'leri yapıştırman yeterli.
 window.TEKLIFLINK_CONFIG = {
   brandName: 'TeklifLink',
-  supportEmail: 'iletisim@tekliflink.co',
+  supportEmail: 'eren.ercirpan@outlook.com',
   // Örn: '905551234567' (Başında + olmadan)
-  whatsappNumber: '905551234567',
+  whatsappNumber: '905335731530',
   pricing: {
     proMonthly: {
       name: 'Pro Aylık',
