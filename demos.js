@@ -12,7 +12,9 @@ window.SENDSCOPE_DEMOS = {
     clientContact: 'Yönetim Kurulu',
     title: 'Kurumsal Web Sitesi & Dijital Büyüme Teklifi',
     proposalNumber: 'TL-2026-104',
-    validUntil: '2026-12-22',
+    validUntil: '',
+    validDays: 14,
+    createdAtOffsetHours: 10,
     currency: 'TRY',
     summary:
       'Markanızın dijital görünürlüğünü ve müşteri dönüşümünü artırmak için özel tasarım, hızlı yazılım altyapısı ve isteğe bağlı dijital pazarlama modüllerinden oluşan uçtan uca proje teklifidir.',
@@ -21,6 +23,8 @@ window.SENDSCOPE_DEMOS = {
     deliveryTime: '15 iş günü',
     paymentTerms: '%50 proje başlangıcında, %50 canlı yayın öncesi',
     notes: 'Tüm tasarımlar mobil uyumlu hazırlanır; teslim sonrası 30 gün teknik destek dahildir.',
+    paymentLink: 'https://sendscope.vercel.app/?lang=tr',
+    ibanNote: 'Tasarım Life — TR00 0000 0000 0000 0000 0000 00 (örnek IBAN)\nAçıklama: TL-2026-104 Kapora',
     items: [
       {
         id: 'tl-1',

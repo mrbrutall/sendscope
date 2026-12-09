@@ -260,6 +260,26 @@
           <textarea id="additionalNotes" rows="2"></textarea>
         </div>
       </section>
+
+      <!-- Payment & Deposit (shown to client after approval) -->
+      <section class="editor-card">
+        <div class="editor-card-head">
+          <div>
+            <h2 data-i18n="editor.paymentTitle">Payment & Deposit</h2>
+            <p class="card-sub" data-i18n="editor.paymentHint">Optional. Shown to the client right after approval.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="paymentLink" data-i18n="editor.paymentLinkLbl">Payment Link (Shopier / Stripe etc.)</label>
+          <input type="url" id="paymentLink" inputmode="url" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="ibanNote" data-i18n="editor.ibanNoteLbl">IBAN / Payment Note</label>
+          <textarea id="ibanNote" rows="3"></textarea>
+        </div>
+      </section>
     </aside>
 
     <!-- Right: Live Interactive Client Proposal -->
@@ -386,6 +406,8 @@
                 <button type="button" id="docPrintInlineBtn" class="btn btn-outline btn-sm no-print" data-i18n="approval.pdfBtn">Download PDF</button>
               </div>
 
+              <p id="expiredNotice" class="expired-notice hidden no-print" role="alert"></p>
+
               <form id="approvalForm" class="approval-form" novalidate>
                 <div class="approval-inputs">
                   <input type="text" id="approverName" required />
@@ -393,14 +415,32 @@
                 </div>
                 <div class="approval-submit-row">
                   <p id="approvalError" class="approval-error hidden" role="alert"></p>
-                  <button type="submit" id="approveProposalBtn" class="btn btn-accent">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                    <span data-i18n="approval.submitBtn">Approve Proposal</span>
-                  </button>
+                  <div class="approval-btn-group">
+                    <button type="button" id="askToggleBtn" class="btn btn-outline no-print" aria-expanded="false" aria-controls="askBox">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                      </svg>
+                      <span data-i18n="approval.askBtn">Ask a Question / Request Changes</span>
+                    </button>
+                    <button type="submit" id="approveProposalBtn" class="btn btn-accent">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <span data-i18n="approval.submitBtn">Approve Proposal</span>
+                    </button>
+                  </div>
                 </div>
               </form>
+
+              <div id="askBox" class="ask-box hidden no-print">
+                <label for="askNote" class="ask-title" data-i18n="approval.askTitle">Write your question or change request</label>
+                <textarea id="askNote" class="ask-textarea" rows="3"></textarea>
+                <p id="askError" class="approval-error hidden" role="alert"></p>
+                <div class="ask-actions">
+                  <button type="button" id="askCancelBtn" class="btn btn-outline btn-sm" data-i18n="approval.askCancel">Cancel</button>
+                  <button type="button" id="askSendBtn" class="btn btn-success btn-sm">Send on WhatsApp</button>
+                </div>
+              </div>
             </div>
 
             <div id="approvalConfirmedBox" class="approval-confirmed hidden">
@@ -427,6 +467,19 @@
                 </a>
                 <button type="button" id="confirmedPdfBtn" class="btn btn-outline btn-sm" data-i18n="approval.pdfBtn">Download PDF</button>
                 <button type="button" id="resetApprovalBtn" class="link-btn" data-i18n="approval.editBtn">Edit Approval</button>
+              </div>
+            </div>
+
+            <!-- Payment box (only after approval, only if link / IBAN provided) -->
+            <div id="paymentBox" class="payment-box hidden">
+              <h3 class="payment-title" data-i18n="approval.payTitle">Complete your payment</h3>
+              <a id="payLinkBtn" class="btn btn-accent btn-pay no-print hidden" target="_blank" rel="noopener noreferrer" data-i18n="approval.payLinkBtn">Complete Payment / Send Deposit</a>
+              <div id="payIbanWrap" class="pay-iban-box hidden">
+                <div class="pay-iban-label" data-i18n="approval.payIbanTitle">Bank Transfer / Payment Details</div>
+                <div class="pay-iban-row">
+                  <div id="payIbanText" class="pay-iban-text"></div>
+                  <button type="button" id="payIbanCopyBtn" class="btn btn-outline btn-sm no-print" data-i18n="approval.payCopyIban">Copy IBAN</button>
+                </div>
               </div>
             </div>
           </section>

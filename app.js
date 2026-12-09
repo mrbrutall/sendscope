@@ -66,7 +66,13 @@
         newOptTitle: 'New Optional Add-On',
         untitled: 'Untitled Proposal',
         newClient: 'New Client',
-        newPropTitle: (n) => `New Project Proposal #${n}`
+        newPropTitle: (n) => `New Project Proposal #${n}`,
+        paymentTitle: 'Payment & Deposit',
+        paymentHint: 'Optional. Shown to the client right after approval. Leave empty to keep the standard flow.',
+        paymentLinkLbl: 'Payment Link (Shopier / Stripe etc.)',
+        paymentLinkPh: 'https://...',
+        ibanNoteLbl: 'IBAN / Payment Note',
+        ibanNotePh: 'e.g. TR00 0000 0000 0000 0000 0000 00 — Account holder — Reference: proposal no.'
       },
       preview: { frameHint: 'Live Client View — Click optional add-ons to test live totals' },
       doc: {
@@ -97,7 +103,12 @@
         daysLeft: (d) => `Valid ${d} days`,
         defaultSender: 'Your Name / Studio',
         defaultRole: 'Digital Services',
-        defaultClient: 'Client Company'
+        defaultClient: 'Client Company',
+        countdown: (d, h, m, s) => {
+          if (d > 0) return `Ends in ${d}d ${h}h`;
+          if (h > 0) return `Ends in ${h}h ${m}m`;
+          return `Ends in ${m}m ${s}s`;
+        }
       },
       approval: {
         title: 'Approve Proposal Digitally',
@@ -128,7 +139,37 @@
           ]
             .filter(Boolean)
             .join('\n'),
-        emailSubject: (p) => `Proposal Approved: ${p.title} (${p.proposalNumber})`
+        emailSubject: (p) => `Proposal Approved: ${p.title} (${p.proposalNumber})`,
+        expiredNotice: 'This proposal has expired. Please contact the sender for an updated quote.',
+        askBtn: 'Ask a Question / Request Changes',
+        askTitle: 'Write your question or change request',
+        askPh: 'e.g. What does the SEO add-on include? Can we shorten delivery to 7 days?',
+        askCancel: 'Cancel',
+        askSendWa: 'Send on WhatsApp',
+        askSendEmail: 'Send by Email',
+        askErrorEmpty: 'Please write your question or change request first.',
+        askNoContact: 'The sender has not added a WhatsApp number or email yet.',
+        askSent: 'Message is ready — sending page opened.',
+        askDemo: 'Sample quotes do not send messages. In a real proposal this opens the sender\'s WhatsApp or email.',
+        askMsg: (p, name, note) =>
+          [
+            `Hi ${p.senderName || ''},`,
+            '',
+            `I have a question / change request about "${p.title}" (${p.proposalNumber}):`,
+            '',
+            note,
+            '',
+            name ? `— ${name}` : ''
+          ]
+            .join('\n')
+            .trim(),
+        askSubject: (p) => `Question about proposal: ${p.title} (${p.proposalNumber})`,
+        payTitle: 'Complete your payment',
+        payLinkBtn: 'Complete Payment / Send Deposit',
+        payIbanTitle: 'Bank Transfer / Payment Details',
+        payCopyIban: 'Copy IBAN',
+        ibanCopied: 'IBAN copied.',
+        noteCopied: 'Payment details copied.'
       },
       toasts: {
         tplApplied: 'Template applied.',
@@ -230,7 +271,13 @@
         newOptTitle: 'Yeni Opsiyonel Paket',
         untitled: 'Adsız Teklif',
         newClient: 'Yeni Müşteri',
-        newPropTitle: (n) => `Yeni Proje Teklifi #${n}`
+        newPropTitle: (n) => `Yeni Proje Teklifi #${n}`,
+        paymentTitle: 'Ödeme & Kapora',
+        paymentHint: 'İsteğe bağlı. Müşteri teklifi onayladıktan hemen sonra gösterilir. Boş bırakırsan standart onay akışı çalışır.',
+        paymentLinkLbl: 'Ödeme Linki (Shopier/Stripe vb.)',
+        paymentLinkPh: 'https://...',
+        ibanNoteLbl: 'IBAN / Ödeme Notu',
+        ibanNotePh: 'Örn: TR00 0000 0000 0000 0000 0000 00 — Hesap sahibi — Açıklama: Teklif No'
       },
       preview: { frameHint: 'Canlı Müşteri Görünümü — Opsiyonel paketlere tıklayarak toplamı test edin' },
       doc: {
@@ -261,7 +308,12 @@
         daysLeft: (d) => `${d} gün geçerli`,
         defaultSender: 'Ajans / Freelancer Adı',
         defaultRole: 'Dijital Hizmetler',
-        defaultClient: 'Müşteri Firma'
+        defaultClient: 'Müşteri Firma',
+        countdown: (d, h, m, s) => {
+          if (d > 0) return `Son ${d} gün ${h} saat`;
+          if (h > 0) return `Son ${h} saat ${m} dk`;
+          return `Son ${m} dk ${s} sn`;
+        }
       },
       approval: {
         title: 'Teklifi Dijital Olarak Onayla',
@@ -292,7 +344,37 @@
           ]
             .filter(Boolean)
             .join('\n'),
-        emailSubject: (p) => `Teklif Onayı: ${p.title} (${p.proposalNumber})`
+        emailSubject: (p) => `Teklif Onayı: ${p.title} (${p.proposalNumber})`,
+        expiredNotice: 'Bu teklifin geçerlilik süresi doldu. Güncel teklif için lütfen gönderenle iletişime geçin.',
+        askBtn: 'Soru Sor / Revize İste',
+        askTitle: 'Sorunu veya revize talebini yaz',
+        askPh: 'Örn: SEO paketine neler dahil? Teslim süresini 7 güne indirebilir miyiz?',
+        askCancel: 'Vazgeç',
+        askSendWa: 'WhatsApp ile Gönder',
+        askSendEmail: 'E-posta ile Gönder',
+        askErrorEmpty: 'Lütfen önce sorunuzu veya revize notunuzu yazın.',
+        askNoContact: 'Gönderen henüz WhatsApp numarası veya e-posta eklememiş.',
+        askSent: 'Mesaj hazır — gönderim sayfası açıldı.',
+        askDemo: 'Örnek tekliflerden mesaj gönderilmez. Gerçek teklifte bu buton teklif sahibinin WhatsApp\'ını veya e-postasını açar.',
+        askMsg: (p, name, note) =>
+          [
+            `Merhaba ${p.senderName || ''},`,
+            '',
+            `"${p.title}" (${p.proposalNumber}) teklifiyle ilgili sorum / revize talebim var:`,
+            '',
+            note,
+            '',
+            name ? `— ${name}` : ''
+          ]
+            .join('\n')
+            .trim(),
+        askSubject: (p) => `Teklif hakkında soru: ${p.title} (${p.proposalNumber})`,
+        payTitle: 'Ödemeyi Tamamla',
+        payLinkBtn: 'Ödemeyi Tamamla / Kapora Gönder',
+        payIbanTitle: 'IBAN / Ödeme Bilgileri',
+        payCopyIban: 'IBAN Kopyala',
+        ibanCopied: 'IBAN kopyalandı.',
+        noteCopied: 'Ödeme bilgileri kopyalandı.'
       },
       toasts: {
         tplApplied: 'Şablon uygulandı.',
@@ -719,6 +801,8 @@
     deliveryTime: document.getElementById('deliveryTime'),
     paymentTerms: document.getElementById('paymentTerms'),
     additionalNotes: document.getElementById('additionalNotes'),
+    paymentLink: document.getElementById('paymentLink'),
+    ibanNote: document.getElementById('ibanNote'),
 
     liveTotalPill: document.getElementById('liveTotalPill'),
     docSenderAvatar: document.getElementById('docSenderAvatar'),
@@ -757,7 +841,20 @@
     approvalForm: document.getElementById('approvalForm'),
     approverName: document.getElementById('approverName'),
     approverNote: document.getElementById('approverNote'),
+    expiredNotice: document.getElementById('expiredNotice'),
+    askToggleBtn: document.getElementById('askToggleBtn'),
+    askBox: document.getElementById('askBox'),
+    askNote: document.getElementById('askNote'),
+    askError: document.getElementById('askError'),
+    askSendBtn: document.getElementById('askSendBtn'),
+    askCancelBtn: document.getElementById('askCancelBtn'),
+    paymentBox: document.getElementById('paymentBox'),
+    payLinkBtn: document.getElementById('payLinkBtn'),
+    payIbanWrap: document.getElementById('payIbanWrap'),
+    payIbanText: document.getElementById('payIbanText'),
+    payIbanCopyBtn: document.getElementById('payIbanCopyBtn'),
     approvalError: document.getElementById('approvalError'),
+    approveProposalBtn: document.getElementById('approveProposalBtn'),
     docPrintInlineBtn: document.getElementById('docPrintInlineBtn'),
     approvalConfirmedBox: document.getElementById('approvalConfirmedBox'),
     confirmedMetaText: document.getElementById('confirmedMetaText'),
@@ -800,12 +897,146 @@
     });
   }
 
-  function getDaysRemaining(dateStr) {
-    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
-    const [y, m, d] = dateStr.split('-').map(Number);
-    const target = new Date(y, m - 1, d, 23, 59, 59);
-    const now = new Date();
-    return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+  // ----- Validity countdown -----
+  function getExpiryTs(p) {
+    if (p.validUntil && /^\d{4}-\d{2}-\d{2}$/.test(p.validUntil)) {
+      const [y, m, d] = p.validUntil.split('-').map(Number);
+      return new Date(y, m - 1, d, 23, 59, 59).getTime();
+    }
+    const base = Number(p.createdAt);
+    if (base > 0) {
+      const days = Number(p.validDays) > 0 ? Number(p.validDays) : 14;
+      return base + days * 86400000;
+    }
+    return null;
+  }
+
+  function getCountdownParts(expiryTs) {
+    const diff = expiryTs - Date.now();
+    if (diff <= 0) return null;
+    const total = Math.floor(diff / 1000);
+    return {
+      d: Math.floor(total / 86400),
+      h: Math.floor((total % 86400) / 3600),
+      m: Math.floor((total % 3600) / 60),
+      s: total % 60,
+      ms: diff
+    };
+  }
+
+  function updateValidityBadge() {
+    const p = state.proposal;
+    if (!p || !els.docValidBadge) return;
+    const doc = t().doc;
+    const badge = els.docValidBadge;
+    badge.classList.remove('is-urgent', 'is-expired');
+
+    const expiry = getExpiryTs(p);
+    let expired = false;
+    if (expiry === null) {
+      badge.textContent = doc.active;
+    } else {
+      const parts = getCountdownParts(expiry);
+      if (!parts) {
+        expired = true;
+        badge.textContent = doc.expired;
+        badge.classList.add('is-expired');
+      } else {
+        badge.textContent = doc.countdown(parts.d, parts.h, parts.m, parts.s);
+        if (parts.ms < 48 * 3600 * 1000) badge.classList.add('is-urgent');
+      }
+    }
+
+    if (els.expiredNotice) {
+      els.expiredNotice.textContent = t().approval.expiredNotice;
+      els.expiredNotice.classList.toggle('hidden', !expired);
+    }
+    if (els.approveProposalBtn) {
+      els.approveProposalBtn.disabled = expired && state.fromSharedLink && !state.isDemo;
+    }
+  }
+
+  // ----- Payment box (after approval) -----
+  function normalizePaymentUrl(raw) {
+    const v = String(raw || '').trim();
+    if (!v) return '';
+    const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`;
+    try {
+      const u = new URL(withScheme);
+      return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function extractIban(text) {
+    const m = String(text || '').match(/\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{2,4}){3,8}\b/i);
+    return m ? m[0].replace(/\s+/g, '').toUpperCase() : '';
+  }
+
+  function renderPaymentBox() {
+    if (!els.paymentBox) return;
+    const p = state.proposal;
+    const link = normalizePaymentUrl(p.paymentLink);
+    const note = String(p.ibanNote || '').trim();
+    const show = Boolean(state.approval) && Boolean(link || note);
+    els.paymentBox.classList.toggle('hidden', !show);
+    if (!show) return;
+
+    els.payLinkBtn.classList.toggle('hidden', !link);
+    if (link) els.payLinkBtn.href = link;
+    els.payIbanWrap.classList.toggle('hidden', !note);
+    els.payIbanText.textContent = note;
+  }
+
+  // ----- Ask a question / request changes -----
+  function refreshAskSendLabel() {
+    if (!els.askSendBtn) return;
+    const p = state.proposal;
+    const copy = t().approval;
+    const hasPhone = String(p.senderPhone || '').replace(/\D/g, '').length >= 10;
+    const hasEmail = Boolean(p.senderEmail && p.senderEmail.includes('@'));
+    els.askSendBtn.textContent = !hasPhone && hasEmail ? copy.askSendEmail : copy.askSendWa;
+  }
+
+  function toggleAskBox(force) {
+    if (!els.askBox) return;
+    const open = typeof force === 'boolean' ? force : els.askBox.classList.contains('hidden');
+    els.askBox.classList.toggle('hidden', !open);
+    els.askToggleBtn.setAttribute('aria-expanded', String(open));
+    if (open) setTimeout(() => els.askNote.focus(), 20);
+  }
+
+  function sendAskMessage() {
+    const copy = t().approval;
+    const p = state.proposal;
+    const note = els.askNote.value.trim();
+    if (!note) {
+      els.askError.textContent = copy.askErrorEmpty;
+      els.askError.classList.remove('hidden');
+      els.askNote.focus();
+      return;
+    }
+    els.askError.classList.add('hidden');
+
+    if (state.isDemo) {
+      showToast(copy.askDemo);
+      return;
+    }
+
+    const asker = els.approverName.value.trim() || p.clientContact || p.clientName || '';
+    const msg = copy.askMsg(p, asker, note);
+    const cleanPhone = String(p.senderPhone || '').replace(/\D/g, '');
+
+    if (cleanPhone.length >= 10) {
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      showToast(copy.askSent);
+    } else if (p.senderEmail && p.senderEmail.includes('@')) {
+      window.location.href = `mailto:${encodeURIComponent(p.senderEmail)}?subject=${encodeURIComponent(copy.askSubject(p))}&body=${encodeURIComponent(msg)}`;
+      showToast(copy.askSent);
+    } else {
+      showToast(copy.askNoContact);
+    }
   }
 
   function getInitials(name) {
@@ -879,6 +1110,10 @@
       dt: proposal.deliveryTime,
       pt: proposal.paymentTerms,
       nt: proposal.notes,
+      pl: proposal.paymentLink || '',
+      ib: proposal.ibanNote || '',
+      ca: Number(proposal.createdAt) || Number(proposal.updatedAt) || Date.now(),
+      vd: Number(proposal.validDays) || 0,
       it: proposal.items.map((item) => [
         item.title,
         item.description || '',
@@ -930,6 +1165,10 @@
         deliveryTime: String(c.dt || ''),
         paymentTerms: String(c.pt || ''),
         notes: String(c.nt || ''),
+        paymentLink: String(c.pl || ''),
+        ibanNote: String(c.ib || ''),
+        createdAt: Number(c.ca) || 0,
+        validDays: Number(c.vd) || 0,
         items: c.it.map((arr) => ({
           id: generateId('it'),
           title: String(arr[0] || ''),
@@ -978,6 +1217,7 @@
     return {
       id: generateId('prop'),
       updatedAt: Date.now(),
+      createdAt: Date.now(),
       ...tpl.build()
     };
   }
@@ -1039,6 +1279,9 @@
 
     els.approverName.placeholder = copy.approval.namePh;
     els.approverNote.placeholder = copy.approval.notePh;
+    if (els.askNote) els.askNote.placeholder = copy.approval.askPh;
+    if (els.paymentLink) els.paymentLink.placeholder = copy.editor.paymentLinkPh;
+    if (els.ibanNote) els.ibanNote.placeholder = copy.editor.ibanNotePh;
     if (els.replayTourBtn) {
       els.replayTourBtn.title = copy.tour.helpTitle;
       els.replayTourBtn.setAttribute('aria-label', copy.tour.helpTitle);
@@ -1092,6 +1335,8 @@
     els.deliveryTime.value = p.deliveryTime || '';
     els.paymentTerms.value = p.paymentTerms || '';
     els.additionalNotes.value = p.notes || '';
+    els.paymentLink.value = p.paymentLink || '';
+    els.ibanNote.value = p.ibanNote || '';
 
     applyAccent(p.accent);
     renderItemsEditor();
@@ -1212,16 +1457,7 @@
     els.docSenderRole.textContent = p.senderRole || copy.doc.defaultRole;
     els.docProposalNumber.textContent = p.proposalNumber || 'SCP-2026-001';
 
-    const daysLeft = getDaysRemaining(p.validUntil);
-    if (daysLeft === null) {
-      els.docValidBadge.textContent = copy.doc.active;
-    } else if (daysLeft < 0) {
-      els.docValidBadge.textContent = copy.doc.expired;
-    } else if (daysLeft === 0) {
-      els.docValidBadge.textContent = copy.doc.lastDay;
-    } else {
-      els.docValidBadge.textContent = copy.doc.daysLeft(daysLeft);
-    }
+    updateValidityBadge();
 
     els.docTitle.textContent = p.title || copy.doc.kicker;
     els.docClientName.textContent = p.clientName || copy.doc.defaultClient;
@@ -1345,7 +1581,12 @@
     // Terms & Totals
     els.docDeliveryTime.textContent = p.deliveryTime || copy.doc.notSet;
     els.docPaymentTerms.textContent = p.paymentTerms || copy.doc.notSet;
-    els.docValidDateText.textContent = formatDisplayDate(p.validUntil);
+    const expiryTsForText = getExpiryTs(p);
+    els.docValidDateText.textContent = p.validUntil
+      ? formatDisplayDate(p.validUntil)
+      : expiryTsForText
+        ? new Date(expiryTsForText).toLocaleDateString(state.lang === 'tr' ? 'tr-TR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })
+        : copy.doc.notSet;
 
     const notesText = (p.notes || '').trim();
     els.docAdditionalNotes.classList.toggle('hidden', !notesText);
@@ -1376,6 +1617,9 @@
     const p = state.proposal;
     const copy = t().approval;
     const cur = p.currency || 'USD';
+
+    renderPaymentBox();
+    refreshAskSendLabel();
 
     if (!state.approval) {
       els.approvalFormBox.classList.remove('hidden');
@@ -1427,6 +1671,11 @@
     els.approverName.value = '';
     els.approverNote.value = '';
     els.approvalError.classList.add('hidden');
+    if (els.askNote) {
+      els.askNote.value = '';
+      els.askError.classList.add('hidden');
+      toggleAskBox(false);
+    }
   }
 
   function applyTemplateToCurrent(templateId) {
@@ -1506,6 +1755,10 @@
       deliveryTime: proposal.deliveryTime || '',
       paymentTerms: proposal.paymentTerms || '',
       notes: proposal.notes || '',
+      paymentLink: proposal.paymentLink || '',
+      ibanNote: proposal.ibanNote || '',
+      createdAt: Number(proposal.createdAt) || Number(proposal.updatedAt) || Date.now(),
+      validDays: Number(proposal.validDays) || 0,
       items: (proposal.items || []).map((item) => ({
         id: item.id || generateId('it'),
         title: String(item.title || ''),
@@ -1765,7 +2018,9 @@
       ['proposalSummary', 'summary'],
       ['deliveryTime', 'deliveryTime'],
       ['paymentTerms', 'paymentTerms'],
-      ['additionalNotes', 'notes']
+      ['additionalNotes', 'notes'],
+      ['paymentLink', 'paymentLink'],
+      ['ibanNote', 'ibanNote']
     ];
 
     fieldBindings.forEach(([elKey, propKey]) => {
@@ -1890,6 +2145,23 @@
       state.approval = null;
       renderPreview();
     });
+
+    // Ask a question / request changes
+    els.askToggleBtn.addEventListener('click', () => toggleAskBox());
+    els.askCancelBtn.addEventListener('click', () => toggleAskBox(false));
+    els.askSendBtn.addEventListener('click', sendAskMessage);
+    els.askNote.addEventListener('input', () => els.askError.classList.add('hidden'));
+
+    // Copy IBAN / payment details
+    els.payIbanCopyBtn.addEventListener('click', async () => {
+      const note = String(state.proposal.ibanNote || '').trim();
+      const iban = extractIban(note);
+      await copyText(iban || note);
+      showToast(iban ? t().approval.ibanCopied : t().approval.noteCopied);
+    });
+
+    // Live validity countdown
+    setInterval(updateValidityBadge, 1000);
   }
 
   async function init() {
@@ -1925,8 +2197,11 @@
     const namedDemo = demoSlug && window.SENDSCOPE_DEMOS ? window.SENDSCOPE_DEMOS[demoSlug] : null;
     if (namedDemo) {
       state.proposal = JSON.parse(JSON.stringify(namedDemo));
+      state.proposal.createdAt = Date.now() - (Number(state.proposal.createdAtOffsetHours) || 0) * 3600000;
+      state.isDemo = true;
       state.fromSharedLink = true;
-      const demoLang = state.proposal.lang === 'tr' ? 'tr' : 'en';
+      const explicitLang = params.get('lang');
+      const demoLang = explicitLang === 'tr' || explicitLang === 'en' ? explicitLang : state.proposal.lang === 'tr' ? 'tr' : 'en';
       applyUiLanguage(demoLang);
       setClientPreviewMode(true);
       if (els.demoContextBar) {
