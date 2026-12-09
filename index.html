@@ -86,20 +86,36 @@
           </ul>
         </div>
 
-        <!-- Live Interactive Hero Demo -->
-        <div class="hero-demo-wrap" aria-label="Interactive proposal demo">
+        <!-- Interactive Client Preview Showcase -->
+        <div class="hero-demo-wrap" id="heroDemoCard" aria-label="What your client sees">
+          <div class="demo-intro-header">
+            <div class="demo-intro-top">
+              <span class="demo-eye-badge" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="demo-intro-title" data-i18n="demo.bannerTitle">What Your Client Sees</h2>
+                <p class="demo-intro-sub" data-i18n="demo.bannerSub">Pick your service below and toggle add-ons to try the client view.</p>
+              </div>
+            </div>
+            <div id="heroSectorTabs" class="demo-sector-tabs" role="tablist" aria-label="Sample service sector"></div>
+          </div>
+
           <div class="demo-browser-bar">
             <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
             <div id="demoUrlText" class="demo-url">sendscope.app/north-roasters</div>
-            <span class="demo-live-tag" data-i18n="demo.liveBadge">Live Demo</span>
+            <span class="demo-sample-tag" data-i18n="demo.sampleBadge">Sample Quote</span>
           </div>
 
           <div class="demo-card">
-            <div class="demo-card-hero">
+            <div id="demoCardHero" class="demo-card-hero">
               <div class="demo-brand-row">
-                <span class="demo-avatar">SN</span>
+                <span id="demoAvatar" class="demo-avatar">SN</span>
                 <div>
-                  <strong>Studio Nova</strong>
+                  <strong id="demoSenderName">Studio Nova</strong>
                   <span id="demoClientLabel">Prepared for: North Coffee Roasters</span>
                 </div>
                 <span class="demo-valid-chip" data-i18n="demo.validChip">Valid 14 days</span>
@@ -126,19 +142,24 @@
               <div class="demo-summary-footer">
                 <div>
                   <div class="demo-total-label">
-                    <span id="demoTotalLabel">Total Estimate</span>
+                    <span id="demoTotalLabel">Client's Sample Quote Total</span>
                     <span id="heroUpsellBadge" class="upsell-badge hidden">+$0 upsell</span>
                   </div>
                   <div id="heroDemoTotal" class="demo-grand-total">$2,800.00</div>
                 </div>
                 <button type="button" id="heroDemoApproveBtn" class="btn btn-primary btn-sm" data-i18n="demo.approveBtn">
-                  Approve Scope
+                  Try Client Approval
                 </button>
               </div>
 
               <div id="heroDemoApprovedBar" class="demo-approved-bar hidden">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12" /></svg>
                 <span id="heroDemoApprovedText"></span>
+              </div>
+
+              <div class="demo-card-cta-strip">
+                <span id="demoBottomHint" data-i18n="demo.bottomHint">Want to send a quote like this with your own prices?</span>
+                <a id="demoUseTemplateLink" href="app.html?lang=en&template=web" class="demo-use-tpl-link" data-i18n="demo.useTplLink">Build yours free →</a>
               </div>
             </div>
           </div>

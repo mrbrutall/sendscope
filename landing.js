@@ -39,27 +39,98 @@
         proof3: '4 ready-to-use templates'
       },
       demo: {
-        url: 'sendscope.app/north-roasters',
-        liveBadge: 'Live Demo',
-        clientLabel: 'Prepared for: North Coffee Roasters',
+        bannerTitle: 'What Your Client Sees',
+        bannerSub: 'Switch sectors below & click add-ons — experience how your client reviews and approves.',
+        sampleBadge: 'Sample Quote',
         validChip: 'Valid 14 days',
-        title: 'Website Redesign & Conversion Sprint',
-        coreTitle: 'Core Scope — UI/UX & Development',
-        coreDesc: 'Responsive design, speed optimization, and live deployment',
         currency: 'USD',
         locale: 'en-US',
-        basePrice: 2800,
         taxRate: 0,
-        optHeading: 'Optional Add-Ons',
-        optTip: 'Click to test live pricing',
-        totalLabel: 'Total Estimate',
-        upsellSuffix: 'upsell',
-        approveBtn: 'Approve Scope',
-        approvedText: (total) => `${total} scope approved — verification code: APPR-7K4M`,
-        options: [
-          { title: 'Technical SEO & Analytics Setup', desc: 'On-page SEO, sitemap, and conversion tracking', price: 450 },
-          { title: 'Multi-Language Support (EN / DE)', desc: 'Full bilingual switcher and localized pages', price: 600 },
-          { title: '5-Day Express Delivery', desc: 'Priority production queue for half the timeline', price: 500 }
+        optHeading: 'Optional Add-Ons (Client Can Toggle)',
+        optTip: 'Click to try',
+        totalLabel: "Client's Sample Quote Total",
+        upsellSuffix: 'extra deal value',
+        approveBtn: 'Try Client Approval',
+        bottomHint: 'Want to send a link like this with your own prices?',
+        useTplLink: 'Build yours free →',
+        approvedText: (total) => `Client approved ${total} — confirmation code: APPR-7K4M sent to you!`,
+        sectors: [
+          {
+            id: 'web',
+            tab: 'Web Design',
+            accent: '#2563eb',
+            accentSoft: 'rgba(37, 99, 235, 0.11)',
+            url: 'sendscope.app/p/north-web',
+            avatar: 'SN',
+            sender: 'Studio Nova',
+            clientLabel: 'Prepared for: North Coffee Roasters',
+            title: 'Website Redesign & Conversion Sprint',
+            coreTitle: 'Core Scope — UI/UX & Development',
+            coreDesc: 'Responsive design, speed optimization, and live launch',
+            basePrice: 2800,
+            options: [
+              { title: 'Technical SEO & Analytics Setup', desc: 'On-page SEO, sitemap, and conversion tracking', price: 450 },
+              { title: 'Multi-Language Support (EN / DE)', desc: 'Full bilingual switcher and localized pages', price: 600 },
+              { title: '5-Day Express Delivery', desc: 'Priority slot to cut turnaround in half', price: 500 }
+            ]
+          },
+          {
+            id: 'social',
+            tab: 'Social Media',
+            accent: '#e11d48',
+            accentSoft: 'rgba(225, 29, 72, 0.1)',
+            url: 'sendscope.app/p/vela-social',
+            avatar: 'PG',
+            sender: 'Pixel & Growth',
+            clientLabel: 'Prepared for: Vela Pilates Club',
+            title: 'Monthly Instagram & Growth Retainer',
+            coreTitle: 'Core Retainer — 12 Posts + 6 Reels',
+            coreDesc: 'Content calendar, branded designs, and monthly analytics',
+            basePrice: 1700,
+            options: [
+              { title: 'Meta Paid Ads Management', desc: 'Audience testing and weekly optimization', price: 650 },
+              { title: 'Half-Day Studio Content Shoot', desc: '4-hour on-site photo & video capture', price: 550 },
+              { title: 'TikTok Cross-Posting Pack', desc: 'Re-formatted vertical clips for TikTok growth', price: 350 }
+            ]
+          },
+          {
+            id: 'brand',
+            tab: 'Brand & Logo',
+            accent: '#059669',
+            accentSoft: 'rgba(5, 150, 105, 0.11)',
+            url: 'sendscope.app/p/luma-brand',
+            avatar: 'MK',
+            sender: 'Mert Kaya Design',
+            clientLabel: 'Prepared for: Luma Botanicals',
+            title: 'Brand Identity & Logo System',
+            coreTitle: 'Core Scope — Logo + Brand Guidelines',
+            coreDesc: '3 original concepts, color palette, typography, vector files',
+            basePrice: 1950,
+            options: [
+              { title: 'Social Media Kit (10 Templates)', desc: 'Editable Figma/Canva layouts for your team', price: 400 },
+              { title: 'Packaging & Label Design (3 SKUs)', desc: 'Print-ready dieline packaging files', price: 850 },
+              { title: 'Investor Pitch Deck Template', desc: '15 branded slides matching your new identity', price: 500 }
+            ]
+          },
+          {
+            id: 'video',
+            tab: 'Video Editing',
+            accent: '#7c3aed',
+            accentSoft: 'rgba(124, 58, 237, 0.11)',
+            url: 'sendscope.app/p/atlas-video',
+            avatar: 'FC',
+            sender: 'FrameCut Studio',
+            clientLabel: 'Prepared for: Atlas Academy',
+            title: 'Monthly Short-Form Video Package',
+            coreTitle: 'Core Scope — 8 Reels / Shorts Edits',
+            coreDesc: 'Dynamic cuts, sound design, and animated captions',
+            basePrice: 1120,
+            options: [
+              { title: 'Custom Thumbnail Pack (8 Covers)', desc: 'High-CTR cover visuals for each video', price: 240 },
+              { title: '24-Hour Priority Turnaround', desc: 'Next-day delivery for campaign clips', price: 320 },
+              { title: 'YouTube Long-Form Cutdown (2 Videos)', desc: 'Turn webinars into 10-min polished episodes', price: 480 }
+            ]
+          }
         ]
       },
       compare: {
@@ -197,27 +268,98 @@
         proof3: '4 hazır sektör şablonu'
       },
       demo: {
-        url: 'sendscope.app/kuzey-kahve',
-        liveBadge: 'Canlı Demo',
-        clientLabel: 'Hazırlanan: Kuzey Kahve Kavurucuları',
+        bannerTitle: 'Müşterinin Göreceği Ekran',
+        bannerSub: 'Aşağıdan kendi sektörünü seç, ek paketlere tıkla — müşterin teklifini böyle görür ve onaylar.',
+        sampleBadge: 'Örnek Teklif',
         validChip: '14 gün geçerli',
-        title: 'Kurumsal Web Sitesi Yenilemesi',
-        coreTitle: 'Ana Paket — UI/UX & Geliştirme',
-        coreDesc: 'Mobil uyumlu tasarım, hız optimizasyonu ve canlı yayın',
         currency: 'TRY',
         locale: 'tr-TR',
-        basePrice: 32500,
         taxRate: 0.2,
-        optHeading: 'Opsiyonel Ek Paketler',
-        optTip: 'Tıklayıp canlı deneyin',
-        totalLabel: 'KDV Dahil Genel Toplam',
-        upsellSuffix: 'ek satış',
-        approveBtn: 'Teklifi Onayla',
-        approvedText: (total) => `${total} tutarındaki teklif onaylandı — onay kodu: ONAY-7K4M`,
-        options: [
-          { title: 'Temel SEO & Analytics Kurulumu', desc: 'Arama motoru optimizasyonu ve dönüşüm takibi', price: 4500 },
-          { title: 'İngilizce Dil Desteği (TR / EN)', desc: 'Tüm sayfalar için çift dil altyapısı', price: 6000 },
-          { title: 'Ekspres Teslimat (5 İş Günü)', desc: 'Öncelikli takvimle yarı sürede teslim', price: 5500 }
+        optHeading: 'Opsiyonel Ek Paketler (Müşterin Seçer)',
+        optTip: 'Tıklayıp dene',
+        totalLabel: 'Müşterine Çıkan Örnek Toplam',
+        upsellSuffix: 'ek kazanç',
+        approveBtn: 'Örnek Onayı Dene',
+        bottomHint: 'Kendi fiyatlarınla böyle bir link göndermek ister misin?',
+        useTplLink: 'Ücretsiz oluştur →',
+        approvedText: (total) => `Müşterin ${total} tutarını onayladı — onay kodu: ONAY-7K4M sana iletildi!`,
+        sectors: [
+          {
+            id: 'web',
+            tab: 'Web Tasarım',
+            accent: '#2563eb',
+            accentSoft: 'rgba(37, 99, 235, 0.11)',
+            url: 'sendscope.app/p/kuzey-web',
+            avatar: 'SN',
+            sender: 'Studio Nova',
+            clientLabel: 'Hazırlanan: Kuzey Kahve Kavurucuları',
+            title: 'Kurumsal Web Sitesi Yenilemesi',
+            coreTitle: 'Ana Paket — UI/UX & Geliştirme',
+            coreDesc: 'Mobil uyumlu tasarım, hız optimizasyonu ve canlı yayın',
+            basePrice: 32500,
+            options: [
+              { title: 'Temel SEO & Analytics Kurulumu', desc: 'Arama motoru optimizasyonu ve dönüşüm takibi', price: 4500 },
+              { title: 'İngilizce Dil Desteği (TR / EN)', desc: 'Tüm sayfalar için çift dil altyapısı', price: 6000 },
+              { title: 'Ekspres Teslimat (5 İş Günü)', desc: 'Öncelikli takvimle yarı sürede teslim', price: 5500 }
+            ]
+          },
+          {
+            id: 'social',
+            tab: 'Sosyal Medya',
+            accent: '#e11d48',
+            accentSoft: 'rgba(225, 29, 72, 0.1)',
+            url: 'sendscope.app/p/vela-sosyal',
+            avatar: 'PS',
+            sender: 'Piksel & Strateji',
+            clientLabel: 'Hazırlanan: Vela Pilates Studio',
+            title: 'Aylık Instagram & Büyüme Yönetimi',
+            coreTitle: 'Ana Paket — 12 Gönderi + 6 Reels',
+            coreDesc: 'İçerik takvimi, özgün tasarımlar ve aylık raporlama',
+            basePrice: 21000,
+            options: [
+              { title: 'Meta (Instagram) Reklam Yönetimi', desc: 'Hedef kitle testi ve haftalık optimizasyon', price: 7500 },
+              { title: 'Yarım Gün Yerinde Çekim', desc: '4 saatlik profesyonel fotoğraf & video çekimi', price: 6500 },
+              { title: 'TikTok İçerik Uyarlama Paketi', desc: 'Haftalık dikey içeriklerin TikTok yayını', price: 4000 }
+            ]
+          },
+          {
+            id: 'brand',
+            tab: 'Marka & Logo',
+            accent: '#059669',
+            accentSoft: 'rgba(5, 150, 105, 0.11)',
+            url: 'sendscope.app/p/luma-marka',
+            avatar: 'MK',
+            sender: 'Mert Kaya Design',
+            clientLabel: 'Hazırlanan: Luma Doğal Kozmetik',
+            title: 'Marka Kimliği ve Logo Tasarımı',
+            coreTitle: 'Ana Paket — Logo + Marka Rehberi',
+            coreDesc: '3 özgün konsept, renk/tipografi rehberi ve vektörel dosyalar',
+            basePrice: 21000,
+            options: [
+              { title: 'Sosyal Medya Şablon Kiti (10 Adet)', desc: 'Ekibinizin düzenleyeceği Figma/Canva kiti', price: 4500 },
+              { title: 'Ürün Ambalaj Tasarımı (3 Ürün)', desc: 'Baskıya hazır bıçak izli kutu ve etiket', price: 8500 },
+              { title: 'Kurumsal Sunum Dosyası', desc: 'Yeni kimliğe uygun 15 slaytlık sunum şablonu', price: 5000 }
+            ]
+          },
+          {
+            id: 'video',
+            tab: 'Video Kurgu',
+            accent: '#7c3aed',
+            accentSoft: 'rgba(124, 58, 237, 0.11)',
+            url: 'sendscope.app/p/atlas-video',
+            avatar: 'FC',
+            sender: 'FrameCut Studio',
+            clientLabel: 'Hazırlanan: Atlas Akademi',
+            title: 'Aylık Reels / Shorts Kurgu Paketi',
+            coreTitle: 'Ana Paket — 8 Dikey Video Kurgusu',
+            coreDesc: 'Dinamik kesimler, ses düzenleme ve hareketli altyazı',
+            basePrice: 12000,
+            options: [
+              { title: 'Özel Kapak (Thumbnail) Paketi', desc: 'Tıklanma artıran 8 adet video kapağı', price: 2800 },
+              { title: '24 Saat Ekspres Teslimat', desc: 'Acil kampanya videoları için ertesi gün teslim', price: 3500 },
+              { title: 'YouTube Uzun Video Kurgusu (2 Adet)', desc: 'Ham kayıtlardan 10 dakikalık YouTube bölümü', price: 5500 }
+            ]
+          }
         ]
       },
       compare: {
@@ -356,12 +498,17 @@
   }
 
   let currentLang = detectInitialLang();
+  let activeSectorId = 'web';
   let selectedDemoIndices = new Set();
   let selectedPlanKey = 'founderLifetime';
 
   const els = {
     langBtns: document.querySelectorAll('.lang-btn'),
     studioLinks: document.querySelectorAll('.studio-link'),
+    heroDemoCard: document.getElementById('heroDemoCard'),
+    heroSectorTabs: document.getElementById('heroSectorTabs'),
+    demoAvatar: document.getElementById('demoAvatar'),
+    demoSenderName: document.getElementById('demoSenderName'),
     demoUrlText: document.getElementById('demoUrlText'),
     demoClientLabel: document.getElementById('demoClientLabel'),
     demoProposalTitle: document.getElementById('demoProposalTitle'),
@@ -375,6 +522,7 @@
     heroDemoApproveBtn: document.getElementById('heroDemoApproveBtn'),
     heroDemoApprovedBar: document.getElementById('heroDemoApprovedBar'),
     heroDemoApprovedText: document.getElementById('heroDemoApprovedText'),
+    demoUseTemplateLink: document.getElementById('demoUseTemplateLink'),
     compareOldList: document.getElementById('compareOldList'),
     compareNewList: document.getElementById('compareNewList'),
     templatesShowcase: document.getElementById('templatesShowcase'),
@@ -425,18 +573,51 @@
 
   function renderHeroDemo() {
     const d = COPY[currentLang].demo;
-    els.demoUrlText.textContent = d.url;
-    els.demoClientLabel.textContent = d.clientLabel;
-    els.demoProposalTitle.textContent = d.title;
-    els.demoCoreTitle.textContent = d.coreTitle;
-    els.demoCoreDesc.textContent = d.coreDesc;
-    els.demoCorePrice.textContent = formatCompact(d.basePrice, d.locale, d.currency);
+    const sector = d.sectors.find((s) => s.id === activeSectorId) || d.sectors[0];
+    activeSectorId = sector.id;
+
+    if (els.heroDemoCard) {
+      els.heroDemoCard.style.setProperty('--demo-accent', sector.accent);
+      els.heroDemoCard.style.setProperty('--demo-accent-soft', sector.accentSoft);
+    }
+
+    if (els.heroSectorTabs) {
+      els.heroSectorTabs.innerHTML = '';
+      d.sectors.forEach((sec) => {
+        const tabBtn = document.createElement('button');
+        tabBtn.type = 'button';
+        tabBtn.className = `demo-sector-tab${sec.id === activeSectorId ? ' active' : ''}`;
+        tabBtn.setAttribute('role', 'tab');
+        tabBtn.setAttribute('aria-selected', String(sec.id === activeSectorId));
+        tabBtn.textContent = sec.tab;
+        tabBtn.addEventListener('click', () => {
+          if (activeSectorId === sec.id) return;
+          activeSectorId = sec.id;
+          selectedDemoIndices.clear();
+          els.heroDemoApprovedBar.classList.add('hidden');
+          renderHeroDemo();
+        });
+        els.heroSectorTabs.appendChild(tabBtn);
+      });
+    }
+
+    els.demoAvatar.textContent = sector.avatar;
+    els.demoSenderName.textContent = sector.sender;
+    els.demoUrlText.textContent = sector.url;
+    els.demoClientLabel.textContent = sector.clientLabel;
+    els.demoProposalTitle.textContent = sector.title;
+    els.demoCoreTitle.textContent = sector.coreTitle;
+    els.demoCoreDesc.textContent = sector.coreDesc;
+    els.demoCorePrice.textContent = formatCompact(sector.basePrice, d.locale, d.currency);
     els.demoTotalLabel.textContent = d.totalLabel;
+    if (els.demoUseTemplateLink) {
+      els.demoUseTemplateLink.href = `app.html?lang=${currentLang}&template=${sector.id}`;
+    }
 
     els.heroDemoOptions.innerHTML = '';
     let extras = 0;
 
-    d.options.forEach((opt, idx) => {
+    sector.options.forEach((opt, idx) => {
       const isSelected = selectedDemoIndices.has(idx);
       if (isSelected) extras += opt.price;
 
@@ -476,7 +657,7 @@
       els.heroDemoOptions.appendChild(btn);
     });
 
-    const grand = (d.basePrice + extras) * (1 + d.taxRate);
+    const grand = (sector.basePrice + extras) * (1 + d.taxRate);
     els.heroDemoTotal.textContent = formatMoney(grand, d.locale, d.currency);
 
     if (extras > 0) {
