@@ -9,6 +9,21 @@
   <link rel="stylesheet" href="motion.css" />
 </head>
 <body>
+  <!-- Pro / Founder Activation Banner (shown after Polar ?checkout_id=...) -->
+  <div id="proActivationBanner" class="pro-activation-banner hidden no-print" role="status" aria-live="polite">
+    <div class="pro-activation-inner">
+      <div class="pro-activation-left">
+        <span class="pro-activation-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+        </span>
+        <span id="proActivationText">Ödemeniz alındı, Kurucu/Pro erişiminiz aktif edildi!</span>
+      </div>
+      <button type="button" id="closeProActivationBanner" class="pro-activation-close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </div>
+
   <!-- Demo Context Banner (Only shown on /d/:slug outreach demos) -->
   <div id="demoContextBar" class="demo-context-bar hidden no-print">
     <div class="demo-context-inner">

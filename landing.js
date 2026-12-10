@@ -237,7 +237,39 @@
       },
       footer: {
         tagline: 'Interactive proposal platform for freelancers & studios',
-        studio: 'Proposal Studio'
+        studio: 'Proposal Studio',
+        terms: 'Terms of Service',
+        privacy: 'Privacy Policy',
+        refund: 'Refund Policy'
+      },
+      legal: {
+        subtitle: 'SendScope Legal & Support • ercirpan@gmail.com',
+        terms: {
+          title: 'Terms of Service',
+          paragraphs: [
+            'By accessing or using SendScope, you agree to use the interactive proposal studio and hosted proposal links for lawful business and client communication purposes.',
+            '<strong>Accounts & Access:</strong> Pro Monthly and Founder Lifetime plans unlock full studio features, branding removal, and priority updates. Access is granted immediately after Polar checkout confirmation.',
+            '<strong>Responsibility:</strong> You are solely responsible for the accuracy of prices, tax rates, payment links, and contract terms included in proposals you send to clients.',
+            '<strong>Contact:</strong> For support or licensing inquiries, reach us at ercirpan@gmail.com.'
+          ]
+        },
+        privacy: {
+          title: 'Privacy Policy',
+          paragraphs: [
+            'SendScope is designed with a privacy-first architecture. Proposal drafts you create in the studio are stored locally in your browser (localStorage) unless you explicitly generate a hosted short link.',
+            '<strong>Shared Links:</strong> When you generate a short link, only the proposal data needed to render the client view is stored so your recipient can open it.',
+            '<strong>Payments:</strong> All checkout transactions and billing details are processed securely by Polar (polar.sh). SendScope does not store your credit card information.',
+            '<strong>Data Requests:</strong> You may request deletion of any shared proposal link or contact us anytime at ercirpan@gmail.com.'
+          ]
+        },
+        refund: {
+          title: 'Refund Policy',
+          paragraphs: [
+            '<strong>14-Day Unconditional Refund:</strong> If you are not satisfied with SendScope Pro Monthly or Founder Lifetime for any reason, you may request a full, unconditional refund within 14 days of purchase.',
+            '<strong>How to Request:</strong> Email ercirpan@gmail.com with your Polar order or checkout ID, and your refund will be processed promptly with no questions asked.',
+            '<strong>Subscriptions:</strong> You can cancel Pro Monthly anytime; cancellation stops future renewals immediately.'
+          ]
+        }
       },
       modal: {
         titleSuffix: 'Activation',
@@ -466,7 +498,39 @@
       },
       footer: {
         tagline: 'Freelancer ve ajanslar için interaktif teklif platformu',
-        studio: 'Teklif Stüdyosu'
+        studio: 'Teklif Stüdyosu',
+        terms: 'Kullanım Koşulları',
+        privacy: 'Gizlilik Politikası',
+        refund: 'İade Koşulları'
+      },
+      legal: {
+        subtitle: 'SendScope Yasal Bilgiler & Destek • ercirpan@gmail.com',
+        terms: {
+          title: 'Kullanım Koşulları',
+          paragraphs: [
+            'SendScope uygulamasını kullanarak interaktif teklif stüdyosunu ve paylaşılan teklif bağlantılarını yalnızca yasal ticari faaliyetler ve müşteri iletişimi için kullanmayı kabul etmiş olursunuz.',
+            '<strong>Planlar & Erişim:</strong> Pro Aylık ve Kurucu Üye paketleri tüm stüdyo özelliklerini ve marka imzasını kaldırma yetkisini açar. Polar ödemesi tamamlandığında erişiminiz anında aktif edilir.',
+            '<strong>Sorumluluk:</strong> Müşterilerinize gönderdiğiniz tekliflerde yer alan fiyat, KDV oranı, ödeme bağlantısı ve teslim koşullarının doğruluğu sizin sorumluluğunuzdadır.',
+            '<strong>İletişim:</strong> Her türlü destek veya lisans talebi için ercirpan@gmail.com adresinden ulaşabilirsiniz.'
+          ]
+        },
+        privacy: {
+          title: 'Gizlilik Politikası',
+          paragraphs: [
+            'SendScope gizlilik odaklı çalışır. Stüdyoda hazırladığınız teklif taslakları, siz kısa link oluşturmayı seçmedikçe yalnızca kendi tarayıcınızda (localStorage) saklanır.',
+            '<strong>Paylaşılan Linkler:</strong> Kısa teklif linki oluşturduğunuzda, yalnızca müşterinizin teklifi görüntüleyebilmesi için gerekli teklif verisi barındırılır.',
+            '<strong>Ödemeler:</strong> Tüm ödeme ve faturalandırma işlemleri Polar (polar.sh) altyapısı üzerinden güvenli şekilde gerçekleştirilir; kredi kartı bilgileriniz SendScope tarafından tutulmaz.',
+            '<strong>Veri Talepleri:</strong> Paylaşılan bir teklifin kaldırılması veya veri talepleriniz için ercirpan@gmail.com adresine yazabilirsiniz.'
+          ]
+        },
+        refund: {
+          title: 'İade Koşulları',
+          paragraphs: [
+            '<strong>14 Gün İçinde Koşulsuz İade:</strong> SendScope Pro Aylık veya Kurucu Üye paketinden herhangi bir nedenle memnun kalmazsanız, satın alma tarihinden itibaren 14 gün içinde koşulsuz tam iade talep edebilirsiniz.',
+            '<strong>Nasıl Başvurulur:</strong> Sipariş veya ödeme numaranızla ercirpan@gmail.com adresine e-posta göndermeniz yeterlidir; iadeniz hiçbir soru sorulmadan hızlıca işleme alınır.',
+            '<strong>Abonelik İptali:</strong> Pro Aylık planınızı istediğiniz zaman iptal edebilirsiniz; bir sonraki dönem yenilemesi anında durdurulur.'
+          ]
+        }
       },
       modal: {
         titleSuffix: 'Aktivasyonu',
@@ -547,7 +611,12 @@
     buyerContact: document.getElementById('buyerContact'),
     checkoutError: document.getElementById('checkoutError'),
     checkoutWaBtn: document.getElementById('checkoutWaBtn'),
-    checkoutEmailFallback: document.getElementById('checkoutEmailFallback')
+    checkoutEmailFallback: document.getElementById('checkoutEmailFallback'),
+    legalModal: document.getElementById('legalModal'),
+    legalModalTitle: document.getElementById('legalModalTitle'),
+    legalModalSub: document.getElementById('legalModalSub'),
+    legalModalBody: document.getElementById('legalModalBody'),
+    closeLegalModal: document.getElementById('closeLegalModal')
   };
 
   function formatMoney(amount, locale, currency) {
@@ -792,6 +861,19 @@
     els.checkoutModal.classList.add('hidden');
   }
 
+  function openLegalModal(type) {
+    const legal = COPY[currentLang].legal;
+    const doc = legal[type] || legal.terms;
+    els.legalModalTitle.textContent = doc.title;
+    els.legalModalSub.textContent = legal.subtitle;
+    els.legalModalBody.innerHTML = doc.paragraphs.map((p) => `<p>${p}</p>`).join('');
+    els.legalModal.classList.remove('hidden');
+  }
+
+  function closeLegalModal() {
+    if (els.legalModal) els.legalModal.classList.add('hidden');
+  }
+
   // Events
   els.langBtns.forEach((btn) => {
     btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
@@ -821,14 +903,28 @@
     btn.addEventListener('click', () => openCheckout(btn.dataset.checkout));
   });
 
+  document.querySelectorAll('[data-legal]').forEach((btn) => {
+    btn.addEventListener('click', () => openLegalModal(btn.dataset.legal));
+  });
+
+  if (els.closeLegalModal) {
+    els.closeLegalModal.addEventListener('click', closeLegalModal);
+  }
+  if (els.legalModal) {
+    els.legalModal.addEventListener('click', (e) => {
+      if (e.target === els.legalModal) closeLegalModal();
+    });
+  }
+
   els.closeCheckoutModal.addEventListener('click', closeModal);
   els.checkoutModal.addEventListener('click', (e) => {
     if (e.target === els.checkoutModal) closeModal();
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !els.checkoutModal.classList.contains('hidden')) {
-      closeModal();
+    if (e.key === 'Escape') {
+      if (!els.checkoutModal.classList.contains('hidden')) closeModal();
+      if (els.legalModal && !els.legalModal.classList.contains('hidden')) closeLegalModal();
     }
   });
 

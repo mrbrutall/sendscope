@@ -1155,17 +1155,51 @@ body {
 
 .footer-links {
   display: flex;
-  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-legal-btn {
   text-decoration: none;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-secondary);
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-legal-btn:hover {
+  color: var(--text);
+}
+
+.modal-card-legal {
+  max-width: 560px;
+}
+
+.legal-modal-body {
+  padding: 18px 20px 22px;
+  max-height: 70vh;
+  overflow-y: auto;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legal-modal-body p {
+  margin: 0;
+}
+
+.legal-modal-body strong {
   color: var(--text);
 }
 

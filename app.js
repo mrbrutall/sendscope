@@ -5,6 +5,7 @@
   const LEGACY_STORAGE_KEY = 'tekliflink_proposals_v1';
   const LANG_KEY = 'sendscope_lang';
   const TOUR_KEY = 'sendscope_tour_done_v1';
+  const PRO_ACCESS_KEY = 'sendscope_pro_access_v1';
 
   const ACCENTS = [
     { id: 'blue', name: { en: 'Indigo Blue', tr: 'İndigo Mavi' }, color: '#2563eb', dark: '#1d4ed8', soft: 'rgba(37, 99, 235, 0.11)' },
@@ -181,7 +182,8 @@
         creatingLink: 'Creating short link...',
         notFound: 'Shared proposal not found.',
         approved: 'Proposal approved digitally.',
-        saveErr: 'Could not save to browser storage.'
+        saveErr: 'Could not save to browser storage.',
+        proActivated: 'Payment received — your Founder/Pro access is now active!'
       },
       tour: {
         skip: 'Skip',
@@ -386,7 +388,8 @@
         creatingLink: 'Kısa link oluşturuluyor...',
         notFound: 'Paylaşılan teklif bulunamadı.',
         approved: 'Teklif dijital olarak onaylandı.',
-        saveErr: 'Değişiklikler yerel depolamaya kaydedilemedi.'
+        saveErr: 'Değişiklikler yerel depolamaya kaydedilemedi.',
+        proActivated: 'Ödemeniz alındı, Kurucu/Pro erişiminiz aktif edildi!'
       },
       tour: {
         skip: 'Atla',
@@ -734,6 +737,9 @@
   };
 
   const els = {
+    proActivationBanner: document.getElementById('proActivationBanner'),
+    proActivationText: document.getElementById('proActivationText'),
+    closeProActivationBanner: document.getElementById('closeProActivationBanner'),
     brandHomeLink: document.getElementById('brandHomeLink'),
     demoContextBar: document.getElementById('demoContextBar'),
     demoContextBadge: document.getElementById('demoContextBadge'),
@@ -1287,6 +1293,9 @@
       els.replayTourBtn.setAttribute('aria-label', copy.tour.helpTitle);
     }
     if (tourActive) renderTourStep();
+    if (els.proActivationBanner && !els.proActivationBanner.classList.contains('hidden') && els.proActivationText) {
+      els.proActivationText.textContent = copy.toasts.proActivated;
+    }
 
     renderTemplateButtons();
     renderAccentPalette();
@@ -2173,11 +2182,49 @@
     setInterval(updateValidityBadge, 1000);
   }
 
+  function handlePolarCheckoutReturn(params) {
+    const checkoutId = (params.get('checkout_id') || '').trim();
+    if (!checkoutId) return;
+
+    try {
+      localStorage.setItem(
+        PRO_ACCESS_KEY,
+        JSON.stringify({
+          active: true,
+          checkoutId,
+          activatedAt: Date.now()
+        })
+      );
+    } catch {
+      // ignore storage failure
+    }
+
+    params.delete('checkout_id');
+    const qs = params.toString();
+    const cleanUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash || ''}`;
+    try {
+      window.history.replaceState({}, '', cleanUrl);
+    } catch {
+      // ignore
+    }
+
+    if (els.proActivationBanner && els.proActivationText) {
+      els.proActivationText.textContent = t().toasts.proActivated;
+      els.proActivationBanner.classList.remove('hidden');
+    }
+    if (els.closeProActivationBanner) {
+      els.closeProActivationBanner.addEventListener('click', () => {
+        els.proActivationBanner.classList.add('hidden');
+      });
+    }
+  }
+
   async function init() {
     bindEvents();
     setMobileView('editor');
 
     const params = new URLSearchParams(window.location.search);
+    handlePolarCheckoutReturn(params);
 
     // Check short persisted proposal link (?p=<id>, via /p/<id>)
     const shortId = (params.get('p') || '').trim().toLowerCase();
