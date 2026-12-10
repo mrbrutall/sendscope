@@ -106,12 +106,12 @@
           <span>PDF</span>
         </button>
 
-        <button type="button" id="copyShareLinkBtn" class="btn btn-primary btn-sm">
+        <button type="button" id="copyShareLinkBtn" class="btn btn-coral btn-sm">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
             <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
           </svg>
-          <span data-i18n="topbar.copyLink">Copy Client Link</span>
+          <span data-i18n="topbar.copyLink">Share Proposal Link</span>
         </button>
       </div>
     </div>
@@ -119,182 +119,230 @@
 
   <!-- Mobile Tabs -->
   <div id="mobileViewTabs" class="mobile-view-tabs">
-    <button type="button" class="mobile-tab active" data-view="editor" data-i18n="mobile.edit">Edit Proposal</button>
+    <button type="button" class="mobile-tab active" data-view="editor" data-i18n="mobile.edit">Edit</button>
     <button type="button" class="mobile-tab" data-view="preview" data-i18n="mobile.preview">Live Preview</button>
   </div>
 
   <!-- Workspace -->
   <main class="workspace">
-    <!-- Left: Editor -->
+    <!-- Left: Clean 3-Step Editor -->
     <aside id="editorPane" class="editor-pane" aria-label="Proposal editor">
-      <!-- Templates -->
-      <section class="editor-card">
-        <div class="editor-card-head">
-          <h2 data-i18n="editor.templatesTitle">Sector Templates</h2>
-          <span class="hint-text" data-i18n="editor.oneClick">1-click fill</span>
+      <!-- Quick Start Templates Bar -->
+      <section class="editor-card quickstart-card">
+        <div class="quickstart-head">
+          <span class="quickstart-dot" aria-hidden="true"></span>
+          <h2 data-i18n="editor.templatesTitle">Quick Start — Load a Sample Template:</h2>
         </div>
         <div id="templateGrid" class="template-grid"></div>
       </section>
 
-      <!-- Sender & Brand -->
-      <section class="editor-card">
-        <div class="editor-card-head">
-          <h2 data-i18n="editor.senderTitle">Sender & Brand</h2>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="field">
-            <label for="senderName" data-i18n="editor.senderName">Name / Studio</label>
-            <input type="text" id="senderName" />
+      <!-- Step 1: Client & Project Info -->
+      <section class="editor-card step-editor-card">
+        <div class="step-card-head">
+          <span class="editor-step-badge step-badge-indigo">1</span>
+          <div>
+            <h2 data-i18n="editor.step1Title">Client & Project Info</h2>
+            <p class="card-sub" data-i18n="editor.step1Sub">Basic details your client sees at the top of the proposal.</p>
           </div>
-          <div class="field">
-            <label for="senderRole" data-i18n="editor.senderRole">Role / Specialty</label>
-            <input type="text" id="senderRole" />
-          </div>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="field">
-            <label for="senderEmail" data-i18n="editor.email">Email</label>
-            <input type="email" id="senderEmail" />
-          </div>
-          <div class="field">
-            <label for="senderPhone" data-i18n="editor.phone">WhatsApp / Phone</label>
-            <input type="tel" id="senderPhone" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label data-i18n="editor.accentColor">Brand Accent Color</label>
-          <div id="accentPalette" class="accent-palette" role="radiogroup" aria-label="Brand color"></div>
-        </div>
-      </section>
-
-      <!-- Client & Details -->
-      <section class="editor-card">
-        <div class="editor-card-head">
-          <h2 data-i18n="editor.clientTitle">Client & Proposal Details</h2>
         </div>
 
         <div class="form-grid-2">
           <div class="field">
             <label for="clientName" data-i18n="editor.clientName">Client / Company</label>
             <input type="text" id="clientName" />
+            <span class="field-hint" data-i18n="editor.clientNameHint">Shown as "Prepared for" in the header</span>
           </div>
           <div class="field">
-            <label for="clientContact" data-i18n="editor.clientContact">Contact Person</label>
-            <input type="text" id="clientContact" />
+            <label for="currencySelect" data-i18n="editor.currency">Currency</label>
+            <select id="currencySelect">
+              <option value="TRY">₺ TRY</option>
+              <option value="USD">$ USD</option>
+              <option value="EUR">€ EUR</option>
+            </select>
+            <span class="field-hint" data-i18n="editor.currencyHint">All package prices update automatically</span>
           </div>
         </div>
 
         <div class="field">
           <label for="proposalTitle" data-i18n="editor.proposalTitle">Proposal Title</label>
           <input type="text" id="proposalTitle" />
-        </div>
-
-        <div class="form-grid-3">
-          <div class="field">
-            <label for="proposalNumber" data-i18n="editor.proposalNumber">Proposal #</label>
-            <input type="text" id="proposalNumber" />
-          </div>
-          <div class="field">
-            <label for="validUntil" data-i18n="editor.validUntil">Valid Until</label>
-            <input type="date" id="validUntil" />
-          </div>
-          <div class="field">
-            <label for="currencySelect" data-i18n="editor.currency">Currency</label>
-            <select id="currencySelect">
-              <option value="USD">$ USD</option>
-              <option value="EUR">€ EUR</option>
-              <option value="TRY">₺ TRY</option>
-            </select>
-          </div>
+          <span class="field-hint" data-i18n="editor.proposalTitleHint">The main headline your client sees on the approval screen</span>
         </div>
 
         <div class="field">
-          <label for="proposalSummary" data-i18n="editor.summary">Project Summary & Goal</label>
-          <textarea id="proposalSummary" rows="3"></textarea>
+          <label for="proposalSummary" data-i18n="editor.summary">Short Project Summary</label>
+          <textarea id="proposalSummary" rows="2"></textarea>
+          <span class="field-hint" data-i18n="editor.summaryHint">Explain the goal in 1–2 clear sentences</span>
         </div>
       </section>
 
-      <!-- Scope Items & Optional Add-ons -->
-      <section class="editor-card">
-        <div class="editor-card-head">
+      <!-- Step 2: Core Packages -->
+      <section class="editor-card step-editor-card">
+        <div class="step-card-head">
+          <span class="editor-step-badge step-badge-indigo">2</span>
           <div>
-            <h2 data-i18n="editor.itemsTitle">Scope & Deliverables</h2>
-            <p class="card-sub" data-i18n="editor.itemsSub">Items marked Optional can be toggled live by your client</p>
+            <h2 data-i18n="editor.step2Title">Core Packages</h2>
+            <p class="card-sub" data-i18n="editor.step2Sub">Main deliverables included in your base price.</p>
           </div>
         </div>
 
-        <div id="itemsEditorList" class="items-editor-list"></div>
+        <div id="coreItemsList" class="items-editor-list"></div>
 
         <div class="add-item-actions">
-          <button type="button" id="addCoreItemBtn" class="btn btn-outline btn-sm" data-i18n="editor.addCore">
-            + Add Core Item
+          <button type="button" id="addCoreItemBtn" class="btn btn-indigo-soft btn-sm" data-i18n="editor.addCore">
+            + Add Core Package
           </button>
-          <button type="button" id="addOptionalItemBtn" class="btn btn-soft btn-sm" data-i18n="editor.addOptional">
+        </div>
+      </section>
+
+      <!-- Step 3: Optional Add-On Services -->
+      <section class="editor-card step-editor-card step-card-optional">
+        <div class="step-card-head">
+          <span class="editor-step-badge step-badge-emerald">3</span>
+          <div>
+            <h2 data-i18n="editor.step3Title">Optional Add-On Services</h2>
+            <p class="card-sub" data-i18n="editor.step3Sub">Extras your client can toggle on/off to watch the total update live.</p>
+          </div>
+        </div>
+
+        <div id="optionalItemsList" class="items-editor-list"></div>
+
+        <div class="add-item-actions">
+          <button type="button" id="addOptionalItemBtn" class="btn btn-emerald-soft btn-sm" data-i18n="editor.addOptional">
             + Add Optional Add-On
           </button>
         </div>
       </section>
 
-      <!-- Pricing & Terms -->
-      <section class="editor-card">
-        <div class="editor-card-head">
-          <h2 data-i18n="editor.termsTitle">Pricing & Delivery Terms</h2>
+      <!-- One-Click Share & Copy Bar -->
+      <section class="editor-card share-ready-card">
+        <div class="share-ready-head">
+          <h2 data-i18n="editor.shareReadyTitle">Ready to Send?</h2>
+          <p class="card-sub" data-i18n="editor.shareReadySub">Copy your live link or ready-to-send WhatsApp / Email message in one click.</p>
         </div>
-
-        <div class="form-grid-2">
-          <div class="field">
-            <label for="taxRateSelect" data-i18n="editor.taxRate">Tax / VAT</label>
-            <select id="taxRateSelect">
-              <option value="0" data-i18n="editor.tax0">No Tax (0%)</option>
-              <option value="10" data-i18n="editor.tax10">10% Tax</option>
-              <option value="20" data-i18n="editor.tax20">20% VAT</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="discountPercent" data-i18n="editor.discount">Discount (%)</label>
-            <input type="number" id="discountPercent" min="0" max="90" step="1" value="0" />
-          </div>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="field">
-            <label for="deliveryTime" data-i18n="editor.delivery">Estimated Timeline</label>
-            <input type="text" id="deliveryTime" />
-          </div>
-          <div class="field">
-            <label for="paymentTerms" data-i18n="editor.payment">Payment Terms</label>
-            <input type="text" id="paymentTerms" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="additionalNotes" data-i18n="editor.notes">Notes / Revisions</label>
-          <textarea id="additionalNotes" rows="2"></textarea>
+        <div class="share-ready-actions">
+          <button type="button" id="editorCopyLinkBtn" class="btn btn-coral">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span data-i18n="editor.copyLinkCta">Copy Proposal Link</span>
+          </button>
+          <button type="button" id="editorCopyMessageBtn" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span data-i18n="editor.copyMsgCta">Copy WhatsApp / Email Text</span>
+          </button>
         </div>
       </section>
 
-      <!-- Payment & Deposit (shown to client after approval) -->
-      <section class="editor-card">
-        <div class="editor-card-head">
-          <div>
-            <h2 data-i18n="editor.paymentTitle">Payment & Deposit</h2>
+      <!-- Collapsible Advanced Settings (Brand, Terms, Payment/IBAN) -->
+      <details class="editor-advanced">
+        <summary class="editor-advanced-summary">
+          <span data-i18n="editor.advancedToggle">Agency Brand, VAT, Terms & Payment Details (Optional)</span>
+          <span class="advanced-chevron" aria-hidden="true">▾</span>
+        </summary>
+
+        <div class="editor-advanced-body">
+          <!-- Sender & Brand -->
+          <div class="advanced-group">
+            <h3 data-i18n="editor.senderTitle">Sender & Brand</h3>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="senderName" data-i18n="editor.senderName">Name / Studio</label>
+                <input type="text" id="senderName" />
+              </div>
+              <div class="field">
+                <label for="senderRole" data-i18n="editor.senderRole">Role / Specialty</label>
+                <input type="text" id="senderRole" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="senderEmail" data-i18n="editor.email">Email</label>
+                <input type="email" id="senderEmail" />
+              </div>
+              <div class="field">
+                <label for="senderPhone" data-i18n="editor.phone">WhatsApp / Phone</label>
+                <input type="tel" id="senderPhone" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label data-i18n="editor.accentColor">Brand Accent Color</label>
+              <div id="accentPalette" class="accent-palette" role="radiogroup" aria-label="Brand color"></div>
+            </div>
+          </div>
+
+          <!-- Extra Proposal Details -->
+          <div class="advanced-group">
+            <h3 data-i18n="editor.termsTitle">Pricing & Delivery Terms</h3>
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="clientContact" data-i18n="editor.clientContact">Contact Person</label>
+                <input type="text" id="clientContact" />
+              </div>
+              <div class="field">
+                <label for="proposalNumber" data-i18n="editor.proposalNumber">Proposal #</label>
+                <input type="text" id="proposalNumber" />
+              </div>
+              <div class="field">
+                <label for="validUntil" data-i18n="editor.validUntil">Valid Until</label>
+                <input type="date" id="validUntil" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="taxRateSelect" data-i18n="editor.taxRate">Tax / VAT</label>
+                <select id="taxRateSelect">
+                  <option value="0" data-i18n="editor.tax0">No Tax (0%)</option>
+                  <option value="10" data-i18n="editor.tax10">10% Tax</option>
+                  <option value="20" data-i18n="editor.tax20">20% VAT</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="discountPercent" data-i18n="editor.discount">Discount (%)</label>
+                <input type="number" id="discountPercent" min="0" max="90" step="1" value="0" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="deliveryTime" data-i18n="editor.delivery">Estimated Timeline</label>
+                <input type="text" id="deliveryTime" />
+              </div>
+              <div class="field">
+                <label for="paymentTerms" data-i18n="editor.payment">Payment Terms</label>
+                <input type="text" id="paymentTerms" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="additionalNotes" data-i18n="editor.notes">Notes / Revisions</label>
+              <textarea id="additionalNotes" rows="2"></textarea>
+            </div>
+          </div>
+
+          <!-- Payment & Deposit -->
+          <div class="advanced-group">
+            <h3 data-i18n="editor.paymentTitle">Payment & Deposit</h3>
             <p class="card-sub" data-i18n="editor.paymentHint">Optional. Shown to the client right after approval.</p>
+
+            <div class="field">
+              <label for="paymentLink" data-i18n="editor.paymentLinkLbl">Payment Link (Shopier / Stripe etc.)</label>
+              <input type="url" id="paymentLink" inputmode="url" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="ibanNote" data-i18n="editor.ibanNoteLbl">IBAN / Payment Note</label>
+              <textarea id="ibanNote" rows="3"></textarea>
+            </div>
           </div>
         </div>
-
-        <div class="field">
-          <label for="paymentLink" data-i18n="editor.paymentLinkLbl">Payment Link (Shopier / Stripe etc.)</label>
-          <input type="url" id="paymentLink" inputmode="url" autocomplete="off" />
-        </div>
-
-        <div class="field">
-          <label for="ibanNote" data-i18n="editor.ibanNoteLbl">IBAN / Payment Note</label>
-          <textarea id="ibanNote" rows="3"></textarea>
-        </div>
-      </section>
+      </details>
     </aside>
 
     <!-- Right: Live Interactive Client Proposal -->

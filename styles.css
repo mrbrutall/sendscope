@@ -2284,6 +2284,371 @@ body.client-mode .preview-pane {
   }
 }
 
+/* ===== Studio 3-Step Clean Editor Redesign (Split-Complementary) ===== */
+.btn-coral {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28);
+}
+
+.btn-coral:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(249, 115, 22, 0.34);
+}
+
+.btn-indigo-soft {
+  background: #eef2ff;
+  color: #4f46e5;
+  border: 1px solid #c7d2fe;
+}
+
+.btn-indigo-soft:hover {
+  background: #e0e7ff;
+  border-color: #4f46e5;
+}
+
+.btn-emerald-soft {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.btn-emerald-soft:hover {
+  background: #d1fae5;
+  border-color: #10b981;
+}
+
+/* Quick-Start Template Bar */
+.quickstart-card {
+  background: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
+  border: 1px solid var(--border);
+}
+
+.quickstart-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.quickstart-head h2 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.quickstart-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #f97316;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.16);
+  flex-shrink: 0;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.template-btn {
+  padding: 11px 12px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.template-btn.tpl-indigo {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.template-btn.tpl-indigo:hover {
+  border-color: #4f46e5;
+}
+
+.template-btn.tpl-coral {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.template-btn.tpl-coral:hover {
+  border-color: #f97316;
+}
+
+.template-btn.tpl-emerald {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.template-btn.tpl-emerald:hover {
+  border-color: #10b981;
+}
+
+/* 3 Numbered Step Cards */
+.step-editor-card {
+  padding: 20px 22px;
+  border-radius: 16px;
+}
+
+.step-card-optional {
+  border-color: #a7f3d0;
+  background: linear-gradient(180deg, #ffffff 0%, #f5fdf9 100%);
+}
+
+.step-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.step-card-head h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.editor-step-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-badge-indigo {
+  background: #4f46e5;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.26);
+}
+
+.step-badge-emerald {
+  background: #10b981;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.28);
+}
+
+/* Generous Airy Inputs + 1-Line Helper Hints */
+.editor-pane .field input[type="text"],
+.editor-pane .field input[type="email"],
+.editor-pane .field input[type="tel"],
+.editor-pane .field input[type="url"],
+.editor-pane .field input[type="number"],
+.editor-pane .field input[type="date"],
+.editor-pane .field select {
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: #faf9f6;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.editor-pane .field textarea {
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: #faf9f6;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.editor-pane .field input:focus,
+.editor-pane .field select:focus,
+.editor-pane .field textarea:focus {
+  background: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+.field-hint {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+.items-empty-hint {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px dashed var(--border-strong);
+  background: #faf9f6;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Smooth Item Enter / Exit Animations */
+.item-editor-row {
+  border-radius: 12px;
+  transition: transform 0.22s ease, opacity 0.22s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.item-editor-row.is-optional {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.item-editor-row.item-enter {
+  animation: studioItemIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.item-editor-row.item-exit {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+}
+
+@keyframes studioItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* One-Click Share Card */
+.share-ready-card {
+  background: linear-gradient(135deg, #fff7ed 0%, #eef2ff 100%);
+  border: 1.5px solid #fed7aa;
+  padding: 18px 20px;
+}
+
+.share-ready-head h2 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.share-ready-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.share-ready-actions .btn {
+  flex: 1 1 180px;
+  padding: 11px 14px;
+}
+
+/* Collapsible Advanced Settings */
+.editor-advanced {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.editor-advanced-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f3f1ec;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.editor-advanced-summary::-webkit-details-marker {
+  display: none;
+}
+
+.editor-advanced-summary:hover {
+  color: var(--text);
+}
+
+.advanced-chevron {
+  transition: transform 0.2s ease;
+}
+
+.editor-advanced[open] .advanced-chevron {
+  transform: rotate(180deg);
+}
+
+.editor-advanced-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.advanced-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.advanced-group:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.advanced-group h3 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Emerald Live Total & Confirmation Toast */
+.live-total-pill {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  font-weight: 800;
+}
+
+.totals-grand strong {
+  color: #059669;
+}
+
+.toast.toast-success {
+  background: #059669;
+  color: #ffffff;
+  box-shadow: 0 14px 32px rgba(5, 150, 105, 0.32);
+}
+
+@media (max-width: 680px) {
+  .template-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .step-editor-card,
+  .share-ready-card {
+    padding: 16px;
+  }
+
+  .share-ready-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .share-ready-actions .btn {
+    flex: none;
+    width: 100%;
+  }
+}
+
 @media print {
   #askToggleBtn,
   #askBox,

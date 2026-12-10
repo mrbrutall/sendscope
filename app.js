@@ -8,12 +8,12 @@
   const PRO_ACCESS_KEY = 'sendscope_pro_access_v1';
 
   const ACCENTS = [
-    { id: 'blue', name: { en: 'Indigo Blue', tr: 'İndigo Mavi' }, color: '#2563eb', dark: '#1d4ed8', soft: 'rgba(37, 99, 235, 0.11)' },
-    { id: 'emerald', name: { en: 'Emerald', tr: 'Zümrüt' }, color: '#059669', dark: '#047857', soft: 'rgba(5, 150, 105, 0.12)' },
+    { id: 'blue', name: { en: 'Indigo', tr: 'İndigo' }, color: '#4f46e5', dark: '#4338ca', soft: 'rgba(79, 70, 229, 0.11)' },
+    { id: 'emerald', name: { en: 'Emerald', tr: 'Zümrüt' }, color: '#10b981', dark: '#059669', soft: 'rgba(16, 185, 129, 0.13)' },
+    { id: 'orange', name: { en: 'Warm Coral', tr: 'Sıcak Mercan' }, color: '#f97316', dark: '#ea580c', soft: 'rgba(249, 115, 22, 0.12)' },
     { id: 'violet', name: { en: 'Violet', tr: 'Mürdüm Mor' }, color: '#7c3aed', dark: '#6d28d9', soft: 'rgba(124, 58, 237, 0.12)' },
-    { id: 'rose', name: { en: 'Coral Rose', tr: 'Mercan' }, color: '#e11d48', dark: '#be123c', soft: 'rgba(225, 29, 72, 0.11)' },
-    { id: 'orange', name: { en: 'Copper Orange', tr: 'Bakır Turuncu' }, color: '#ea580c', dark: '#c2410c', soft: 'rgba(234, 88, 12, 0.12)' },
-    { id: 'slate', name: { en: 'Slate Dark', tr: 'Antrasit' }, color: '#0f172a', dark: '#1e293b', soft: 'rgba(15, 23, 42, 0.1)' }
+    { id: 'rose', name: { en: 'Coral Rose', tr: 'Mercan Gül' }, color: '#e11d48', dark: '#be123c', soft: 'rgba(225, 29, 72, 0.11)' },
+    { id: 'slate', name: { en: 'Night Slate', tr: 'Gece Arduvazı' }, color: '#0f172a', dark: '#1e293b', soft: 'rgba(15, 23, 42, 0.1)' }
   ];
 
   const CURRENCIES = {
@@ -25,11 +25,28 @@
   const UI_COPY = {
     en: {
       returnBar: { text: 'You are previewing the live page your client will see.', back: 'Back to Editor' },
-      topbar: { tag: 'Interactive Proposal Studio', howItWorks: 'How It Works', clientView: 'Client View', copyLink: 'Copy Client Link', copyShort: 'Copy Link' },
-      mobile: { edit: 'Edit Proposal', preview: 'Live Preview' },
+      topbar: { tag: 'Interactive Proposal Studio', howItWorks: 'How It Works', clientView: 'Client View', copyLink: 'Share Proposal Link', copyShort: 'Copy Link' },
+      mobile: { edit: 'Edit', preview: 'Live Preview' },
       editor: {
-        templatesTitle: 'Sector Templates',
+        templatesTitle: 'Quick Start — Load a Sample Template:',
         oneClick: '1-click fill',
+        step1Title: 'Client & Project Info',
+        step1Sub: 'Basic details your client sees at the top of the proposal.',
+        step2Title: 'Core Packages',
+        step2Sub: 'Main deliverables included in your base price.',
+        step3Title: 'Optional Add-On Services',
+        step3Sub: 'Extras your client can toggle on/off to watch the total update live.',
+        shareReadyTitle: 'Ready to Send?',
+        shareReadySub: 'Copy your live link or ready-to-send WhatsApp / Email message in one click.',
+        copyLinkCta: 'Copy Proposal Link',
+        copyMsgCta: 'Copy WhatsApp / Email Text',
+        advancedToggle: 'Agency Brand, VAT, Terms & Payment Details (Optional)',
+        clientNameHint: 'Shown as "Prepared for" in the header',
+        currencyHint: 'All package prices update automatically',
+        proposalTitleHint: 'The main headline your client sees on the approval screen',
+        summaryHint: 'Explain the goal in 1–2 clear sentences',
+        emptyCoreHint: 'No core packages yet — click below to add one.',
+        emptyOptHint: 'No optional add-ons yet — add extras clients can toggle.',
         senderTitle: 'Sender & Brand',
         senderName: 'Name / Studio',
         senderRole: 'Role / Specialty',
@@ -231,11 +248,28 @@
     },
     tr: {
       returnBar: { text: 'Şu an müşterinin göreceği canlı sayfayı inceliyorsunuz.', back: 'Editöre Dön' },
-      topbar: { tag: 'İnteraktif Teklif Stüdyosu', howItWorks: 'Nasıl Çalışır?', clientView: 'Müşteri Gözüyle', copyLink: 'Müşteri Linkini Kopyala', copyShort: 'Linki Kopyala' },
-      mobile: { edit: 'Teklifi Düzenle', preview: 'Canlı Önizleme' },
+      topbar: { tag: 'İnteraktif Teklif Stüdyosu', howItWorks: 'Nasıl Çalışır?', clientView: 'Müşteri Gözüyle', copyLink: 'Teklif Linkini Oluştur / Paylaş', copyShort: 'Linki Kopyala' },
+      mobile: { edit: 'Düzenle', preview: 'Canlı Önizleme' },
       editor: {
-        templatesTitle: 'Hazır Sektör Şablonları',
+        templatesTitle: 'Hızlı Başla — Örnek Şablon Yükle:',
         oneClick: 'Tek tıkla doldur',
+        step1Title: 'Müşteri & Proje Bilgisi',
+        step1Sub: 'Müşterinin teklifin en üstünde göreceği temel bilgiler.',
+        step2Title: 'Ana Paketler',
+        step2Sub: 'Taban fiyata dahil olan ana teslimat kalemleri.',
+        step3Title: 'Opsiyonel Ek Hizmetler',
+        step3Sub: 'Müşterinin sonradan seçip toplam fiyatı canlı görebileceği ek kalemler.',
+        shareReadyTitle: 'Göndermeye Hazır mısın?',
+        shareReadySub: 'Canlı teklif linkini veya hazır WhatsApp / E-posta mesajını tek tıkla kopyala.',
+        copyLinkCta: 'Teklif Linkini Kopyala',
+        copyMsgCta: 'WhatsApp / E-posta Metnini Kopyala',
+        advancedToggle: 'Ajans Bilgileri, KDV, Teslimat & Ödeme Detayları (İsteğe Bağlı)',
+        clientNameHint: 'Teklifin üst kısmında "Hazırlanan" olarak görünür',
+        currencyHint: 'Tüm paket ve toplam tutarlar bu birimde hesaplanır',
+        proposalTitleHint: 'Müşterinin onay ekranında göreceği ana başlık',
+        summaryHint: 'Projede neyi çözeceğini 1-2 sade cümleyle yaz',
+        emptyCoreHint: 'Henüz ana paket yok — aşağıdan hemen ekleyebilirsin.',
+        emptyOptHint: 'Henüz opsiyonel hizmet yok — müşterinin seçebileceği ek paketler ekle.',
         senderTitle: 'Gönderen & Marka',
         senderName: 'Ad Soyad / Ajans',
         senderRole: 'Unvan / Uzmanlık',
@@ -454,7 +488,7 @@
     en: [
       {
         id: 'web',
-        label: 'Web Design & Dev',
+        label: 'Web Design Package',
         desc: 'Marketing site + conversion sprint',
         build: () => ({
           lang: 'en',
@@ -487,7 +521,7 @@
       },
       {
         id: 'social',
-        label: 'Social Media Retainer',
+        label: 'Social Media Management',
         desc: 'Monthly content, Reels & ads',
         build: () => ({
           lang: 'en',
@@ -584,7 +618,7 @@
     tr: [
       {
         id: 'web',
-        label: 'Web Tasarım & Geliştirme',
+        label: 'Web Tasarım Paketi',
         desc: 'Kurumsal site + dönüşüm paketi',
         build: () => ({
           lang: 'tr',
@@ -649,7 +683,7 @@
       },
       {
         id: 'brand',
-        label: 'Marka Kimliği & Logo',
+        label: 'Kurumsal Kimlik & Logo',
         desc: 'Logo, rehber & kurumsal kit',
         build: () => ({
           lang: 'tr',
@@ -798,9 +832,12 @@
     currencySelect: document.getElementById('currencySelect'),
     proposalSummary: document.getElementById('proposalSummary'),
 
-    itemsEditorList: document.getElementById('itemsEditorList'),
+    coreItemsList: document.getElementById('coreItemsList'),
+    optionalItemsList: document.getElementById('optionalItemsList'),
     addCoreItemBtn: document.getElementById('addCoreItemBtn'),
     addOptionalItemBtn: document.getElementById('addOptionalItemBtn'),
+    editorCopyLinkBtn: document.getElementById('editorCopyLinkBtn'),
+    editorCopyMessageBtn: document.getElementById('editorCopyMessageBtn'),
 
     taxRateSelect: document.getElementById('taxRateSelect'),
     discountPercent: document.getElementById('discountPercent'),
@@ -1231,11 +1268,14 @@
   // Static Controls & i18n
   function renderTemplateButtons() {
     const pool = TEMPLATES_BY_LANG[state.lang] || TEMPLATES_BY_LANG.en;
+    const featuredIds = ['web', 'brand', 'social'];
+    const tones = { web: 'tpl-indigo', brand: 'tpl-coral', social: 'tpl-emerald' };
+    const ordered = featuredIds.map((id) => pool.find((item) => item.id === id)).filter(Boolean);
     els.templateGrid.innerHTML = '';
-    pool.forEach((tpl) => {
+    ordered.forEach((tpl) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'template-btn';
+      btn.className = `template-btn ${tones[tpl.id] || ''}`;
       btn.innerHTML = `<strong>${tpl.label}</strong><span>${tpl.desc}</span>`;
       btn.addEventListener('click', () => applyTemplateToCurrent(tpl.id));
       els.templateGrid.appendChild(btn);
@@ -1352,12 +1392,20 @@
     renderSavedProposalsSelect();
   }
 
+  let lastAddedItemId = null;
+
   function renderItemsEditor() {
     const copy = t().editor;
-    els.itemsEditorList.innerHTML = '';
-    state.proposal.items.forEach((item) => {
+    if (!els.coreItemsList || !els.optionalItemsList) return;
+    els.coreItemsList.innerHTML = '';
+    els.optionalItemsList.innerHTML = '';
+
+    const coreItems = state.proposal.items.filter((i) => !i.optional);
+    const optItems = state.proposal.items.filter((i) => i.optional);
+
+    const buildItemCard = (item) => {
       const card = document.createElement('div');
-      card.className = `item-editor-row${item.optional ? ' is-optional' : ''}`;
+      card.className = `item-editor-row${item.optional ? ' is-optional' : ''}${item.id === lastAddedItemId ? ' item-enter' : ''}`;
 
       const topRow = document.createElement('div');
       topRow.className = 'item-editor-top';
@@ -1380,9 +1428,12 @@
           <path d="M18 6 6 18M6 6l12 12" />
         </svg>`;
       delBtn.addEventListener('click', () => {
-        state.proposal.items = state.proposal.items.filter((i) => i.id !== item.id);
-        renderItemsEditor();
-        persistAndRenderPreview();
+        card.classList.add('item-exit');
+        setTimeout(() => {
+          state.proposal.items = state.proposal.items.filter((i) => i.id !== item.id);
+          renderItemsEditor();
+          persistAndRenderPreview();
+        }, 180);
       });
 
       topRow.append(titleInput, delBtn);
@@ -1438,7 +1489,8 @@
       optCheck.addEventListener('change', (e) => {
         item.optional = e.target.checked;
         item.selected = !item.optional;
-        card.classList.toggle('is-optional', item.optional);
+        lastAddedItemId = item.id;
+        renderItemsEditor();
         persistAndRenderPreview();
       });
       const optText = document.createElement('span');
@@ -1447,8 +1499,28 @@
 
       bottomRow.append(qtyWrap, priceWrap, optLabel);
       card.append(topRow, descInput, bottomRow);
-      els.itemsEditorList.appendChild(card);
-    });
+      return card;
+    };
+
+    if (coreItems.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'items-empty-hint';
+      empty.textContent = copy.emptyCoreHint;
+      els.coreItemsList.appendChild(empty);
+    } else {
+      coreItems.forEach((item) => els.coreItemsList.appendChild(buildItemCard(item)));
+    }
+
+    if (optItems.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'items-empty-hint';
+      empty.textContent = copy.emptyOptHint;
+      els.optionalItemsList.appendChild(empty);
+    } else {
+      optItems.forEach((item) => els.optionalItemsList.appendChild(buildItemCard(item)));
+    }
+
+    lastAddedItemId = null;
   }
 
   function renderPreview() {
@@ -1740,8 +1812,10 @@
 
   function addItem(isOptional) {
     const defaultPrice = state.proposal.currency === 'TRY' ? (isOptional ? 3000 : 5000) : (isOptional ? 350 : 750);
+    const newId = generateId('it');
+    lastAddedItemId = newId;
     state.proposal.items.push({
-      id: generateId('it'),
+      id: newId,
       title: isOptional ? t().editor.newOptTitle : t().editor.newCoreTitle,
       description: '',
       qty: 1,
@@ -1972,10 +2046,25 @@
       }
 
       await copyText(url);
-      showToast(isShort ? t().toasts.copiedShort(url) : t().toasts.copied);
+      showToast(isShort ? t().toasts.copiedShort(url) : t().toasts.copied, 'success');
       openShareModal(url);
     } finally {
       if (btn) btn.disabled = prevDisabled;
+    }
+  }
+
+  async function copyReadyMessageFromEditor() {
+    const btn = els.editorCopyMessageBtn;
+    if (btn) btn.disabled = true;
+    try {
+      showToast(t().toasts.creatingLink);
+      const shortUrl = await createShortShareUrl(state.proposal);
+      const url = shortUrl || buildShareUrl(state.proposal);
+      const msg = t().shareModal.clientMsg(state.proposal, url);
+      await copyText(msg);
+      showToast(t().toasts.copiedMsg, 'success');
+    } finally {
+      if (btn) btn.disabled = false;
     }
   }
 
@@ -2008,9 +2097,10 @@
     });
   }
 
-  function showToast(msg) {
+  function showToast(msg, tone) {
     if (state.toastTimer) clearTimeout(state.toastTimer);
     els.toast.textContent = msg;
+    els.toast.classList.toggle('toast-success', tone === 'success');
     els.toast.classList.remove('hidden');
     state.toastTimer = setTimeout(() => {
       els.toast.classList.add('hidden');
@@ -2076,6 +2166,8 @@
     els.newProposalBtn.addEventListener('click', createNewProposal);
     els.deleteProposalBtn.addEventListener('click', deleteCurrentProposal);
     els.copyShareLinkBtn.addEventListener('click', copyShareLink);
+    if (els.editorCopyLinkBtn) els.editorCopyLinkBtn.addEventListener('click', copyShareLink);
+    if (els.editorCopyMessageBtn) els.editorCopyMessageBtn.addEventListener('click', copyReadyMessageFromEditor);
     els.returnCopyLinkBtn.addEventListener('click', copyShareLink);
     els.clientPreviewBtn.addEventListener('click', () => {
       if (tourActive) endTour();
