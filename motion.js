@@ -168,10 +168,7 @@
     '.price-card',
     '.faq-item',
     '.cta-banner',
-    '.footer-inner',
-    '.editor-card',
-    '.doc-hero',
-    '.doc-section'
+    '.footer-inner'
   ];
 
   let revealObserver = null;

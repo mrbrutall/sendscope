@@ -434,6 +434,8 @@ body.client-mode .preview-pane {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .editor-card {
@@ -712,23 +714,28 @@ body.client-mode .preview-pane {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .preview-frame-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 9px 14px;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .frame-dots {
   display: flex;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .frame-dots span {
@@ -739,6 +746,8 @@ body.client-mode .preview-pane {
 }
 
 .frame-title {
+  flex: 1;
+  min-width: 0;
   font-size: 0.78rem;
   color: var(--text-muted);
   font-weight: 500;
@@ -1897,11 +1906,19 @@ body.client-mode .preview-pane {
 @media (max-width: 1080px) {
   .mobile-view-tabs {
     display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .topbar {
+    position: static;
   }
 
   .workspace {
-    grid-template-columns: 1fr;
-    padding: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
   }
 
   .preview-pane {
@@ -1922,6 +1939,31 @@ body.client-mode .preview-pane {
 }
 
 @media (max-width: 680px) {
+  .topbar-inner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .brand-tag {
+    display: none;
+  }
+
+  .topbar-controls {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .saved-picker {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .select-compact {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
   .form-grid-2,
   .form-grid-3,
   .template-grid,
@@ -1933,11 +1975,46 @@ body.client-mode .preview-pane {
 
   .doc-hero,
   .doc-body {
-    padding: 20px 18px;
+    padding: 18px 16px;
   }
 
   .doc-title {
-    font-size: 1.32rem;
+    font-size: 1.28rem;
+    overflow-wrap: anywhere;
+  }
+
+  .doc-item-row,
+  .optional-card,
+  .approval-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .doc-item-price-col {
+    text-align: left;
+  }
+
+  .confirmed-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .confirmed-actions .btn {
+    width: 100%;
+  }
+
+  .pay-iban-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pay-iban-text {
+    min-width: 0;
+  }
+
+  .btn-pay {
+    white-space: normal;
+    text-align: center;
   }
 }
 
