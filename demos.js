@@ -352,5 +352,285 @@ window.SENDSCOPE_DEMOS = {
         selected: false
       }
     ]
+  },
+
+  stodijital: {
+    id: 'demo-stodijital',
+    lang: 'tr',
+    senderName: 'Stodijital',
+    senderRole: 'Kurumsal Web Tasarım & UI/UX Ajansı',
+    senderEmail: 'info@stodijital.com',
+    senderPhone: '',
+    accent: 'blue',
+    clientName: 'Örnek Müşteri A.Ş.',
+    clientContact: 'Dijital Dönüşüm Ekibi',
+    title: 'Kurumsal Web Tasarım & UI/UX Paketi',
+    proposalNumber: 'SD-2026-106',
+    validUntil: '',
+    validDays: 14,
+    createdAtOffsetHours: 5,
+    currency: 'TRY',
+    summary:
+      'Markanızın dijital deneyimini güçlendiren özel UI/UX arayüz tasarımı, tüm cihazlarla uyumlu ön yüz kodlaması ve sorunsuz canlı yayın sürecini kapsayan proje teklifidir.',
+    taxRate: 20,
+    discountPercent: 0,
+    deliveryTime: '15 iş günü',
+    paymentTerms: '%50 proje başlangıcında, %50 canlı yayın öncesi',
+    notes: 'Tüm ekranlar mobil ve tablet kırılımlarına özel optimize edilir; yayın sonrası 30 gün teknik destek dahildir.',
+    paymentLink: 'https://sendscope.vercel.app/?lang=tr',
+    ibanNote: 'Stodijital — TR00 0000 0000 0000 0000 0000 00 (örnek IBAN)\nAçıklama: SD-2026-106 Kapora',
+    items: [
+      {
+        id: 'sd-1',
+        title: 'Özel Arayüz Tasarımı, Mobil Uyum ve Yayın',
+        description: 'Kullanıcı deneyimi kurgusu, özel UI tasarım sistemi, responsive geliştirme ve canlıya alma',
+        qty: 1,
+        price: 32000,
+        optional: false,
+        selected: true
+      },
+      {
+        id: 'sd-2',
+        title: 'Teknik SEO Altyapısı',
+        description: 'Semantik HTML yapısı, meta etiketleri, site haritası ve arama motoru indeksleme ayarları',
+        qty: 1,
+        price: 6000,
+        optional: true,
+        selected: false
+      },
+      {
+        id: 'sd-3',
+        title: 'Aylık Bakım & Güvenlik',
+        description: 'Düzenli güvenlik taraması, yedekleme, SSL takibi ve performans bakımı',
+        qty: 1,
+        price: 3500,
+        optional: true,
+        selected: false
+      }
+    ]
+  },
+
+  izmirwebstore: {
+    id: 'demo-izmirwebstore',
+    lang: 'tr',
+    senderName: 'İzmir WebStore',
+    senderRole: 'Kurumsal Web Çözümleri & Yazılım Ajansı',
+    senderEmail: 'info@izmirwebstore.com',
+    senderPhone: '',
+    accent: 'emerald',
+    clientName: 'Örnek Müşteri A.Ş.',
+    clientContact: 'Yönetim Kurulu',
+    title: 'Kurumsal Web Sitesi Paket Çözümü',
+    proposalNumber: 'IW-2026-107',
+    validUntil: '',
+    validDays: 14,
+    createdAtOffsetHours: 8,
+    currency: 'TRY',
+    summary:
+      'Firmanızın ürün ve hizmetlerini profesyonel biçimde sergileyen, kolay yönetilebilir panel altyapısına sahip anahtar teslim kurumsal web sitesi teklifidir.',
+    taxRate: 20,
+    discountPercent: 0,
+    deliveryTime: '12 iş günü',
+    paymentTerms: '%50 başlangıçta, %50 teslimat öncesi',
+    notes: 'Yönetim paneli kullanım eğitimi ve temel güvenlik yapılandırması teslimata dahildir.',
+    paymentLink: 'https://sendscope.vercel.app/?lang=tr',
+    ibanNote: 'İzmir WebStore — TR00 0000 0000 0000 0000 0000 00 (örnek IBAN)\nAçıklama: IW-2026-107 Kapora',
+    items: [
+      {
+        id: 'iw-1',
+        title: 'Modern Web Arayüzü, Yönetim Paneli ve Kurulum',
+        description: 'Kurumsal sayfa tasarımları, dinamik içerik yönetim paneli ve sunucu kurulumu',
+        qty: 1,
+        price: 24000,
+        optional: false,
+        selected: true
+      },
+      {
+        id: 'iw-2',
+        title: 'Çoklu Dil Desteği',
+        description: 'Türkçe ve İngilizce başta olmak üzere çok dilli sayfa yapısı ve dil seçici entegrasyonu',
+        qty: 1,
+        price: 5000,
+        optional: true,
+        selected: false
+      },
+      {
+        id: 'iw-3',
+        title: 'PageSpeed Hız Optimizasyonu',
+        description: 'Görsel sıkıştırma, önbellekleme ve Core Web Vitals performans iyileştirmeleri',
+        qty: 1,
+        price: 4000,
+        optional: true,
+        selected: false
+      }
+    ]
+  },
+
+  ozcanwebstudio: {
+    id: 'demo-ozcanwebstudio',
+    lang: 'tr',
+    senderName: 'Özcan Web Studio',
+    senderRole: 'Markaya Özel Web Tasarım & Geliştirme Stüdyosu',
+    senderEmail: 'hello@ozcanwebstudio.com',
+    senderPhone: '',
+    accent: 'violet',
+    clientName: 'Örnek Müşteri A.Ş.',
+    clientContact: 'Marka & Pazarlama',
+    title: 'Markaya Özel Web Tasarım Sprinti',
+    proposalNumber: 'OW-2026-108',
+    validUntil: '',
+    validDays: 14,
+    createdAtOffsetHours: 6,
+    currency: 'TRY',
+    summary:
+      'Hazır kalıplardan uzak, markanızın karakterini yansıtan özgün tasarım dili ve hızlı geliştirme sprintiyle hayata geçirilen kurumsal web projesi teklifidir.',
+    taxRate: 20,
+    discountPercent: 0,
+    deliveryTime: '14 iş günü',
+    paymentTerms: '%50 sprint başlangıcında, %50 canlı yayın öncesi',
+    notes: 'Tasarım onayının ardından geliştirme aşamasına geçilir; canlı yayın öncesi test linki paylaşılır.',
+    paymentLink: 'https://sendscope.vercel.app/?lang=tr',
+    ibanNote: 'Özcan Web Studio — TR00 0000 0000 0000 0000 0000 00 (örnek IBAN)\nAçıklama: OW-2026-108 Kapora',
+    items: [
+      {
+        id: 'ow-1',
+        title: 'Özgün Web Tasarımı ve Geliştirme',
+        description: 'Markaya özel konsept tasarım, etkileşimli arayüz ve mobil uyumlu web geliştirme',
+        qty: 1,
+        price: 27500,
+        optional: false,
+        selected: true
+      },
+      {
+        id: 'ow-2',
+        title: 'İçerik & Metin Yerleşimi',
+        description: 'Sayfa metinlerinin dönüşüm odaklı düzenlenmesi ve tüm görsel/içerik yerleşimi',
+        qty: 1,
+        price: 4500,
+        optional: true,
+        selected: false
+      },
+      {
+        id: 'ow-3',
+        title: 'Kurumsal E-Posta Kurulumu',
+        description: 'Alan adınıza bağlı kurumsal e-posta hesapları, SPF/DKIM ve istemci kurulumu',
+        qty: 1,
+        price: 2500,
+        optional: true,
+        selected: false
+      }
+    ]
+  },
+
+  sahandesign: {
+    id: 'demo-sahandesign',
+    lang: 'tr',
+    senderName: 'Şahan Design',
+    senderRole: 'Marka Kimliği, Logo & Ambalaj Tasarım Stüdyosu',
+    senderEmail: 'info@sahandesign.com',
+    senderPhone: '',
+    accent: 'rose',
+    clientName: 'Örnek Müşteri A.Ş.',
+    clientContact: 'Kurucu Ortak',
+    title: 'Marka Kimliği & Ambalaj Tasarımı',
+    proposalNumber: 'SH-2026-109',
+    validUntil: '',
+    validDays: 14,
+    createdAtOffsetHours: 11,
+    currency: 'TRY',
+    summary:
+      'Markanız için akılda kalıcı logo tasarımı, tutarlı kurumsal kimlik ögeleri ve üretime hazır baskı dosyalarını kapsayan bütünsel tasarım teklifidir.',
+    taxRate: 20,
+    discountPercent: 0,
+    deliveryTime: '15 iş günü',
+    paymentTerms: '%50 proje başlangıcında, %50 final teslimde',
+    notes: 'Tüm baskı dosyaları matbaa standartlarına uygun CMYK, kesim paylı PDF ve vektörel formatlarda teslim edilir.',
+    paymentLink: 'https://sendscope.vercel.app/?lang=tr',
+    ibanNote: 'Şahan Design — TR00 0000 0000 0000 0000 0000 00 (örnek IBAN)\nAçıklama: SH-2026-109 Kapora',
+    items: [
+      {
+        id: 'sh-1',
+        title: 'Logo Tasarımı, Kurumsal Kimlik ve Baskı Dosyaları',
+        description: 'Özgün logo konseptleri, renk/tipografi sistemi ve baskıya hazır vektörel teslimat',
+        qty: 1,
+        price: 29000,
+        optional: false,
+        selected: true
+      },
+      {
+        id: 'sh-2',
+        title: 'Ambalaj Varyasyon Seti',
+        description: 'Farklı ürün ölçü ve serileri için uyarlanmış kutu/etiket ambalaj tasarımları',
+        qty: 1,
+        price: 7500,
+        optional: true,
+        selected: false
+      },
+      {
+        id: 'sh-3',
+        title: 'Sosyal Medya Şablon Kiti',
+        description: 'Yeni marka kimliğine uyumlu düzenlenebilir gönderi ve hikâye tasarım şablonları',
+        qty: 1,
+        price: 4500,
+        optional: true,
+        selected: false
+      }
+    ]
+  },
+
+  uguraydin: {
+    id: 'demo-uguraydin',
+    lang: 'tr',
+    senderName: 'Uğur Aydın Creative',
+    senderRole: 'Kurumsal Kimlik & WordPress Web Tasarım Stüdyosu',
+    senderEmail: 'info@uguraydincreative.com',
+    senderPhone: '',
+    accent: 'orange',
+    clientName: 'Örnek Müşteri A.Ş.',
+    clientContact: 'Genel Müdürlük',
+    title: 'Kurumsal Kimlik & WordPress Web Tasarımı',
+    proposalNumber: 'UA-2026-110',
+    validUntil: '',
+    validDays: 14,
+    createdAtOffsetHours: 9,
+    currency: 'TRY',
+    summary:
+      'Markanızın görsel kimliğini sıfırdan oluşturan logo ve kurumsal kimlik çalışmasını, kolayca güncelleyebileceğiniz WordPress web sitesi kurulumuyla birleştiren tekliftir.',
+    taxRate: 20,
+    discountPercent: 0,
+    deliveryTime: '12 iş günü',
+    paymentTerms: '%50 proje başlangıcında, %50 canlı yayın öncesi',
+    notes: 'WordPress yönetim paneli için kısa video kullanım rehberi ve temel güvenlik eklenti kurulumu dahildir.',
+    paymentLink: 'https://sendscope.vercel.app/?lang=tr',
+    ibanNote: 'Uğur Aydın Creative — TR00 0000 0000 0000 0000 0000 00 (örnek IBAN)\nAçıklama: UA-2026-110 Kapora',
+    items: [
+      {
+        id: 'ua-1',
+        title: 'Logo, Kurumsal Kimlik ve WordPress Site Kurulumu',
+        description: 'Logo tasarımı, temel kimlik ögeleri ve mobil uyumlu WordPress kurumsal site kurulumu',
+        qty: 1,
+        price: 21000,
+        optional: false,
+        selected: true
+      },
+      {
+        id: 'ua-2',
+        title: 'Ürün Kataloğu Tasarımı',
+        description: 'Dijital paylaşım ve baskıya uygun kurumsal ürün/hizmet kataloğu sayfa tasarımı',
+        qty: 1,
+        price: 5500,
+        optional: true,
+        selected: false
+      },
+      {
+        id: 'ua-3',
+        title: 'Matbaa & Baskı Hazırlık Paketi',
+        description: 'Kartvizit, antetli kâğıt, dosya ve broşürler için baskıya hazır kesim/taşma paylı dosyalar',
+        qty: 1,
+        price: 3000,
+        optional: true,
+        selected: false
+      }
+    ]
   }
 };
