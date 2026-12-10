@@ -44,6 +44,37 @@
   <main id="top">
     <!-- Hero + Live Interactive Mini Demo -->
     <section class="hero-section">
+      <!-- Layered visual background: mesh glows, architectural grid & subtle glass proposal silhouette -->
+      <div class="hero-visual-bg" aria-hidden="true">
+        <div class="hero-mesh hero-mesh-1"></div>
+        <div class="hero-mesh hero-mesh-2"></div>
+        <div class="hero-mesh hero-mesh-3"></div>
+        <div class="hero-grid-pattern"></div>
+        <svg class="hero-abstract-svg" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <g opacity="0.55">
+            <rect x="860" y="54" width="290" height="190" rx="22" fill="rgba(255,255,255,0.42)" stroke="rgba(79,70,229,0.22)" stroke-width="1.5" />
+            <rect x="886" y="84" width="120" height="12" rx="6" fill="rgba(79,70,229,0.22)" />
+            <rect x="886" y="110" width="210" height="10" rx="5" fill="rgba(15,23,42,0.08)" />
+            <rect x="886" y="138" width="165" height="32" rx="10" fill="rgba(16,185,129,0.16)" />
+            <circle cx="1106" cy="154" r="14" fill="rgba(249,115,22,0.22)" />
+          </g>
+          <g opacity="0.45">
+            <rect x="-40" y="455" width="270" height="168" rx="22" fill="rgba(255,255,255,0.45)" stroke="rgba(249,115,22,0.22)" stroke-width="1.5" />
+            <rect x="-8" y="486" width="140" height="11" rx="5.5" fill="rgba(249,115,22,0.24)" />
+            <rect x="-8" y="512" width="190" height="9" rx="4.5" fill="rgba(15,23,42,0.08)" />
+            <rect x="-8" y="540" width="128" height="28" rx="9" fill="rgba(79,70,229,0.14)" />
+          </g>
+          <path d="M-40 310 C 210 220, 420 430, 680 280 S 1060 210, 1260 330" stroke="url(#heroWaveGrad)" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.45" />
+          <defs>
+            <linearGradient id="heroWaveGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F46E5" />
+              <stop offset="50%" stop-color="#F97316" />
+              <stop offset="100%" stop-color="#10B981" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="eyebrow-pill">
@@ -52,11 +83,11 @@
           </div>
 
           <h1 data-i18n-html="hero.headline">
-            Ditch static PDFs. Send interactive proposals clients <span class="text-gradient">approve in one click.</span>
+            Send <span class="text-gradient">interactive proposal links</span> instead of static PDFs.
           </h1>
 
           <p class="hero-lead" data-i18n="hero.lead">
-            Build a branded proposal link in 60 seconds. Clients toggle optional add-ons, see totals update live, and sign off with a verified approval code.
+            Let clients pick add-ons themselves, see the total update live, and approve in one click.
           </p>
 
           <div class="hero-cta-row">
@@ -167,18 +198,117 @@
       </div>
     </section>
 
-    <!-- Before / After -->
-    <section class="section">
+    <!-- Bölüm 1: Kapsam & Ek Paket Seçimi (Sıcak Fildişi #FAF9F6) -->
+    <section id="feature-addons" class="section section-ivory feature-showcase-section">
+      <div class="container feature-split">
+        <div class="feature-copy">
+          <span class="section-kicker kicker-indigo" data-i18n="showcase.s1Kicker">01 • SCOPE & ADD-ONS</span>
+          <h2 data-i18n="showcase.s1Title">Let clients pick optional add-ons without back-and-forth emails</h2>
+          <p data-i18n="showcase.s1Desc">Turn static line items into interactive switches. Clients toggle what they need and watch their custom package take shape instantly.</p>
+          <div class="feature-pill-row">
+            <span class="pastel-chip chip-indigo" data-i18n="showcase.s1Tag1">Interactive toggles</span>
+            <span class="pastel-chip chip-emerald" data-i18n="showcase.s1Tag2">Higher average deal value</span>
+            <span class="pastel-chip chip-coral" data-i18n="showcase.s1Tag3">Zero PDF revisions</span>
+          </div>
+        </div>
+
+        <div id="addonStage" class="showcase-stage addon-stage" aria-label="Interactive add-ons preview">
+          <div class="stage-header">
+            <span class="stage-live-dot" aria-hidden="true"></span>
+            <span data-i18n="showcase.s1StageLabel">Live Add-On Selector</span>
+            <span class="stage-hint" data-i18n="showcase.s1StageHint">Click or watch live</span>
+          </div>
+          <div id="addonStageList" class="addon-toggle-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bölüm 2: Anlık Fiyat Hesaplama (Gece Arduvazı #0F172A -> Koyu İndigo #1E1B4B) -->
+    <section id="feature-pricing-live" class="section section-dark feature-showcase-section">
+      <div class="container feature-split feature-split-reverse">
+        <div class="feature-copy feature-copy-dark">
+          <span class="section-kicker kicker-amber" data-i18n="showcase.s2Kicker">02 • LIVE PRICING ENGINE</span>
+          <h2 data-i18n="showcase.s2Title">Totals recalculate smoothly the moment a client taps</h2>
+          <p data-i18n="showcase.s2Desc">Core scope, selected add-ons, discounts, and tax update in real time — giving clients total clarity before they approve.</p>
+          <div class="feature-pill-row">
+            <span class="dark-chip" data-i18n="showcase.s2Tag1">₺ TRY / $ USD / € EUR</span>
+            <span class="dark-chip" data-i18n="showcase.s2Tag2">Auto VAT & Discounts</span>
+          </div>
+        </div>
+
+        <div id="priceStage" class="showcase-stage price-stage" aria-label="Live price counter demo">
+          <div class="price-stage-top">
+            <span class="price-stage-label" data-i18n="showcase.s2PanelLabel">Estimated Project Total</span>
+            <span id="liveStageUpsell" class="price-stage-upsell">+₺0</span>
+          </div>
+          <div id="liveStageCounter" class="price-stage-amount">₺28.000</div>
+          <div class="price-stage-bar-track" aria-hidden="true">
+            <div id="liveStageBar" class="price-stage-bar-fill"></div>
+          </div>
+          <div id="priceStageChips" class="price-stage-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bölüm 3: Tek Tıkla Onay & 60 Saniyede Kurulum (Yumuşak Kum #F3F1EC) -->
+    <section id="how-it-works" class="section section-sand">
       <div class="container">
         <div class="section-head center">
-          <span class="section-kicker" data-i18n="compare.kicker">WHY SENDSCOPE?</span>
+          <span class="section-kicker kicker-coral" data-i18n="steps.kicker">03 • 60-SECOND SETUP & 1-CLICK APPROVAL</span>
+          <h2 data-i18n="steps.title">Send a client-ready proposal in 60 seconds</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card step-card-indigo">
+            <span class="step-num step-num-indigo">01</span>
+            <h3 data-i18n="steps.s1Title">Pick a Template & Customize</h3>
+            <p data-i18n="steps.s1Desc">Load a sector template in one click, set your brand color, and add core deliverables plus optional add-ons.</p>
+          </article>
+
+          <article class="step-card step-card-coral">
+            <span class="step-num step-num-coral">02</span>
+            <h3 data-i18n="steps.s2Title">Share One Live Link</h3>
+            <p data-i18n="steps.s2Desc">Send via WhatsApp, Slack, LinkedIn, or email. No login or file downloads required for your client.</p>
+          </article>
+
+          <article class="step-card step-card-emerald">
+            <span class="step-num step-num-emerald">03</span>
+            <h3 data-i18n="steps.s3Title">Capture Upsells & Sign-Off</h3>
+            <p data-i18n="steps.s3Desc">Clients select add-ons, sign off with a timestamped approval code, and notify you instantly.</p>
+          </article>
+        </div>
+
+        <!-- Animated Approval Seal Showcase -->
+        <div id="approvalSealStage" class="approval-seal-stage">
+          <div class="approval-seal-meta">
+            <span class="approval-seal-kicker" data-i18n="showcase.s3SealKicker">Instant Digital Sign-Off</span>
+            <p data-i18n="showcase.s3SealDesc">When your client clicks Approve, a verified confirmation seal and code are generated immediately.</p>
+          </div>
+          <button type="button" id="approvalSealBadge" class="approval-seal-badge" aria-label="Replay approval seal animation">
+            <span class="seal-check-ring" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <span class="seal-text-wrap">
+              <strong id="approvalSealTitle" data-i18n="showcase.s3SealBadge">Proposal Approved ✓</strong>
+              <span id="approvalSealCode" class="seal-code-pill">APPR-8X4K</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bölüm 4: Karşılaştırma — Klasik PDF vs. SendScope (Sıcak Fildişi #FAF9F6) -->
+    <section id="compare" class="section section-ivory">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker kicker-emerald" data-i18n="compare.kicker">04 • CLASSIC PDF VS. SENDSCOPE</span>
           <h2 data-i18n="compare.title">Clients judge your work the second they open your quote.</h2>
           <p data-i18n="compare.sub">The fastest way to raise your close rate and average deal size is replacing cluttered documents with an interactive buying experience.</p>
         </div>
 
         <div class="compare-grid">
           <article class="compare-card compare-old">
-            <div class="compare-badge bad" data-i18n="compare.oldBadge">The Old Way</div>
+            <div class="compare-badge bad" data-i18n="compare.oldBadge">Classic PDF</div>
             <h3 data-i18n="compare.oldTitle">Static Word Docs, Clunky PDFs & Chat Text</h3>
             <ul id="compareOldList"></ul>
           </article>
@@ -192,41 +322,11 @@
       </div>
     </section>
 
-    <!-- 3 Steps -->
-    <section id="how-it-works" class="section section-tinted">
+    <!-- Sector Templates (Yumuşak Kum #F3F1EC) -->
+    <section id="templates" class="section section-sand">
       <div class="container">
         <div class="section-head center">
-          <span class="section-kicker" data-i18n="steps.kicker">READY IN 3 STEPS</span>
-          <h2 data-i18n="steps.title">Send a client-ready proposal in 60 seconds</h2>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <span class="step-num">01</span>
-            <h3 data-i18n="steps.s1Title">Pick a Template & Customize</h3>
-            <p data-i18n="steps.s1Desc">Load a sector template in one click, set your brand color, and add core deliverables plus optional add-ons.</p>
-          </article>
-
-          <article class="step-card">
-            <span class="step-num">02</span>
-            <h3 data-i18n="steps.s2Title">Share One Live Link</h3>
-            <p data-i18n="steps.s2Desc">Send via WhatsApp, Slack, LinkedIn, or email. No login or file downloads required for your client.</p>
-          </article>
-
-          <article class="step-card">
-            <span class="step-num">03</span>
-            <h3 data-i18n="steps.s3Title">Capture Upsells & Sign-Off</h3>
-            <p data-i18n="steps.s3Desc">Clients select add-ons, sign off with a timestamped approval code, and notify you instantly.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sector Templates -->
-    <section id="templates" class="section">
-      <div class="container">
-        <div class="section-head center">
-          <span class="section-kicker" data-i18n="templates.kicker">READY TEMPLATES</span>
+          <span class="section-kicker kicker-indigo" data-i18n="templates.kicker">READY TEMPLATES</span>
           <h2 data-i18n="templates.title">Launch the studio with your exact service template</h2>
           <p data-i18n="templates.sub">Skip blank pages. Start with proven deliverables and high-margin optional add-ons.</p>
         </div>
@@ -235,8 +335,8 @@
       </div>
     </section>
 
-    <!-- Pricing -->
-    <section id="pricing" class="section section-tinted">
+    <!-- Pricing (Sıcak Fildişi #FAF9F6) -->
+    <section id="pricing" class="section section-ivory">
       <div class="container">
         <div class="section-head center">
           <span class="section-kicker" data-i18n="pricing.kicker">PRICING</span>
@@ -296,8 +396,8 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="section">
+    <!-- FAQ (Yumuşak Kum #F3F1EC) -->
+    <section id="faq" class="section section-sand">
       <div class="container faq-container">
         <div class="section-head center">
           <span class="section-kicker" data-i18n="faq.kicker">FAQ</span>

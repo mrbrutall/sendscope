@@ -30,13 +30,45 @@
       nav: { how: 'How It Works', templates: 'Templates', pricing: 'Pricing', faq: 'FAQ', openStudio: 'Open Studio', createFree: 'Create Free Proposal' },
       hero: {
         eyebrow: 'For Freelancers & Boutique Agencies',
-        headline: 'Ditch static PDFs. Send interactive proposals clients <span class="text-gradient">approve in one click.</span>',
-        lead: 'Build a branded proposal link in 60 seconds. Clients toggle optional add-ons, watch totals update live, and sign off with a verified approval code.',
+        headline: 'Send <span class="text-gradient">interactive proposal links</span> instead of static PDFs.',
+        lead: 'Let clients pick add-ons themselves, see the total update live, and approve in one click.',
         ctaPrimary: 'Create Free Proposal',
         ctaSecondary: 'See Founder Deal',
         proof1: 'No signup needed to try',
         proof2: '1-click approval & A4 PDF',
         proof3: '4 ready-to-use templates'
+      },
+      showcase: {
+        s1Kicker: '01 • SCOPE & ADD-ONS',
+        s1Title: 'Let clients pick optional add-ons without back-and-forth emails',
+        s1Desc: 'Turn static line items into interactive switches. Clients toggle what they need and watch their custom package take shape instantly.',
+        s1Tag1: 'Interactive toggles',
+        s1Tag2: 'Higher average deal value',
+        s1Tag3: 'Zero PDF revisions',
+        s1StageLabel: 'Live Add-On Selector',
+        s1StageHint: 'Click or watch live',
+        s1Items: [
+          { title: 'Technical SEO & Analytics', desc: 'On-page SEO, sitemap & Search Console', price: '+$450', tone: 'tone-indigo' },
+          { title: 'Multi-Language Support', desc: 'Bilingual switcher & localized pages', price: '+$600', tone: 'tone-emerald' },
+          { title: '5-Day Express Delivery', desc: 'Priority slot to cut turnaround in half', price: '+$500', tone: 'tone-coral' }
+        ],
+        s2Kicker: '02 • LIVE PRICING ENGINE',
+        s2Title: 'Totals recalculate smoothly the moment a client taps',
+        s2Desc: 'Core scope, selected add-ons, discounts, and tax update in real time — giving clients total clarity before they approve.',
+        s2Tag1: '$ USD / € EUR / ₺ TRY',
+        s2Tag2: 'Auto Tax & Discounts',
+        s2PanelLabel: 'Estimated Project Total',
+        s2Base: 2800,
+        s2UpsellSuffix: 'extra value',
+        s2Chips: [
+          { label: '+ SEO Setup', amount: 450 },
+          { label: '+ Multi-Language', amount: 600 },
+          { label: '+ Express Launch', amount: 500 }
+        ],
+        s3SealKicker: 'Instant Digital Sign-Off',
+        s3SealDesc: 'When your client clicks Approve, a verified confirmation seal and code are generated immediately.',
+        s3SealBadge: 'Proposal Approved ✓',
+        s3SealCode: 'APPR-8X4K'
       },
       demo: {
         bannerTitle: 'What Your Client Sees',
@@ -291,13 +323,45 @@
       nav: { how: 'Nasıl Çalışır', templates: 'Şablonlar', pricing: 'Fiyatlandırma', faq: 'SSS', openStudio: 'Stüdyoyu Aç', createFree: 'Ücretsiz Teklif Oluştur' },
       hero: {
         eyebrow: 'Freelancer ve Butik Ajanslar İçin',
-        headline: 'Word ve PDF yerine, müşterinin <span class="text-gradient">tek tıkla onayladığı</span> teklifler gönderin.',
-        lead: '60 saniyede markanıza özel interaktif teklif linki hazırlayın. Müşteriniz opsiyonel ek paketleri seçtikçe tutar canlı güncellensin, onay koduyla işi anında kapatın.',
+        headline: 'Müşterilerine PDF yerine <span class="text-gradient">interaktif teklif linki</span> gönder.',
+        lead: 'Müşterin ek paketleri kendisi seçsin, toplam fiyatı anında görsün ve tek tıkla onaylasın.',
         ctaPrimary: 'Ücretsiz Teklif Oluştur',
         ctaSecondary: 'Kurucu Üye Paketini Gör',
         proof1: 'Hesap açmadan hemen dene',
         proof2: 'Tek tık onay & A4 PDF',
         proof3: '4 hazır sektör şablonu'
+      },
+      showcase: {
+        s1Kicker: '01 • KAPSAM & EK PAKET SEÇİMİ',
+        s1Title: 'Müşterin ek paketleri tek dokunuşla seçip çıkarsın',
+        s1Desc: 'Sabit fiyat listeleri yerine interaktif paket anahtarları sun. Müşterin ihtiyacına göre kapsamı kendi oluştururken revize trafiği sıfıra insin.',
+        s1Tag1: 'İnteraktif anahtarlar',
+        s1Tag2: 'Daha yüksek teklif tutarı',
+        s1Tag3: 'Sıfır PDF revizesi',
+        s1StageLabel: 'Canlı Ek Paket Seçici',
+        s1StageHint: 'Tıkla veya canlı izle',
+        s1Items: [
+          { title: 'Teknik SEO & Analitik Kurulumu', desc: 'Site içi SEO, site haritası ve Search Console', price: '+₺6.000', tone: 'tone-indigo' },
+          { title: 'Çoklu Dil Desteği (TR / EN)', desc: 'Çift dilli arayüz ve çeviri altyapısı', price: '+₺7.500', tone: 'tone-emerald' },
+          { title: '5 İş Günü Hızlı Teslimat', desc: 'Öncelikli takvimle yarı sürede canlı yayın', price: '+₺5.500', tone: 'tone-coral' }
+        ],
+        s2Kicker: '02 • ANLIK FİYAT HESAPLAMA',
+        s2Title: 'Ek paket işaretlendikçe toplam tutar canlı güncellenir',
+        s2Desc: 'Ana kapsam, seçilen ek paketler, indirim ve KDV oranları anında yeniden hesaplanır; müşteri onay öncesi net tutarı görür.',
+        s2Tag1: '₺ TRY / $ USD / € EUR',
+        s2Tag2: 'Otomatik KDV & İndirim',
+        s2PanelLabel: 'Canlı Proje Toplamı',
+        s2Base: 28000,
+        s2UpsellSuffix: 'ek gelir',
+        s2Chips: [
+          { label: '+ Teknik SEO', amount: 6000 },
+          { label: '+ Çoklu Dil', amount: 7500 },
+          { label: '+ Hızlı Teslimat', amount: 5500 }
+        ],
+        s3SealKicker: 'Anında Dijital Onay Mührü',
+        s3SealDesc: 'Müşterin Teklifi Onayla butonuna bastığında tarih damgalı onay rozeti ve doğrulama kodu anında oluşur.',
+        s3SealBadge: 'Teklif Onaylandı ✓',
+        s3SealCode: 'ONAY-8X4K'
       },
       demo: {
         bannerTitle: 'Müşterinin Göreceği Ekran',
@@ -616,7 +680,17 @@
     legalModalTitle: document.getElementById('legalModalTitle'),
     legalModalSub: document.getElementById('legalModalSub'),
     legalModalBody: document.getElementById('legalModalBody'),
-    closeLegalModal: document.getElementById('closeLegalModal')
+    closeLegalModal: document.getElementById('closeLegalModal'),
+    addonStage: document.getElementById('addonStage'),
+    addonStageList: document.getElementById('addonStageList'),
+    priceStage: document.getElementById('priceStage'),
+    liveStageCounter: document.getElementById('liveStageCounter'),
+    liveStageUpsell: document.getElementById('liveStageUpsell'),
+    liveStageBar: document.getElementById('liveStageBar'),
+    priceStageChips: document.getElementById('priceStageChips'),
+    approvalSealStage: document.getElementById('approvalSealStage'),
+    approvalSealBadge: document.getElementById('approvalSealBadge'),
+    approvalSealCode: document.getElementById('approvalSealCode')
   };
 
   function formatMoney(amount, locale, currency) {
@@ -823,6 +897,225 @@
 
     els.heroDemoApprovedBar.classList.add('hidden');
     renderHeroDemo();
+    renderShowcaseStages();
+  }
+
+  /* ---------- 4-Section Interactive Showcase Animations ---------- */
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const addonToggleState = new Set([0]);
+  const priceChipState = new Set([0]);
+  let addonUserPaused = false;
+  let priceUserPaused = false;
+  let addonTimer = null;
+  let priceTimer = null;
+  let addonCycleStep = 1;
+  let priceCycleStep = 1;
+  let displayedPriceVal = 0;
+  let priceRafId = 0;
+
+  function renderAddonStage() {
+    if (!els.addonStageList) return;
+    const sc = COPY[currentLang].showcase;
+    els.addonStageList.innerHTML = '';
+    sc.s1Items.forEach((item, idx) => {
+      const isOn = addonToggleState.has(idx);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `addon-toggle-card ${item.tone}${isOn ? ' is-on' : ''}`;
+      btn.setAttribute('aria-pressed', String(isOn));
+      btn.innerHTML = `
+        <span class="addon-toggle-meta">
+          <strong>${item.title}</strong>
+          <span>${item.desc}</span>
+        </span>
+        <span class="addon-toggle-right">
+          <span class="addon-toggle-price">${item.price}</span>
+          <span class="toggle-pill" aria-hidden="true"></span>
+        </span>
+      `;
+      btn.addEventListener('click', () => {
+        addonUserPaused = true;
+        if (addonTimer) {
+          clearInterval(addonTimer);
+          addonTimer = null;
+        }
+        if (addonToggleState.has(idx)) addonToggleState.delete(idx);
+        else addonToggleState.add(idx);
+        renderAddonStage();
+      });
+      els.addonStageList.appendChild(btn);
+    });
+  }
+
+  function animatePriceCounter(targetTotal, targetUpsell, maxTotal) {
+    if (!els.liveStageCounter) return;
+    const d = COPY[currentLang].demo;
+    const sc = COPY[currentLang].showcase;
+    const pct = maxTotal > 0 ? Math.min(100, Math.max(20, Math.round((targetTotal / maxTotal) * 100))) : 50;
+    if (els.liveStageBar) els.liveStageBar.style.width = `${pct}%`;
+    if (els.liveStageUpsell) {
+      els.liveStageUpsell.textContent =
+        targetUpsell > 0
+          ? `+${formatCompact(targetUpsell, d.locale, d.currency)} ${sc.s2UpsellSuffix}`
+          : `+${formatCompact(0, d.locale, d.currency)}`;
+    }
+
+    if (prefersReducedMotion || displayedPriceVal === 0) {
+      displayedPriceVal = targetTotal;
+      els.liveStageCounter.textContent = formatCompact(targetTotal, d.locale, d.currency);
+      return;
+    }
+
+    if (priceRafId) cancelAnimationFrame(priceRafId);
+    const startVal = displayedPriceVal;
+    const diff = targetTotal - startVal;
+    const duration = 480;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(startVal + diff * eased);
+      displayedPriceVal = current;
+      els.liveStageCounter.textContent = formatCompact(current, d.locale, d.currency);
+      if (progress < 1) {
+        priceRafId = requestAnimationFrame(step);
+      } else {
+        displayedPriceVal = targetTotal;
+        priceRafId = 0;
+      }
+    }
+
+    priceRafId = requestAnimationFrame(step);
+  }
+
+  function renderPriceStage(instant) {
+    if (!els.priceStageChips) return;
+    const sc = COPY[currentLang].showcase;
+    const maxExtra = sc.s2Chips.reduce((sum, c) => sum + c.amount, 0);
+    let upsell = 0;
+    els.priceStageChips.innerHTML = '';
+
+    sc.s2Chips.forEach((chip, idx) => {
+      const active = priceChipState.has(idx);
+      if (active) upsell += chip.amount;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `price-stage-chip${active ? ' active' : ''}`;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = chip.label;
+      btn.addEventListener('click', () => {
+        priceUserPaused = true;
+        if (priceTimer) {
+          clearInterval(priceTimer);
+          priceTimer = null;
+        }
+        if (priceChipState.has(idx)) priceChipState.delete(idx);
+        else priceChipState.add(idx);
+        renderPriceStage(false);
+      });
+      els.priceStageChips.appendChild(btn);
+    });
+
+    const total = sc.s2Base + upsell;
+    if (instant) displayedPriceVal = 0;
+    animatePriceCounter(total, upsell, sc.s2Base + maxExtra);
+  }
+
+  function renderShowcaseStages() {
+    const sc = COPY[currentLang].showcase;
+    if (els.approvalSealCode) els.approvalSealCode.textContent = sc.s3SealCode;
+    renderAddonStage();
+    renderPriceStage(true);
+  }
+
+  function triggerApprovalSeal() {
+    if (!els.approvalSealBadge) return;
+    els.approvalSealBadge.classList.remove('is-stamped');
+    void els.approvalSealBadge.offsetWidth;
+    els.approvalSealBadge.classList.add('is-stamped');
+  }
+
+  function initShowcaseObservers() {
+    if (els.approvalSealBadge) {
+      els.approvalSealBadge.addEventListener('click', () => {
+        triggerApprovalSeal();
+        if (window.SendScopeMotion && typeof window.SendScopeMotion.celebrate === 'function') {
+          const r = els.approvalSealBadge.getBoundingClientRect();
+          window.SendScopeMotion.celebrate(r.left + r.width / 2, r.top + r.height / 2);
+        }
+      });
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      triggerApprovalSeal();
+      return;
+    }
+
+    if (els.addonStage && !prefersReducedMotion) {
+      const addonObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !addonUserPaused && !addonTimer) {
+              addonTimer = setInterval(() => {
+                if (addonUserPaused) return;
+                const idx = addonCycleStep % 3;
+                if (addonToggleState.has(idx)) addonToggleState.delete(idx);
+                else addonToggleState.add(idx);
+                if (addonToggleState.size === 0) addonToggleState.add(0);
+                addonCycleStep++;
+                renderAddonStage();
+              }, 2200);
+            } else if (!entry.isIntersecting && addonTimer) {
+              clearInterval(addonTimer);
+              addonTimer = null;
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      addonObs.observe(els.addonStage);
+    }
+
+    if (els.priceStage && !prefersReducedMotion) {
+      const pricePatterns = [[0], [0, 1], [0, 1, 2], [1, 2]];
+      const priceObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !priceUserPaused && !priceTimer) {
+              priceTimer = setInterval(() => {
+                if (priceUserPaused) return;
+                const pattern = pricePatterns[priceCycleStep % pricePatterns.length];
+                priceChipState.clear();
+                pattern.forEach((i) => priceChipState.add(i));
+                priceCycleStep++;
+                renderPriceStage(false);
+              }, 2400);
+            } else if (!entry.isIntersecting && priceTimer) {
+              clearInterval(priceTimer);
+              priceTimer = null;
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      priceObs.observe(els.priceStage);
+    }
+
+    if (els.approvalSealStage) {
+      const sealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              triggerApprovalSeal();
+              sealObs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      sealObs.observe(els.approvalSealStage);
+    }
   }
 
   function getSelectedPlan() {
@@ -950,4 +1243,5 @@
   });
 
   applyLanguage(currentLang);
+  initShowcaseObservers();
 })();

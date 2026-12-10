@@ -1,9 +1,9 @@
 /* SendScope — Shared Motion Layer (landing + studio) */
 
 @keyframes ssPulse {
-  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
-  70% { box-shadow: 0 0 0 9px rgba(37, 99, 235, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(249, 115, 22, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
 }
 
 @keyframes gradShift {
@@ -103,7 +103,7 @@ body {
   z-index: 300;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #2563eb, #7c3aed, #06b6d4);
+  background: linear-gradient(90deg, #4f46e5, #f97316, #10b981);
   pointer-events: none;
 }
 
@@ -210,12 +210,12 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(110deg, #2563eb, #7c3aed, #06b6d4, #2563eb);
+  background: linear-gradient(110deg, #4f46e5, #7c3aed, #f97316, #10b981, #4f46e5);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gradShift 7s linear infinite;
+  animation: gradShift 8s linear infinite;
 }
 
 .pulse-dot {

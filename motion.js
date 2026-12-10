@@ -162,6 +162,9 @@
   /* ---------- Scroll reveal ---------- */
   const REVEAL_SELECTORS = [
     '.section-head',
+    '.feature-copy',
+    '.showcase-stage',
+    '.approval-seal-stage',
     '.compare-card',
     '.step-card',
     '.showcase-card',
