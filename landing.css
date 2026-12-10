@@ -250,8 +250,10 @@ body {
 /* Hero Bölümü */
 .hero-section {
   padding: 64px 0 76px;
-  background: radial-gradient(circle at 80% 10%, rgba(37, 99, 235, 0.08), transparent 46%),
-    linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+  background:
+    radial-gradient(640px circle at 82% 14%, rgba(37, 99, 235, 0.09), transparent 58%),
+    radial-gradient(560px circle at 16% 84%, rgba(124, 58, 237, 0.075), transparent 56%),
+    linear-gradient(180deg, #ffffff 0%, #f7f9fe 100%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -339,10 +341,15 @@ body {
   --demo-accent: #2563eb;
   --demo-accent-soft: rgba(37, 99, 235, 0.1);
   background: var(--surface);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid rgba(37, 99, 235, 0.24);
+  border-color: color-mix(in srgb, var(--demo-accent) 28%, var(--border));
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow:
+    0 24px 56px -14px rgba(15, 23, 42, 0.14),
+    0 10px 24px -8px rgba(37, 99, 235, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.8) inset;
   overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease-out;
 }
 
 .demo-intro-header {
@@ -571,19 +578,35 @@ body {
 }
 
 .demo-opt-item {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   text-align: left;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 12px;
+  padding: 9px 12px 9px 14px;
   border-radius: 11px;
   border: 1.5px solid var(--border);
   background: #ffffff;
   cursor: pointer;
   font: inherit;
   color: inherit;
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease;
+}
+
+.demo-opt-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--demo-accent);
+  transform: scaleY(0);
+  opacity: 0;
+  transform-origin: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
 .demo-opt-item:hover {
@@ -594,6 +617,11 @@ body {
   border-color: var(--demo-accent);
   background: var(--demo-accent-soft);
   box-shadow: 0 4px 12px var(--demo-accent-soft);
+}
+
+.demo-opt-item.selected::before {
+  transform: scaleY(1);
+  opacity: 1;
 }
 
 .demo-check {
@@ -917,7 +945,9 @@ body {
 
 .price-card-featured {
   border: 2px solid var(--primary);
-  box-shadow: var(--shadow-lg);
+  box-shadow:
+    0 20px 44px -12px rgba(37, 99, 235, 0.2),
+    0 0 0 4px rgba(37, 99, 235, 0.07);
 }
 
 .featured-ribbon {
@@ -925,13 +955,32 @@ body {
   top: -13px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--primary);
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
   color: #ffffff;
   font-size: 0.74rem;
   font-weight: 700;
-  padding: 4px 12px;
+  padding: 4px 13px;
   border-radius: 999px;
   white-space: nowrap;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+}
+
+.featured-ribbon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  animation: ribbonSheen 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ribbonSheen {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  38%, 100% { transform: translateX(300%) skewX(-18deg); }
 }
 
 .price-top h3 {

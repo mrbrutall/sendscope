@@ -192,7 +192,7 @@
           }, 1100);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+    }, { threshold: 0.06, rootMargin: '0px 0px -2% 0px' });
     scanReveal();
   }
 
@@ -203,7 +203,7 @@
       nodes.forEach((el, idx) => {
         el.setAttribute('data-reveal-init', '1');
         el.setAttribute('data-reveal', '');
-        el.style.setProperty('--reveal-delay', `${Math.min(idx % 6, 5) * 85}ms`);
+        el.style.setProperty('--reveal-delay', `${Math.min(idx % 6, 5) * 55}ms`);
         revealObserver.observe(el);
       });
     });

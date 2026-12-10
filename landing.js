@@ -799,7 +799,21 @@
 
   els.heroDemoApproveBtn.addEventListener('click', () => {
     const d = COPY[currentLang].demo;
-    els.heroDemoApprovedText.textContent = d.approvedText(els.heroDemoTotal.textContent);
+    const total = els.heroDemoTotal.textContent;
+    const code = currentLang === 'tr' ? 'ONAY-7K4M' : 'APPR-7K4M';
+    els.heroDemoApprovedText.innerHTML = '';
+    const before = document.createTextNode(
+      currentLang === 'tr'
+        ? `Müşterin ${total} tutarını onayladı — onay kodu: `
+        : `Client approved ${total} — verification code: `
+    );
+    const stamp = document.createElement('span');
+    stamp.className = 'approval-code-stamp';
+    stamp.textContent = code;
+    const after = document.createTextNode(
+      currentLang === 'tr' ? ' sana iletildi!' : ' sent to you!'
+    );
+    els.heroDemoApprovedText.append(before, stamp, after);
     els.heroDemoApprovedBar.classList.remove('hidden');
   });
 

@@ -1631,7 +1631,16 @@
     els.approvalConfirmedBox.classList.remove('hidden');
 
     const { approverName, approverNote, timestamp, code } = state.approval;
-    els.confirmedMetaText.textContent = copy.confirmedMeta(approverName, timestamp, code);
+    els.confirmedMetaText.innerHTML = '';
+    const metaPrefix = document.createTextNode(
+      state.lang === 'tr'
+        ? `${approverName} tarafından ${timestamp} tarihinde onaylandı • Onay Kodu: `
+        : `Approved by ${approverName} on ${timestamp} • Verification Code: `
+    );
+    const codeStamp = document.createElement('span');
+    codeStamp.className = 'approval-code-stamp';
+    codeStamp.textContent = code;
+    els.confirmedMetaText.append(metaPrefix, codeStamp);
 
     const optNames = totals.selectedOptionals.map((o) => o.title);
     const optSummary = optNames.length > 0 ? copy.extrasList(optNames.join(', ')) : copy.noExtras;

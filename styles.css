@@ -761,10 +761,14 @@ body.client-mode .preview-pane {
 /* Teklif Belgesi (Müşterinin Gördüğü Ana Kart) */
 .proposal-doc {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid rgba(37, 99, 235, 0.2);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow:
+    0 24px 56px -14px rgba(15, 23, 42, 0.13),
+    0 10px 24px -8px var(--accent-soft);
   overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .doc-hero {
@@ -973,20 +977,36 @@ body.client-mode .preview-pane {
 }
 
 .optional-card {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 13px 15px;
+  padding: 13px 15px 13px 17px;
   border-radius: 13px;
   border: 1.5px solid var(--border);
   background: var(--surface-subtle);
   cursor: pointer;
   font: inherit;
   color: inherit;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.optional-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  transform: scaleY(0);
+  opacity: 0;
+  transform-origin: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
 .optional-card:hover {
@@ -997,6 +1017,11 @@ body.client-mode .preview-pane {
   border-color: var(--accent);
   background: var(--accent-soft);
   box-shadow: 0 4px 14px var(--accent-soft);
+}
+
+.optional-card.selected::before {
+  transform: scaleY(1);
+  opacity: 1;
 }
 
 .optional-card-left {
