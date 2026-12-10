@@ -2207,10 +2207,26 @@ body.client-mode .preview-pane {
   .approval-btn-group {
     width: 100%;
     margin-left: 0;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .approval-btn-group .btn {
-    flex: 1;
+    width: 100%;
+  }
+
+  .pay-iban-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pay-iban-text {
+    min-width: 0;
+  }
+
+  .btn-pay {
+    white-space: normal;
+    text-align: center;
   }
 }
 
